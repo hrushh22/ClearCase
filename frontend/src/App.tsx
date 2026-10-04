@@ -6,7 +6,7 @@ import CaseXRay from "./pages/CaseXRay";
 import ProviderPortal from "./pages/ProviderPortal";
 import { SourceProvider } from "./components/SourceViewer";
 import ChatWidget from "./components/ChatWidget";
-import { ArrowRight, Info, LayoutDashboard, Lock, RefreshCw, RotateCcw, Scale, ScanSearch, Share2 } from "lucide-react";
+import { ArrowRight, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, RefreshCw, RotateCcw, Scale, ScanSearch, Share2, UserPlus } from "lucide-react";
 import { api, authedUrl, fmtDateTime, session } from "./lib/api";
 
 function Logo({ size = 34 }: { size?: number }) {
@@ -17,13 +17,26 @@ function Logo({ size = 34 }: { size?: number }) {
   );
 }
 
+const field = "w-full rounded-xl border border-rose-100 py-2.5 pl-9 pr-3 outline-none transition focus:border-rose-300 focus:ring-4 focus:ring-rose-100";
+
 function Login({ onDone }: { onDone: () => void }) {
+  const [tab, setTab] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
+  const [pw2, setPw2] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const signup = tab === "signup";
+  const switchTo = (t: "signin" | "signup") => { setTab(t); setErr(null); setPw(""); setPw2(""); };
   const submit = (e: any) => {
-    e.preventDefault(); setBusy(true); setErr(null);
-    api.login(pw).then((r) => { session.set(r.token); onDone(); }).catch(() => setErr("Wrong password")).finally(() => setBusy(false));
+    e.preventDefault(); setErr(null);
+    if (signup && pw.length < 8) return setErr("Password must be at least 8 characters");
+    if (signup && pw !== pw2) return setErr("The two passwords do not match");
+    setBusy(true);
+    (signup ? api.signup(email, pw) : api.login(email, pw))
+      .then((r) => { session.set(r.token, r.email); onDone(); })
+      .catch((x) => setErr(x.message || "Something went wrong"))
+      .finally(() => setBusy(false));
   };
   return (
     <div className="flex min-h-screen items-center justify-center p-4">
@@ -38,14 +51,37 @@ function Login({ onDone }: { onDone: () => void }) {
           </div>
         </div>
         <div className="space-y-3 p-6">
-          <div className="text-sm text-slate-600">Attorney workspace. Enter the team password. Provider links don&apos;t need it.</div>
+          <div className="tabs flex w-full" role="tablist" aria-label="Account">
+            <button type="button" role="tab" aria-selected={!signup} className="tab flex-1 justify-center" onClick={() => switchTo("signin")}><LogIn size={15} aria-hidden />Sign in</button>
+            <button type="button" role="tab" aria-selected={signup} className="tab flex-1 justify-center" onClick={() => switchTo("signup")}><UserPlus size={15} aria-hidden />Create account</button>
+          </div>
+          <div className="text-sm text-slate-600">
+            {signup ? "Create your attorney account with your email and a new password." : "Welcome back. Sign in with your email and password."}
+            {" "}Provider links don&apos;t need an account.
+          </div>
+          <div className="relative">
+            <Mail size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-400" aria-hidden />
+            <input type="email" required autoFocus autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" aria-label="Email" className={field} />
+          </div>
           <div className="relative">
             <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-400" aria-hidden />
-            <input type="password" autoFocus value={pw} onChange={(e) => setPw(e.target.value)} placeholder="Password"
-              className="w-full rounded-xl border border-rose-100 py-2.5 pl-9 pr-3 outline-none transition focus:border-rose-300 focus:ring-4 focus:ring-rose-100" />
+            <input type="password" required autoComplete={signup ? "new-password" : "current-password"} value={pw} onChange={(e) => setPw(e.target.value)}
+              placeholder={signup ? "New password (8+ characters)" : "Password"} aria-label="Password" className={field} />
           </div>
-          {err && <div className="text-sm text-red-700">{err}</div>}
-          <button className="btn-primary w-full justify-center py-2.5" disabled={busy || !pw}>{busy ? "Checking…" : <>Open ClearCase <ArrowRight size={16} /></>}</button>
+          {signup && (
+            <div className="relative">
+              <Lock size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-rose-400" aria-hidden />
+              <input type="password" required autoComplete="new-password" value={pw2} onChange={(e) => setPw2(e.target.value)} placeholder="Confirm password" aria-label="Confirm password" className={field} />
+            </div>
+          )}
+          {err && <div className="text-sm text-red-700" role="alert">{err}</div>}
+          <button className="btn-primary w-full justify-center py-2.5" disabled={busy || !email || !pw || (signup && !pw2)}>
+            {busy ? (signup ? "Creating account…" : "Signing in…") : <>{signup ? "Create account" : "Sign in"} <ArrowRight size={16} /></>}
+          </button>
+          <div className="text-center text-xs text-slate-500">
+            {signup ? <>Already have an account? <button type="button" className="font-semibold text-rose-600 hover:underline" onClick={() => switchTo("signin")}>Sign in</button></>
+              : <>New here? <button type="button" className="font-semibold text-rose-600 hover:underline" onClick={() => switchTo("signup")}>Create an account</button></>}
+          </div>
         </div>
       </form>
     </div>
@@ -64,18 +100,22 @@ function PageSkeleton() {
 
 function Gate() {
   const [state, setState] = useState<"checking" | "login" | "ok">("checking");
+  const [gate, setGate] = useState(false);
   useEffect(() => {
     const onAuth = () => setState("login");
     window.addEventListener("clearcase:auth", onAuth);
-    api.health().then((h) => setState(h.gate && !session.get() ? "login" : "ok")).catch(() => setState("ok"));
+    api.health().then((h) => { setGate(!!h.gate); setState(h.gate && !session.get() ? "login" : "ok"); }).catch(() => setState("ok"));
     return () => window.removeEventListener("clearcase:auth", onAuth);
   }, []);
   if (state === "checking") return <div className="w-full px-3 sm:px-5 lg:px-8 2xl:px-12 py-6"><PageSkeleton /></div>;
   if (state === "login") return <Login onDone={() => setState("ok")} />;
-  return <Attorney />;
+  const signOut = () => {
+    api.logout().catch(() => {}).finally(() => { session.set(null); window.location.hash = "#/"; setState("login"); });
+  };
+  return <Attorney onSignOut={gate ? signOut : undefined} />;
 }
 
-function Attorney() {
+function Attorney({ onSignOut }: { onSignOut?: () => void }) {
   const [d, setD] = useState<any>(null);
   const [status, setStatus] = useState<any>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -132,7 +172,7 @@ function Attorney() {
               <div className="group relative hidden sm:block">
                 <div className={`chip cursor-default gap-1.5 px-3 py-1.5 text-xs ${ls?.kind === "mirror" ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700"}`}>
                   <span className={`h-2 w-2 rounded-full ${ls?.kind === "mirror" ? "bg-amber-500" : "animate-pulse bg-emerald-500"}`} />
-                  <span className="hidden lg:inline"><span className="hidden lg:inline">{ls ? (ls.kind === "mirror" ? "Offline mirror" : "Live from Clio · read-only") : "Not synced yet"}</span><span className="lg:hidden">{ls?.kind === "mirror" ? "Mirror" : "Live"}</span></span><span className="lg:hidden">{ls?.kind === "mirror" ? "Mirror" : "Live"}</span>
+                  <span className="hidden lg:inline">{ls ? (ls.kind === "mirror" ? "Offline mirror" : "Live from Clio · read-only") : "Not synced yet"}</span><span className="lg:hidden">{ls?.kind === "mirror" ? "Mirror" : "Live"}</span>
                   <Info size={13} className="opacity-60" aria-hidden />
                 </div>
                 <div className="pointer-events-none absolute right-0 top-full z-50 mt-2 w-72 rounded-2xl border border-rose-100 bg-white p-3 text-xs text-slate-600 opacity-0 shadow-xl transition group-hover:opacity-100">
@@ -147,6 +187,16 @@ function Attorney() {
               <button className="btn-ghost" disabled={running} onClick={() => sync(true)} title="Rebuild the digest even if Clio did not change (slow)">
                 <RotateCcw size={15} aria-hidden /><span className="hidden xl:inline">Rebuild</span>
               </button>
+              {onSignOut && (
+                <div className="flex items-center gap-1 border-l border-rose-100 pl-2">
+                  {session.email() && (
+                    <span className="hidden max-w-[180px] truncate text-xs text-slate-500 2xl:inline" title={session.email() || ""}>{session.email()}</span>
+                  )}
+                  <button className="btn-ghost" onClick={onSignOut} title={`Sign out${session.email() ? ` (${session.email()})` : ""}`}>
+                    <LogOut size={15} aria-hidden /><span className="hidden lg:inline">Sign out</span>
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           {running && (

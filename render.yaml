@@ -9,8 +9,6 @@ services:
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
-      - key: APP_PASSWORD
-        sync: false
       - key: CLIO_CLIENT_ID
         sync: false
       - key: CLIO_CLIENT_SECRET

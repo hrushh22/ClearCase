@@ -65,8 +65,8 @@ def test_provider_chat_prompt_holds_only_this_links_approved_claims(monkeypatch)
     assert chat.provider_chat("nope", "hello")["error"] == "not_found"
 
 
-def test_chat_routes_respect_the_password_gate(monkeypatch):
-    monkeypatch.setenv("APP_PASSWORD", "pw-123")
+def test_chat_routes_respect_the_account_gate(monkeypatch):
+    monkeypatch.setenv("ACCOUNTS", "1")
     c = TestClient(app)
     assert c.post("/api/chat", json={"question": "hi"}).status_code == 401
     assert c.post("/api/chat/transcribe", content=b"x", headers={"Content-Type": "audio/webm"}).status_code == 401

@@ -27,10 +27,19 @@ export type Digest = any;
 // On GitHub Pages it is set at build time: VITE_API_BASE=https://<space>.hf.space
 export const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
 
+// sessionStorage: the sign-in lasts until the browser is closed (the server also expires it after 24 h)
 const TOKEN_KEY = "clearcase.session";
+const EMAIL_KEY = "clearcase.email";
 export const session = {
-  get: (): string | null => { try { return localStorage.getItem(TOKEN_KEY); } catch { return null; } },
-  set: (t: string | null) => { try { t ? localStorage.setItem(TOKEN_KEY, t) : localStorage.removeItem(TOKEN_KEY); } catch { /* private mode */ } },
+  get: (): string | null => { try { return sessionStorage.getItem(TOKEN_KEY); } catch { return null; } },
+  email: (): string | null => { try { return sessionStorage.getItem(EMAIL_KEY); } catch { return null; } },
+  set: (t: string | null, email?: string | null) => {
+    try {
+      if (t) { sessionStorage.setItem(TOKEN_KEY, t); if (email) sessionStorage.setItem(EMAIL_KEY, email); }
+      else { sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(EMAIL_KEY); }
+      localStorage.removeItem(TOKEN_KEY);  // tokens from the old shared-password gate
+    } catch { /* private mode */ }
+  },
 };
 
 /** A backend URL with the session token attached, for links opened in a new tab or fetched by pdf.js. */
@@ -49,9 +58,9 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
     ...init, headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}), ...(init?.headers || {}) },
   });
   const body = await r.json().catch(() => ({}));
-  if (r.status === 401 && !path.startsWith("/api/provider/") && !path.startsWith("/api/login")) {
+  if (r.status === 401 && !path.startsWith("/api/provider/") && !path.startsWith("/api/login") && !path.startsWith("/api/signup")) {
     session.set(null);
-    window.dispatchEvent(new Event("clearcase:auth"));  // App shows the password screen
+    window.dispatchEvent(new Event("clearcase:auth"));  // App shows the sign-in screen
   }
   if (!r.ok) throw new Error(body.detail || body.error || `${r.status}`);
   return body as T;
@@ -69,7 +78,10 @@ async function upload(path: string, blob: Blob): Promise<any> {
 
 export const api = {
   health: () => req<any>("/api/health"),
-  login: (password: string) => req<any>("/api/login", { method: "POST", body: JSON.stringify({ password }) }),
+  login: (email: string, password: string) => req<any>("/api/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+  signup: (email: string, password: string) => req<any>("/api/signup", { method: "POST", body: JSON.stringify({ email, password }) }),
+  logout: () => req<any>("/api/logout", { method: "POST" }),
+  me: () => req<{ email: string | null }>("/api/me"),
   status: () => req<any>("/api/status"),
   sync: (force = false) => req<any>(`/api/sync?force=${force}`, { method: "POST" }),
   digest: () => req<Digest>("/api/digest?user=attorney"),

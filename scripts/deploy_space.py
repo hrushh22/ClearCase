@@ -1,7 +1,7 @@
 """Deploy the ClearCase backend (+ app) to a Hugging Face Space and set its secrets from the local .env.
 
 Usage:
-  HF_TOKEN=hf_xxx APP_PASSWORD=choose-one python scripts/deploy_space.py [space-name]
+  HF_TOKEN=hf_xxx python scripts/deploy_space.py [space-name]
 
 Creates <your-hf-user>/<space-name> (Docker SDK, default name "clearcase"), uploads the code (never .env, keys,
 the database or case documents), sets the secrets, and creates a PRIVATE dataset <user>/<space-name>-state used to
@@ -35,7 +35,6 @@ ClearCase backend: reads one Clio matter (read-only), builds a cited case digest
 
 def main() -> None:
     token = os.environ.get("HF_TOKEN") or sys.exit("Set HF_TOKEN (a Hugging Face token with write access).")
-    password = os.environ.get("APP_PASSWORD") or sys.exit("Set APP_PASSWORD (the attorney password for the hosted app).")
     name = sys.argv[1] if len(sys.argv) > 1 else "clearcase"
     api = HfApi(token=token)
     user = api.whoami()["name"]
@@ -49,7 +48,7 @@ def main() -> None:
     key_file = ROOT / "secrets" / "firm_ed25519.pem"
     if key_file.exists():  # same firm key as local, so already-issued signatures keep verifying
         secrets["FIRM_SIGNING_KEY_PEM"] = key_file.read_text().replace("\n", "\\n")
-    secrets.update({"APP_PASSWORD": password, "HF_TOKEN": token, "PERSIST_DATASET": dataset})
+    secrets.update({"HF_TOKEN": token, "PERSIST_DATASET": dataset})
     for k, v in secrets.items():
         api.add_space_secret(space, k, v)
     print(f"Set {len(secrets)} secrets: {', '.join(sorted(secrets))}")

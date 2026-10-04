@@ -22,7 +22,7 @@ from .scenario import ordered_liens as _ordered_liens, provider_waterfall
 from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, compute
 
 app = FastAPI(title="ClearCase", version="1.0")
-from . import auth  # noqa: E402  (attorney password gate; off when APP_PASSWORD is empty)
+from . import auth  # noqa: E402  (attorney accounts; off when ACCOUNTS=0)
 
 app.middleware("http")(auth.middleware)
 from .xray.routes import router as xray_router  # noqa: E402  (attorney-only Case X-Ray)
@@ -32,17 +32,40 @@ app.include_router(xray_router)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
 
-class LoginIn(BaseModel):
-    password: str
+class CredentialsIn(BaseModel):
+    email: str = ""
+    password: str = ""
+
+
+def _account(fn, inp: CredentialsIn):
+    if not auth.enabled():
+        return {"token": None, "email": None, "gate": False}
+    try:
+        return {**fn(inp.email, inp.password), "gate": True}
+    except auth.AuthError as e:
+        raise HTTPException(e.status, e.detail)
+
+
+@app.post("/api/signup")
+def signup(inp: CredentialsIn):
+    return _account(auth.signup, inp)
 
 
 @app.post("/api/login")
-def login(inp: LoginIn):
-    if not auth.enabled():
-        return {"token": None, "gate": False}
-    if not auth.check_password(inp.password):
-        raise HTTPException(401, "Wrong password")
-    return {"token": auth.issue(), "gate": True}
+def login(inp: CredentialsIn):
+    return _account(auth.login, inp)
+
+
+@app.post("/api/logout")
+def logout(request: Request):
+    auth.logout(auth.token_from(request))
+    return {"ok": True}
+
+
+@app.get("/api/me")
+def me(request: Request):
+    u = auth.user_for(auth.token_from(request))
+    return {"email": u["email"] if u else None}
 
 
 @app.on_event("startup")

@@ -53,6 +53,8 @@ CREATE TABLE IF NOT EXISTS change_events(
   id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT, kind TEXT, summary TEXT, source_ref TEXT,
   provider_visible INTEGER DEFAULT 0, digest_hash TEXT);
 CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL, created_at TEXT);
+CREATE TABLE IF NOT EXISTS sessions(token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, created_at INTEGER, expires_at INTEGER);
 CREATE TABLE IF NOT EXISTS llm_calls(
   id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT, task TEXT, provider TEXT, model TEXT,
   prompt_tokens INTEGER, completion_tokens INTEGER, ok INTEGER, error TEXT);
