@@ -417,6 +417,7 @@ def run_extraction(progress=None) -> dict[str, int]:
     # documents, page chunks
     limited = use_llm and bulk_capacity() == "limited"
     stats["sampled_docs"] = 0
+    plan = []  # (doc, pages, extractor) for every document whose content changed
     for doc in db.query("SELECT * FROM documents ORDER BY received_at"):
         pages = db.query("SELECT page, text FROM doc_pages WHERE doc_id=? ORDER BY page", (doc["id"],))
         sample = limited and doc["doc_type"] != "bill" and len(pages) > 2 * SAMPLE_EDGE
@@ -428,30 +429,34 @@ def run_extraction(progress=None) -> dict[str, int]:
         if sample:  # Groq-only free tier: read the first and last pages (history, diagnoses, summaries); rest stays searchable
             pages = pages[:SAMPLE_EDGE] + pages[-SAMPLE_EDGE:]
             stats["sampled_docs"] += 1
-        facts: list[Fact] = []
-        used = expected
-        if use_llm:
-            chunks = _doc_page_chunks(doc, pages)
-            done = [0]
+        plan.append((doc, pages, expected))
 
-            def one(chunk, doc=doc, chunks=chunks, done=done):
-                try:
-                    out = (llm_extract_pages(doc, chunk, client), "llm")
-                except LLMUnavailable:
-                    out = (heuristic_doc_facts(doc, chunk), "heuristic")
-                done[0] += 1
-                if progress:
-                    progress(f"Reading {doc['name']} ({done[0]}/{len(chunks)} parts)")
-                return out
+    results: dict[str, tuple[list[Fact], str]] = {doc["id"]: ([], expected) for doc, _, expected in plan}
+    if use_llm:
+        # all chunks of all documents share one pool, so a local server's parallel slots stay busy;
+        # hosted calls are still paced by the rate limiters in llm.py
+        jobs = [(doc, chunk) for doc, pages, _ in plan for chunk in _doc_page_chunks(doc, pages)]
+        done = [0]
 
-            with ThreadPoolExecutor(max_workers=WORKERS) as pool:  # rate limiters in llm.py pace the calls
-                for chunk_facts, how in pool.map(one, chunks):
-                    facts += chunk_facts
-                    used = "heuristic" if how == "heuristic" else used
-            stats["doc_pages_read"] = stats.get("doc_pages_read", 0) + len(pages)
-            stats["doc_chunks"] += len(chunks)
-        else:
-            facts = heuristic_doc_facts(doc, pages)
+        def one(job):
+            doc, chunk = job
+            try:
+                out = (llm_extract_pages(doc, chunk, client), "llm")
+            except LLMUnavailable:
+                out = (heuristic_doc_facts(doc, chunk), "heuristic")
+            done[0] += 1
+            if progress:
+                progress(f"Reading documents ({done[0]}/{len(jobs)} parts)")
+            return out
+
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            for (doc, _), (chunk_facts, how) in zip(jobs, pool.map(one, jobs), strict=True):
+                facts, used = results[doc["id"]]
+                results[doc["id"]] = (facts + chunk_facts, "heuristic" if how == "heuristic" else used)
+        stats["doc_pages_read"] = sum(len(pages) for _, pages, _ in plan)
+        stats["doc_chunks"] += len(jobs)
+    for doc, pages, _ in plan:
+        facts, used = results[doc["id"]] if use_llm else (heuristic_doc_facts(doc, pages), results[doc["id"]][1])
         with db.tx() as c:
             c.execute("DELETE FROM facts WHERE source_type='document' AND source_id=?", (doc["id"],))
         _save(facts, used, [("document", doc["id"], "all", doc["sha256"])])
