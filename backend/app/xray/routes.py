@@ -15,7 +15,7 @@ def _get(as_of: Optional[str] = None) -> dict:
     try:
         return service.get(as_of)
     except ValueError as e:
-        raise HTTPException(404, str(e))
+        raise HTTPException(404, str(e)) from e
 
 
 @router.get("")
@@ -52,10 +52,10 @@ class ActionIn(BaseModel):
 def action(issue_id: str, inp: ActionIn):
     try:
         return service.add_action(issue_id, inp.action_type, inp.content)
-    except KeyError:
-        raise HTTPException(404, "Issue not found")
+    except KeyError as e:
+        raise HTTPException(404, "Issue not found") from e
     except ValueError as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e
 
 
 @router.post("/stress-test")
@@ -63,7 +63,7 @@ def stress(force: bool = False):
     try:
         return service.stress(force)
     except ValueError as e:
-        raise HTTPException(404, str(e))
+        raise HTTPException(404, str(e)) from e
 
 
 @router.post("/rebuild")

@@ -77,7 +77,6 @@ def build_digest(content_hash: str) -> dict:
     _progress("Looking for the client's photo")
     photo = code_agents.client_photo(docs)
 
-    cf = {f["name"]: f["value"] for f in bundle.get("custom_fields", [])}
     incident = next((f for f in facts if f["source_type"] == "custom_field" and f["type"] == "client_event" and f.get("date")), None)
     snapshot = {
         "matter_id": m["id"], "display_number": m.get("display_number"), "title": m.get("description"), "status": m.get("status"),

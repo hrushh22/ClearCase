@@ -10,7 +10,6 @@ from __future__ import annotations
 
 import json
 import re
-from typing import Optional
 
 import httpx
 from pydantic import BaseModel
@@ -82,7 +81,8 @@ def _key_items() -> list[dict]:
                         "quote": src.get("quote"), "verify_status": "supported"})
 
     k, s, c, a, st = d.get("kpis", {}), d.get("snapshot", {}), d.get("contact", {}), d.get("attention", {}), d.get("stage", {})
-    first = lambda x: (x.get("sources") or [None])[0]
+    def first(x):
+        return (x.get("sources") or [None])[0]
     add(f"Estimated case value: ${k.get('case_value', {}).get('value') or 0:,.0f}", first(k.get("case_value", {})))
     add(f"Coverage: {k.get('coverage', {}).get('headline')}", first(k.get("coverage", {})))
     add(f"Medical specials to date: ${k.get('specials', {}).get('value') or 0:,.0f}", first(k.get("specials", {})))

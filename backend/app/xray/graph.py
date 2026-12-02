@@ -28,7 +28,6 @@ def build(facts: list[dict], props: list[dict], issues: list[dict], injury: dict
             edges.append({"id": f"e{len(edges)}", "source": a, "target": b, "relationship": rel, "method": method,
                           "verify_status": status, "source_fact_ids": fact_ids or []})
 
-    m = bundle.get("matter", {})
     client = next((c for c in bundle.get("contacts", []) if c.get("is_client")), None)
     if client:
         node("client", "person", client["name"], ref={"source_type": "contact", "source_id": client["id"]})

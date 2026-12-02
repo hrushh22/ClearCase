@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -13,7 +14,7 @@ from pydantic import BaseModel
 
 from . import clio_auth, db, digest, sharing
 from .agents import code_agents
-from .agents.share_policy import mentions, propose, provider_contacts
+from .agents.share_policy import propose, provider_contacts
 from .config import ROOT, ConfigError, clio_source, env, firm_name
 from .documents import find_page_for_quote
 from .llm import available_providers, usage_report
@@ -21,7 +22,13 @@ from .signing import public_key_b64
 from .scenario import ordered_liens as _ordered_liens, provider_waterfall
 from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, compute
 
-app = FastAPI(title="ClearCase", version="1.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    _startup()
+    yield
+
+
+app = FastAPI(title="ClearCase", version="1.0", lifespan=_lifespan)
 from . import auth  # noqa: E402  (attorney accounts; off when ACCOUNTS=0)
 
 app.middleware("http")(auth.middleware)
@@ -43,7 +50,7 @@ def _account(fn, inp: CredentialsIn):
     try:
         return {**fn(inp.email, inp.password), "gate": True}
     except auth.AuthError as e:
-        raise HTTPException(e.status, e.detail)
+        raise HTTPException(e.status, e.detail) from e
 
 
 @app.post("/api/signup")
@@ -68,7 +75,6 @@ def me(request: Request):
     return {"email": u["email"] if u else None}
 
 
-@app.on_event("startup")
 def _startup():
     from . import persist
     print("persist:", persist.restore())
@@ -241,7 +247,7 @@ def waterfall_settings():
     d = _digest_or_404()
     s = db.get_setting("waterfall", {}) or {}
     return {"fee_pct": s.get("fee_pct", DEFAULT_FEE_PCT), "gross": s.get("gross", d["waterfall"]["suggested_gross"]),
-            "liens": [l.__dict__ for l in _ordered_liens(d, s)]}
+            "liens": [lien.__dict__ for lien in _ordered_liens(d, s)]}
 
 
 @app.post("/api/waterfall")
@@ -249,11 +255,11 @@ def waterfall(inp: WaterfallIn):
     d = _digest_or_404()
     expenses = inp.expenses if inp.expenses is not None else [e["amount"] for e in d["waterfall"]["expenses"]]
     res = compute(WaterfallInput(gross=inp.gross, fee_pct=inp.fee_pct, expenses=expenses,
-                                 liens=[Lien(**l.model_dump()) for l in inp.liens]))
+                                 liens=[Lien(**lien.model_dump()) for lien in inp.liens]))
     res["breakeven_gross"] = breakeven_gross(res["fee_pct"], res["costs"], res["lien_total"])
     if inp.save:
-        db.set_setting("waterfall", {"fee_pct": inp.fee_pct, "gross": inp.gross, "order": [l.name for l in inp.liens],
-                                     "liens": {l.name: {"reduction": l.reduction, "include": l.include} for l in inp.liens}})
+        db.set_setting("waterfall", {"fee_pct": inp.fee_pct, "gross": inp.gross, "order": [lien.name for lien in inp.liens],
+                                     "liens": {lien.name: {"reduction": lien.reduction, "include": lien.include} for lien in inp.liens}})
         res["links_updated"] = len(sharing.refresh_links(d))  # a new scenario can move a provider's place in line
     return res
 
@@ -367,12 +373,12 @@ async def _transcribe(request: Request) -> dict:
     audio = await request.body()
     try:
         return chat.transcribe(audio, request.headers.get("content-type", "audio/webm"))
-    except OverflowError:
-        raise HTTPException(413, "Recording too long (about 3 minutes max)")
+    except OverflowError as e:
+        raise HTTPException(413, "Recording too long (about 3 minutes max)") from e
     except LookupError as e:
-        raise HTTPException(503, str(e))
+        raise HTTPException(503, str(e)) from e
     except (ValueError, RuntimeError) as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/api/chat/transcribe")

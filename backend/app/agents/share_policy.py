@@ -86,18 +86,18 @@ def build_candidates(digest: dict, provider: dict) -> list[dict]:
         cands.append(_claim("coverage", f"Coverage behind the case: {cov['headline']}.", "coverage", cov["sources"][0]))
         cands.append(_claim("coverage_exists", "There is insurance coverage behind this case." if cov.get("value") else
                             "Coverage: " + cov["headline"] + ".", "coverage", cov["sources"][0]))
-    for i, b in enumerate(digest["kpis"]["specials"].get("providers", [])):
+    for b in digest["kpis"]["specials"].get("providers", []):
         if b["kind"] == "bill" and mentions(b["name"], toks) and b.get("sources"):
             cands.append(_claim(f"bill_{_slug(b['name'])}", f"Your office's bill on file with the firm: ${b['amount']:,.2f}.", "bills", b["sources"][0]))
-    for i, b in enumerate(digest["kpis"]["specials"].get("providers", [])):
+    for b in digest["kpis"]["specials"].get("providers", []):
         if not mentions(b["name"], toks) and b.get("sources"):
             cands.append(_claim(f"otherbill_{_slug(b['name'])}", f"{b['name']} {b['kind']}: ${b['amount']:,.2f}.", "other_providers", b["sources"][0]))
             break
-    for i, w in enumerate(digest["attention"].get("waiting", [])):
+    for w in digest["attention"].get("waiting", []):
         if mentions((w.get("waiting_on") or "") + " " + w["title"], toks):
             src = {"source_type": w["source_type"], "source_id": w["source_id"], "page": None, "quote": w["title"]}
             cands.append(_claim(f"need_{w['source_id']}", f"The firm needs from your office: {w.get('detail') or w['title']}", "needs", src))
-    for i, u in enumerate(digest["attention"].get("upcoming", [])):
+    for u in digest["attention"].get("upcoming", []):
         is_visit = re.search(r"treatment|appointment|visit|surgery|arthroscopy|therapy|consult|follow-up", u["title"], re.I) \
             and not re.search(r"\bcall\b|file review|client appointment", u["title"], re.I)
         if u["kind"] == "calendar" and is_visit and mentions(u["title"], toks):

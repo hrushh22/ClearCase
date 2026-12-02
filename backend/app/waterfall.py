@@ -44,15 +44,15 @@ def compute(inp: WaterfallInput) -> dict:
     remaining = gross - fee - costs
     rows = []
     lien_total = 0.0
-    for position, l in enumerate([l for l in inp.liens if l.include], start=1):
-        red = _clamp(l.reduction, 0.0, 1.0)
-        net = round(l.amount * (1 - red), 2)
+    for position, lien in enumerate([x for x in inp.liens if x.include], start=1):
+        red = _clamp(lien.reduction, 0.0, 1.0)
+        net = round(lien.amount * (1 - red), 2)
         paid = round(_clamp(remaining, 0.0, net), 2)
         remaining -= net
         lien_total += net
         status = "full" if paid >= net - 0.005 else ("partial" if paid > 0 else "none")
-        rows.append({"name": l.name, "kind": l.kind, "position": position, "billed": round(l.amount, 2), "reduction": red,
-                     "net": net, "saved": round(l.amount - net, 2), "paid": paid, "status": status,
+        rows.append({"name": lien.name, "kind": lien.kind, "position": position, "billed": round(lien.amount, 2),
+                     "reduction": red, "net": net, "saved": round(lien.amount - net, 2), "paid": paid, "status": status,
                      "covered_pct": round(paid / net, 4) if net else 1.0})
     client_net = round(gross - fee - costs - lien_total, 2)
     steps = [{"label": "Gross settlement", "value": gross, "kind": "gross"},

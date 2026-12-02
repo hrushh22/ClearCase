@@ -38,7 +38,8 @@ def attention(sources: list[dict], today: date | None = None) -> dict:
             start = (m.get("start_at") or "")[:10]
             if t <= start <= fortnight:
                 upcoming.append({**_ref(s), "due": start, "kind": "calendar", "detail": s["text"].split("\n\n", 1)[-1][:220]})
-    key = lambda x: x.get("due") or ""
+    def key(x):
+        return x.get("due") or ""
     return {"today": t, "overdue": sorted(overdue, key=key), "upcoming": sorted(upcoming, key=key),
             "waiting": sorted(waiting, key=key)}
 

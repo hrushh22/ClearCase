@@ -1,0 +1,6 @@
+# Lint rules for backend/ and scripts/. Formatting is intentionally not enforced.
+target-version = "py312"
+
+[lint]
+# pycodestyle errors that matter (imports, statements, syntax), pyflakes, and bugbear
+select = ["E4", "E7", "E9", "F", "B"]

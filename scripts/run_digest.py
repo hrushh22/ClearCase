@@ -27,7 +27,7 @@ def main() -> None:
     print(f"Attention: {len(a['overdue'])} overdue, {len(a['upcoming'])} upcoming, {len(a['waiting'])} waiting")
     c = d["contact"]
     print(f"Last client contact: {c['last'] and c['last']['date']} ({c['days_since']} days ago)")
-    print("Liens:", [(l["name"], l["amount"]) for l in d["waterfall"]["liens"]])
+    print("Liens:", [(lien["name"], lien["amount"]) for lien in d["waterfall"]["liens"]])
 
 
 if __name__ == "__main__":

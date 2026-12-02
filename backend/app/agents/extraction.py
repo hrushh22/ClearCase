@@ -326,7 +326,7 @@ def run_extraction(progress=None) -> dict[str, int]:
     structured_types = ("custom_field", "task", "calendar", "expense", "matter")
     st_sources = [s for s in sources if s["source_type"] in structured_types]
     with db.tx() as c:
-        c.execute(f"DELETE FROM facts WHERE extractor='structured'")
+        c.execute("DELETE FROM facts WHERE extractor='structured'")
     names = [s["title"] for s in sources if s["source_type"] == "contact"]
     _save(structured_facts(st_sources, names), "structured", [])
     stats["structured"] = len(st_sources)
@@ -376,7 +376,7 @@ def run_extraction(progress=None) -> dict[str, int]:
             chunks = _doc_page_chunks(doc, pages)
             done = [0]
 
-            def one(chunk):
+            def one(chunk, doc=doc, chunks=chunks, done=done):
                 try:
                     out = (llm_extract_pages(doc, chunk, client), "llm")
                 except LLMUnavailable:
