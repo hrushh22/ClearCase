@@ -71,8 +71,9 @@ Clio API (GET only) → INGEST → own SQLite DB (raw records, sources, document
 | Bulk extraction, timeline milestones, KPI/injury reading | Mistral `mistral-small-latest` |
 | Verifier, Top-10 ranking, stage, share policy | Groq `openai/gpt-oss-120b` |
 | Vision / page understanding (failover) | Google Gemini, newest Flash model the key lists |
+| Any text job, no key (optional, tried last) | An open model on your machine via `LOCAL_LLM_URL`, e.g. llama.cpp + Qwen3.5-4B ([setup](docs/EVAL.md#llm-configurations)) |
 
-Failover on 429 or error: Gemini → Mistral → Groq. Per-provider rate limiters keep the run inside free-tier limits. Every call's tokens are logged (`GET /api/usage`). On free tiers, one Sapini run costs **$0**. At paid list prices, a full first run is estimated at a few cents to tens of cents (see `/api/usage` after a run). Re-opening costs nothing.
+Failover on 429 or error: Gemini → Mistral → Groq → local. Per-provider rate limiters keep the run inside free-tier limits. Every call's tokens are logged (`GET /api/usage`). On free tiers, one Sapini run costs **$0**. At paid list prices, a full first run is estimated at a few cents to tens of cents (see `/api/usage` after a run). Re-opening costs nothing.
 
 If no LLM key is set, ClearCase still runs end to end in a clearly labeled **heuristic mode** (rule-based extraction and ranking), so the UI never pretends AI ran when it didn't.
 
@@ -126,9 +127,9 @@ ruff check backend scripts
 ## Synthetic case files
 
 Real case files are confidential, so ClearCase is demonstrated and evaluated on generated ones. `backend/casegen`
-writes 13 fictional personal-injury cases: one showcase case (`demo`) and two evaluation splits (`dev-01..06` for
-tuning, `test-01..06` for reporting). Each case is a Clio-shaped bundle (custom fields, contacts, notes, emails, calls,
-tasks, calendar, expenses) plus 11 to 15 PDFs. About a third of the pages are image-only scans or faxes that have to be OCR'd.
+writes 19 fictional personal-injury cases: one showcase case (`demo`) and three evaluation splits (`dev-01..06` for
+tuning, `test-01..06` for reporting, `holdout-01..06` generated after the last rule change and scored once). Each case
+is a Clio-shaped bundle (custom fields, contacts, notes, emails, calls, tasks, calendar, expenses) plus 10 to 16 PDFs. About a third of the pages are image-only scans or faxes that have to be OCR'd.
 
 Each case deliberately contains some of 14 kinds of problems. Examples: a different date of loss in an adjuster's
 email, a stale provider total, a lien with transposed digits, a denied prior injury that the old records contradict,
@@ -148,13 +149,16 @@ use reserved example domains. Details: [docs/SYNTHETIC_CASES.md](docs/SYNTHETIC_
 
 ## Evaluation
 
-The full pipeline is scored against the gold answers of the generated cases. Rules are tuned on `dev`; `test` is held
-out. Heuristic mode (no LLM), test split, real OCR: 100% of the explicitly stated planted issues found, 0 unplanned
-findings, 93% of key facts extracted with an exact source quote, and stage, incident date and money figures all
-exact. The evaluation found four rule bugs; fixing them took stage accuracy from 67% to 100% and lien accuracy
-from 67% to 100% on the held-out cases. CI re-runs it on every push and fails below the thresholds in
-`backend/evals/gates.json`. Method, full table and known limits (OCR on faxes is the current bottleneck):
-[docs/EVAL.md](docs/EVAL.md).
+The full pipeline is scored against the gold answers of the generated cases. Rules are tuned on `dev`; `holdout`
+was generated after the last change and scored once. Heuristic mode (no LLM), holdout, real OCR: 100% of the
+explicitly stated planted issues found (28/28), 0 unplanned findings, 94% of key facts extracted with an exact source
+quote, and stage, incident date and every money figure exact. The hardest planted issue (a denied prior injury that
+only an old faxed record contradicts) was found in 1 of 3 holdout cases, and 3 of 3 with perfect OCR.
+
+What the evaluation changed: stage accuracy 67% → 100% and lien accuracy 67% → 100% on test (rule fixes), and OCR
+character error on office scans 2.2% → 0.1% (a misbehaving line-angle classifier turned off). CI re-runs the
+evaluation on all 19 cases on every push and fails below the thresholds in `backend/evals/gates.json`. Method, full
+table and known limits: [docs/EVAL.md](docs/EVAL.md).
 
 ## Host it (GitHub Pages + Hugging Face Space)
 

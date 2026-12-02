@@ -2,14 +2,14 @@
  "config": "heuristic",
  "split": "test",
  "ocr": "real",
- "commit": "5327ada",
- "generated_at": "2026-12-02T20:07:52+00:00",
+ "commit": "d9c78e0",
+ "generated_at": "2026-12-02T20:48:03+00:00",
  "summary": {
   "cases": 6,
-  "issue_recall": 0.9333,
+  "issue_recall": 1.0,
   "issue_recall_explicit": 1.0,
-  "issue_recall_latent": 0.0,
-  "contradiction_recall": 0.8333,
+  "issue_recall_latent": 1.0,
+  "contradiction_recall": 1.0,
   "gap_recall": 1.0,
   "issue_precision": 1.0,
   "unplanned_findings": 0,
@@ -23,9 +23,9 @@
   "stage_accuracy": 1.0,
   "incident_date_accuracy": 1.0,
   "key_fact_recall": 0.9308,
-  "seconds_per_case": 0.1,
+  "seconds_per_case": 0.3,
   "leaked_items": 0,
-  "ocr_cer_scan": 0.0225,
+  "ocr_cer_scan": 0.001,
   "ocr_cer_fax": 0.0689,
   "llm_calls_per_case": 0.0,
   "llm_tokens_per_case": 0
@@ -115,9 +115,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.19
+   "seconds": 0.33
   },
   "test-02": {
    "issues": {
@@ -177,7 +178,7 @@
    },
    "ocr": {
     "scan": {
-     "errors": 90,
+     "errors": 1,
      "chars": 1573
     },
     "fax": {
@@ -189,9 +190,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.13
+   "seconds": 0.24
   },
   "test-03": {
    "issues": {
@@ -209,7 +211,7 @@
      "prior_injury": {
       "group": "contradiction",
       "difficulty": "latent",
-      "found": false
+      "found": true
      },
      "overdue_request": {
       "group": "gap",
@@ -222,7 +224,7 @@
       "found": true
      }
     },
-    "reported": 4,
+    "reported": 5,
     "unplanned": []
    },
    "kpis": {
@@ -253,7 +255,7 @@
    },
    "ocr": {
     "scan": {
-     "errors": 72,
+     "errors": 2,
      "chars": 1542
     },
     "fax": {
@@ -265,9 +267,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.13
+   "seconds": 0.28
   },
   "test-04": {
    "issues": {
@@ -280,7 +283,7 @@
      "prior_injury": {
       "group": "contradiction",
       "difficulty": "latent",
-      "found": false
+      "found": true
      },
      "treatment_gap": {
       "group": "gap",
@@ -298,7 +301,7 @@
       "found": true
      }
     },
-    "reported": 4,
+    "reported": 5,
     "unplanned": []
    },
    "kpis": {
@@ -341,9 +344,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.12
+   "seconds": 0.23
   },
   "test-05": {
    "issues": {
@@ -380,7 +384,7 @@
    },
    "ocr": {
     "scan": {
-     "errors": 72,
+     "errors": 2,
      "chars": 1988
     },
     "fax": {
@@ -392,9 +396,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.13
+   "seconds": 0.26
   },
   "test-06": {
    "issues": {
@@ -484,9 +489,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.12
+   "seconds": 0.25
   }
  }
 }

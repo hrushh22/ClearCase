@@ -8,9 +8,9 @@ phone numbers (555-01xx) and email domains (`example.com/.org/.net`) are invente
 
 | | |
 |---|---|
-| Cases | 13: `demo` (the showcase), `dev-01..06` (for tuning), `test-01..06` (for reporting only) |
-| Per case | custom fields, contacts, notes, emails and calls, tasks, calendar, Clio expense entries, 11 to 15 PDFs |
-| Documents | 172 PDFs, 254 pages: 170 with a text layer, 63 office scans, 21 faxes (image only, must be OCR'd) |
+| Cases | 19: `demo` (the showcase), `dev-01..06` (for tuning), `test-01..06` (for reporting), `holdout-01..06` (generated after the last rule change, scored once) |
+| Per case | custom fields, contacts, notes, emails and calls, tasks, calendar, Clio expense entries, 10 to 16 PDFs |
+| Documents | 251 PDFs, 369 pages: 249 with a text layer, 89 office scans, 31 faxes (image only, must be OCR'd) |
 | Mechanisms | rear-end, intersection, left turn (bicycle), premises slip and fall |
 | Stages | Treatment, Demand sent, Negotiation, Litigation |
 
@@ -19,8 +19,9 @@ phone numbers (555-01xx) and email domains (`example.com/.org/.net`) are invente
 
 ## Planted issues
 
-Each case carries some of 14 planted issues. Every one appears in exactly 2 dev and 2 test cases, and each
-split has one case with none, so false alarms can be measured.
+Each case carries some of 14 planted issues. Every one appears in exactly 2 dev and 2 test cases and in at least 2
+holdout cases (`prior_injury`, the hardest, in 3), and each split has one case with none, so false alarms can be
+measured. Why holdout exists is explained in [EVAL.md](EVAL.md).
 
 | Plant | What is written | Expected detector |
 |---|---|---|
@@ -66,15 +67,17 @@ byte-identical across runs. Text pages carry a real text layer. Scanned pages ar
 rotation, paper tone, noise, blur, toner specks, and JPEG. Faxes are also reduced to about 100 DPI, binarized and
 streaked.
 
-Measured with ClearCase's OCR (RapidOCR) against `ocr_truth`, as character error rate on letters and digits:
+Measured with ClearCase's OCR (RapidOCR) against `ocr_truth`, as character error rate (CER) on letters and digits,
+per page:
 
-| Page type | Pages | Mean CER | Median CER | Worst |
+| Page type | Pages | Mean CER | Median CER | Worst page |
 |---|---|---|---|---|
-| Office scan | 63 | 1.85% | 0.0% | 27.0% |
-| Fax | 21 | 10.5% | 7.7% | 51.9% |
+| Office scan | 89 | 0.07% | 0.0% | 0.4% |
+| Fax | 31 | 7.2% | 6.9% | 13.4% |
 
-Most of the error comes from whole lines that the OCR engine drops on skewed pages, not from misread characters.
-On faxes, money also suffers: `$3,134.50` came back as `s3.134.50`. Both are targets for later work.
+On the first 13 cases these were 1.85% (worst page 27%) and 10.5% (worst 52%). Most of that error was whole lines
+dropped by RapidOCR's line-angle classifier, which is now off (see [EVAL.md](EVAL.md)). What remains on faxes is
+misread characters: "lien" as "llen", `$3,134.50` as `s3.134.50`, and date separators dropped ("531/2024").
 
 ## Consistency check
 

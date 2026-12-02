@@ -2,8 +2,8 @@
  "config": "heuristic",
  "split": "test",
  "ocr": "perfect",
- "commit": "5327ada",
- "generated_at": "2026-12-02T20:07:54+00:00",
+ "commit": "d9c78e0",
+ "generated_at": "2026-12-02T20:48:08+00:00",
  "summary": {
   "cases": 6,
   "issue_recall": 1.0,
@@ -103,9 +103,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.19
+   "seconds": 0.24
   },
   "test-02": {
    "issues": {
@@ -167,9 +168,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.17
+   "seconds": 0.22
   },
   "test-03": {
    "issues": {
@@ -233,9 +235,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.17
+   "seconds": 0.22
   },
   "test-04": {
    "issues": {
@@ -299,9 +302,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.17
+   "seconds": 0.23
   },
   "test-05": {
    "issues": {
@@ -340,9 +344,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.17
+   "seconds": 0.23
   },
   "test-06": {
    "issues": {
@@ -422,9 +427,10 @@
     "calls": 0,
     "tokens": 0,
     "by_provider": {},
+    "models": [],
     "failed": 0
    },
-   "seconds": 0.15
+   "seconds": 0.21
   }
  }
 }
