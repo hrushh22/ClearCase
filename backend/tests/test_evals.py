@@ -124,3 +124,33 @@ def test_an_llm_config_without_its_provider_fails_loudly(tmp_path, monkeypatch):
     monkeypatch.setenv("LOCAL_LLM_URL", "")
     with pytest.raises(RuntimeError, match="LOCAL_LLM_URL"):
         run_case("dev-02", "local", tmp_path, ocr="perfect")
+
+
+@pytest.mark.parametrize("claim,quote,ok", [
+    ("Lien of $3,690.37", "Cobaltcare asserts a lien of $3,690.37.", True),
+    ("Lien of $3,960.37", "Cobaltcare asserts a lien of $3,690.37.", False),  # transposed digits
+    ("Total lien amount $3,134.50", "Tolallienamounl:s3.134.50", True),  # fax OCR
+    ("Office visit on 2024-05-31", "DOB:9/10/1998 Date of sorvice:531/2024", True),
+    ("Office visit on 2024-06-03", "DOB:9/10/1998 Date of service: 5/31/2024", False),
+    ("MRI of the right shoulder on 2025-10-08", "MRI of the right shoulder showed a labral tear.", True),  # date from the header
+    ("MRI of the left shoulder", "MRI of the right shoulder showed a labral tear.", False),
+    ("Suit filed 2026-09-08, case no. CV-2026-4668", "Summons and complaint filed, case no. CV-2026-4668.", True),
+    ("Offer of $18,000 on March 3, 2026", "On 3/3/2026 the adjuster offered $18,000.", True),
+    ("Stonemere Medical Center charges total $2,121.99", "Wrenfield Imaging, MRI: $2,121.99", False),
+    ("Arjun Sandoval's ER bill was $4,634.94", "Stonemere Medical Center, emergency care: $4,634.94", True),  # people are not checked
+])
+def test_value_check(claim, quote, ok):
+    from app.agents.verifier import value_mismatch
+
+    names = ["Stonemere Medical Center", "Wrenfield Imaging", "Cobaltcare Health Plan"]
+    assert (value_mismatch(claim, quote, None, names) is None) == ok
+
+
+def test_verifier_benchmark_pairs():
+    from evals.verifier import build_pairs
+
+    pairs = build_pairs(["dev-02"])
+    changes = {p["change"] for p in pairs if p["label"] == "false"}
+    assert {"amount", "date", "provider"} <= changes
+    assert all(p["text"] != t["text"] for p in pairs if p["label"] == "false"
+               for t in pairs if t["label"] == "true" and t["fact"] == p["fact"])

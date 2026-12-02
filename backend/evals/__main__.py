@@ -5,6 +5,7 @@
             --cache-in FILE / --cache-out FILE   LLM answers (JSONL) to load before / save after the run
             --gate FILE   exit 1 if the summary misses a threshold (evals/gates.json)
   report  print a markdown table from result files
+  verifier  score the verifier on true and altered claims (--split, --config as for run)
 """
 from __future__ import annotations
 
@@ -68,6 +69,16 @@ def report(files: list[Path]) -> str:
     return "\n".join(lines)
 
 
+def _commit() -> str:
+    try:
+        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+        changed = subprocess.run(["git", "status", "--porcelain", "--", str(RESULTS.parent.parent), f":(exclude){RESULTS}"],
+                                 capture_output=True, text=True, check=False).stdout.strip()  # code changes, not results
+    except OSError:
+        return ""
+    return sha + ("-dirty" if sha and changed else "")
+
+
 def gate(summary: dict, rules: dict) -> list[str]:
     failures = []
     for key, rule in rules.items():
@@ -87,7 +98,7 @@ def gate(summary: dict, rules: dict) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["run", "report"])
+    ap.add_argument("command", choices=["run", "report", "verifier"])
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--split", default="dev", choices=["dev", "test", "holdout", "demo", "all"])
     ap.add_argument("--case", action="append")
@@ -106,6 +117,16 @@ def main(argv: list[str] | None = None) -> int:
 
     ids = args.case or [p.case_id for p in PROFILES if args.split == "all" or p.split == args.split]
     work = Path(tempfile.mkdtemp(prefix="clearcase-eval-"))
+    if args.command == "verifier":
+        from .verifier import run as run_verifier_bench
+
+        out = {"config": args.config, "split": args.split if not args.case else ",".join(ids), "commit": _commit(),
+               **run_verifier_bench(ids, args.config, work)}
+        path = args.out or RESULTS / f"verifier-{args.config}-{out['split']}.json"
+        path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({k: out[k] for k in ("pairs", "true", "models", "true_accepted", "false_caught")}, indent=1))
+        print(f"saved {path}")
+        return 0
     cases = {}
     for cid in ids:
         r = run_case(cid, args.config, work, ocr=args.ocr, cache_in=args.cache_in, cache_out=args.cache_out, ask=not args.no_qa)
@@ -114,14 +135,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{cid}: issues {found}/{len(r['issues']['gold'])}, unplanned {len(r['issues']['unplanned'])}, "
               f"facts {r['facts']['found']}/{r['facts']['gold']}, stage {r['stage']['got']} ({'ok' if r['stage']['ok'] else 'want ' + r['stage']['want']}), "
               f"{r['seconds']}s, {r['llm']['calls']} LLM calls", flush=True)
-    try:
-        sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
-        changed = subprocess.run(["git", "status", "--porcelain", "--", str(RESULTS.parent.parent), f":(exclude){RESULTS}"],
-                                 capture_output=True, text=True, check=False).stdout.strip()  # code changes, not results
-        sha += "-dirty" if sha and changed else ""
-    except OSError:
-        sha = ""
-    out = {"config": args.config, "split": args.split if not args.case else ",".join(ids), "ocr": args.ocr, "commit": sha,
+    out = {"config": args.config, "split": args.split if not args.case else ",".join(ids), "ocr": args.ocr, "commit": _commit(),
            "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "summary": summarize(cases), "cases": cases}
     path = args.out or RESULTS / f"{args.config}-{out['split']}-{args.ocr}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
