@@ -116,6 +116,9 @@ def main(argv: list[str] | None = None) -> int:
               f"{r['seconds']}s, {r['llm']['calls']} LLM calls", flush=True)
     try:
         sha = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True, check=False).stdout.strip()
+        changed = subprocess.run(["git", "status", "--porcelain", "--", str(RESULTS.parent.parent), f":(exclude){RESULTS}"],
+                                 capture_output=True, text=True, check=False).stdout.strip()  # code changes, not results
+        sha += "-dirty" if sha and changed else ""
     except OSError:
         sha = ""
     out = {"config": args.config, "split": args.split if not args.case else ",".join(ids), "ocr": args.ocr, "commit": sha,
