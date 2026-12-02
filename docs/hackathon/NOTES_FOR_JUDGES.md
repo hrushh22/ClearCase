@@ -1,11 +1,11 @@
 # Notes for judges
 
 ## Where to look first
-1. Click any number or date on the dashboard. It opens the source; for scanned PDFs it opens the exact page with the supporting text highlighted, using OCR word boxes ([documents.py](backend/app/documents.py), [SourceViewer.tsx](frontend/src/components/SourceViewer.tsx)).
+1. Click any number or date on the dashboard. It opens the source; for scanned PDFs it opens the exact page with the supporting text highlighted, using OCR word boxes ([documents.py](../../backend/app/documents.py), [SourceViewer.tsx](../../frontend/src/components/SourceViewer.tsx)).
 2. **Coverage KPI.** It does not invent a limit. It reports the $100,000 per-person driver policy confirmed in writing, and that Metro-North is self-insured.
-3. **Settlement waterfall.** Drag the slider and negotiate individual liens down. The math is [plain code with tests](backend/app/waterfall.py).
+3. **Settlement waterfall.** Drag the slider and negotiate individual liens down. The math is [plain code with tests](../../backend/app/waterfall.py).
 4. **Share with providers.** Look at the AI's share/withhold proposal, the live preview, and the signed provider page that verifies each line in the browser.
-5. **Read-only Clio guard** and its tests: [clio_client.py](backend/app/clio_client.py), [test_clio_readonly.py](backend/tests/test_clio_readonly.py).
+5. **Read-only Clio guard** and its tests: [clio_client.py](../../backend/app/clio_client.py), [test_clio_readonly.py](../../backend/tests/test_clio_readonly.py).
 
 ## Nothing about Sapini is hardcoded
 Every value comes from Clio (or, offline only, the organizers' mirror of the same data) at runtime. Some code does rely on generic personal-injury vocabulary, never on Sapini specifics:

@@ -78,13 +78,19 @@ If no LLM key is set, ClearCase still runs end to end in a clearly labeled **heu
 
 ## Run it
 
-Requirements: Python 3.11+, Node 20+.
+**With Docker** (one command, http://localhost:8000):
 
 ```bash
-# 1. keys: paste values into .env (already created with every variable blank)
-# 2. backend
+docker compose up --build
+```
+
+**Without Docker.** Requirements: Python 3.12, Node 24.
+
+```bash
+# 1. keys (optional): cp .env.example .env and fill in what you have
+# 2. backend (exact, hash-locked versions; direct dependencies live in requirements.in)
 cd backend
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 python -m uvicorn app.main:app --port 8000
 # 3. frontend (dev)
 cd ../frontend
@@ -102,7 +108,14 @@ The first sync OCRs about 520 scanned pages locally (roughly 5 to 10 s per page 
 
 Scripts: `python scripts/sync.py [--force]` (sync and build from the CLI), `python scripts/run_digest.py` (print the cached digest).
 
-Tests: `cd backend && python -m pytest -q`. They cover the read-only guard, waterfall math, the verifier (including OCR spacing noise) and signing.
+Tests and lint (the same checks CI runs on every push):
+
+```bash
+pip install --require-hashes -r backend/requirements-dev.txt
+ruff check backend scripts
+(cd backend && python -m pytest -q)        # read-only guard, waterfall math, verifier, signing, auth, X-Ray
+(cd frontend && npm test && npm run typecheck)   # includes checking the server's signatures in browser code
+```
 
 ## Host it (GitHub Pages + Hugging Face Space)
 
@@ -137,7 +150,7 @@ page checks for updates every 30 seconds and shows each change in its "Case move
 - **This is signed selective disclosure, not zero-knowledge.** A provider can verify that each shared claim came from the firm unaltered (Ed25519) and was cut from a specific source (`source_hash`, so the firm can later reveal the source and anyone can check it). That gives the practical benefit of ZK sharing: verify a claim without seeing the file. It is not a ZK-SNARK. Range proofs (for example "coverage ≥ your bill") and Merkle inclusion proofs are on the roadmap.
 - Fee %, lien reductions and payment order are not in the data, so they are adjustable assumptions. Provider bills may overlap with amounts already paid by no-fault or Medicaid; the waterfall lets the attorney untick lines.
 - OCR on low-quality scans can miss text. When the exact quote cannot be located, the viewer opens the right page without a box and says so.
-- See [NOTES_FOR_JUDGES.md](NOTES_FOR_JUDGES.md) and [DATA_NOTES.md](DATA_NOTES.md).
+- See [NOTES_FOR_JUDGES.md](docs/hackathon/NOTES_FOR_JUDGES.md) and [DATA_NOTES.md](docs/hackathon/DATA_NOTES.md).
 
 ## Where data lives
 
@@ -157,3 +170,7 @@ frontend/src/       pages (Dashboard, ShareBuilder, ProviderPortal) and componen
                     Heatmap, DigDeep, SourceViewer with pdf.js highlight overlay, ProviderView)
 scripts/            sync.py, run_digest.py, ocr_documents.py
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
