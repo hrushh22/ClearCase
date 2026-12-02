@@ -59,7 +59,7 @@ def build_timeline(facts: list[dict]) -> dict:
         keep = ("filing", "demand", "offer", "coverage", "lien", "valuation", "risk")
         seen_day = set()
         for f in dated:
-            if f["type"] in keep or (f["type"] == "treatment" and re.search(r"surgery|arthroscopy|IME", f["text"], re.I)):
+            if f["type"] in keep or (f["type"] == "treatment" and re.search(r"surgery|arthroscopy|(?-i:\bIME\b)", f["text"], re.I)):
                 if f["date"] not in seen_day:
                     milestones[f["fact_id"]] = f["text"][:60]
                     seen_day.add(f["date"])

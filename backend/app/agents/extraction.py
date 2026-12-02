@@ -109,7 +109,7 @@ def structured_facts(sources: list[dict], contact_names: list[str] | None = None
                               entity=entity, source_type=st, source_id=sid, quote=" ".join(name.split()[:25]), confidence=1.0))
         elif st == "calendar":
             name = s["title"] or ""
-            ftype = "treatment" if re.search(r"treatment|surgery|arthroscopy|consult|IME|therapy|chiropractic", name, re.I) else "client_event"
+            ftype = "treatment" if re.search(r"treatment|surgery|arthroscopy|consult|(?-i:\bIME\b)|therapy|chiropractic", name, re.I) else "client_event"
             facts.append(Fact(type=ftype, text=name, date=_date(meta.get("start_at")), source_type=st, source_id=sid,
                               quote=" ".join(name.split()[:25]), confidence=1.0))
         elif st == "expense":
@@ -229,9 +229,10 @@ KEYWORDS = [
     (r"\blien\b", "lien"), (r"self-insured|policy|coverage|UM/UIM|no-fault|limits?\b", "coverage"),
     (r"\bdemand\b", "demand"), (r"\boffer\b", "offer"), (r"surgery|arthroscopy|therapy|chiropractic|treat|MRI|imaging|EMG", "treatment"),
     (r"injur|tear|fracture|sprain|radiculopathy|concussion|impingement|diagnos", "injury"),
-    (r"complaint|summons|discovery|deposition|conference|subpoena|bill of particulars|IME", "filing"),
+    (r"(?<!chief )complaint|summons|discovery|deposition|conference|subpoena|bill of particulars|(?-i:\bIME\b)", "filing"),
     (r"contradict|discrepan|denies|three different|not investigated|problem|risk", "risk"),
     (r"worth|valuation|value", "valuation"), (r"out of work|wage|commission", "client_event"),
+    (r"collision|crash|rear-ended|\bstruck\b|slipped|tripped|\bfell\b", "client_event"),  # how the incident happened
 ]
 
 
@@ -269,19 +270,37 @@ def heuristic_facts(sources: list[dict]) -> list[Fact]:
     return facts
 
 
+# tolerant of OCR on faxes, which drops spaces and misreads letters ("Date olsevice:5/11/2023")
+DOS_RX = re.compile(r"(?:dat[ec]\s*o[fl1t]?\s*s[a-z]{2,6}ce|date\s*of\s*visit|visit\s*date|\bDOS\b)\s*[:;#.]?\s*"
+                    r"(\d{1,2}/\d{1,2}/\d{4}|\d{4}-\d{2}-\d{2})", re.I)
+
+
+def _date_of_service(text: str) -> Optional[str]:
+    """The page's own date of service, if it states one (so a pre-incident record is dated as such)."""
+    m = DOS_RX.search(text or "")
+    if not m:
+        return None
+    v = m.group(1)
+    if "-" in v:
+        return v
+    mo, d, y = (int(x) for x in v.split("/"))
+    return f"{y:04d}-{mo:02d}-{d:02d}" if 1 <= mo <= 12 and 1 <= d <= 31 else None
+
+
 def heuristic_doc_facts(doc: dict, pages: list[dict]) -> list[Fact]:
-    """Diagnosis / impression lines from medical and expert documents."""
+    """Diagnosis / impression lines from medical and expert documents, dated by the page's date of service."""
     facts, seen = [], set()
     if doc["doc_type"] not in ("medical_record", "bill", "expert_report"):
         return facts
     for p in pages:
+        dos = _date_of_service(p["text"])
         for line in p["text"].split("\n"):
             if re.search(r"impression|diagnos|ICD.?10|assessment", line, re.I) and 20 < len(line) < 200:
                 key = re.sub(r"\W", "", line.lower())[:60]
                 if key in seen:
                     continue
                 seen.add(key)
-                f = Fact(type="injury", text=line.strip()[:200], source_type="document", source_id=doc["id"], page=p["page"],
+                f = Fact(type="injury", text=line.strip()[:200], date=dos, source_type="document", source_id=doc["id"], page=p["page"],
                          quote=" ".join(line.split()[:25]), confidence=0.4)
                 f.fact_id = fact_id("document", doc["id"], p["page"], f.quote)
                 facts.append(f)

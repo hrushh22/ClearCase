@@ -16,8 +16,10 @@ from ..llm import LLMUnavailable, available_providers, complete_json
 TRACKER = ["Treatment", "Demand sent", "Negotiation", "Litigation", "Settlement"]
 EVIDENCE_RX = [
     ("Settlement", r"settle(d|ment) (reached|agreed)|release (signed|executed)|stipulation of discontinuance|case (settled|closed)"),
-    ("Litigation", r"summons|complaint|verified answer|bill of particulars|discovery|deposition|compliance conference|subpoena|index no|IME|expert exchange|note of issue"),
-    ("Negotiation", r"offer|negotiat|counter"),
+    # IME is matched case-sensitively (re.I made it match "time"); a medical "chief complaint" is not a pleading
+    ("Litigation", r"summons|(?<!chief )complaint|verified answer|bill of particulars|discovery|deposition|compliance conference|"
+                   r"subpoena|index no|(?-i:\bIME\b)|expert exchange|note of issue"),
+    ("Negotiation", r"\boffer|negotiat|\bcounter"),
     ("Demand sent", r"demand (package|letter)|demand .*served|served .*demand"),
     ("Treatment", r"treat|therapy|surgery|chiropractic|physical therapy|arthroscopy"),
 ]
