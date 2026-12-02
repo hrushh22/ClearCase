@@ -87,3 +87,40 @@ def test_eval_run_on_a_dev_case(tmp_path):
     assert r["stage"]["ok"] and r["incident_date"] and all(r["kpis"].values())
     assert r["leakage"]["items"] == []
     assert r["facts"]["found"] >= 0.85 * r["facts"]["gold"]
+
+
+def test_local_provider_asks_for_schema_constrained_json(monkeypatch, tmp_path):
+    import httpx
+    from pydantic import BaseModel
+
+    from app import db, llm
+
+    class Out(BaseModel):
+        stage: str
+
+    sent = {}
+
+    def fake_post(url, json=None, timeout=None, **kw):
+        sent.update(url=url, body=json)
+        return httpx.Response(200, request=httpx.Request("POST", url), json={
+            "model": "qwen3.5-4b-q4_k_m", "usage": {"prompt_tokens": 10, "completion_tokens": 3},
+            "choices": [{"message": {"content": '{"stage": "Negotiation"}'}}]})
+
+    for k in ("GEMINI_API_KEY", "MISTRAL_API_KEY", "GROQ_API_KEY"):
+        monkeypatch.setenv(k, "")
+    monkeypatch.setenv("LOCAL_LLM_URL", "http://127.0.0.1:8080/v1/")
+    monkeypatch.setenv("DATABASE_URL", f"sqlite:///{tmp_path / 'llm.db'}")
+    monkeypatch.setattr(db, "_initialized", False)
+    monkeypatch.setattr(llm.httpx, "post", fake_post)
+    assert llm.available_providers() == ["local"] and llm.bulk_capacity() == "full"
+    assert llm.complete_json("stage", "Which stage?", Out).stage == "Negotiation"
+    assert sent["url"] == "http://127.0.0.1:8080/v1/chat/completions"
+    assert sent["body"]["response_format"]["json_schema"]["schema"] == Out.model_json_schema()
+    assert llm.usage_report()["by_model"][0]["provider"] == "local"
+    monkeypatch.setattr(db, "_initialized", False)
+
+
+def test_an_llm_config_without_its_provider_fails_loudly(tmp_path, monkeypatch):
+    monkeypatch.setenv("LOCAL_LLM_URL", "")
+    with pytest.raises(RuntimeError, match="LOCAL_LLM_URL"):
+        run_case("dev-02", "local", tmp_path, ocr="perfect")
