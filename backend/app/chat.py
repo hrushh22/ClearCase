@@ -122,7 +122,7 @@ def rank(items: list[dict], query: str, k: int, method: str = "lexical") -> list
         scores = {id(it): bm25(d) for it, d in zip(items, docs, strict=True)}
         ranked = sorted(items, key=lambda it: (-(scores[id(it)] + 0.1 * bonus[id(it)]), it.get("date") or ""))
         top = [it for it in ranked if scores[id(it)] > 0][:k]
-        return top or ranked[:12]
+        return top or ranked[:min(k, 12)]
     q = set(_terms(query))
     def score(it):
         words = set(_terms(_doc(it)))
@@ -145,7 +145,7 @@ def rank(items: list[dict], query: str, k: int, method: str = "lexical") -> list
         fused = {i: 1 / (60 + pos[id(items[i])]) + 1 / (60 + r) for r, i in enumerate(dense)}
         return [items[i] for i in sorted(fused, key=lambda i: -fused[i])[:k]]
     top = [it for it in ranked if score(it) > 1][:k]
-    return top or ranked[:12]
+    return top or ranked[:min(k, 12)]
 
 
 def _key_items() -> list[dict]:
