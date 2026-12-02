@@ -101,7 +101,14 @@ _limiters = {p: _Limiter(p) for p in FAILOVER}
 _gemini_model: str | None = None
 
 
+def replay_only() -> bool:
+    """LLM_REPLAY_ONLY=1: answer only from the response cache (evaluation replays in CI); never call a provider."""
+    return env("LLM_REPLAY_ONLY") == "1"
+
+
 def available_providers() -> list[str]:
+    if replay_only():
+        return ["replay"]
     return [p for p in FAILOVER if env(KEYS[p]) and p not in _disabled]
 
 
@@ -217,6 +224,8 @@ def complete_json(task: str, prompt: str, schema: type[T], images: list[bytes] |
     cached = db.one("SELECT response_json FROM llm_cache WHERE key=?", (ckey,))
     if cached:
         return schema.model_validate_json(cached["response_json"])
+    if replay_only():
+        raise LLMUnavailable(f"Replay mode: no recorded answer for '{task}'.")
 
     primary = ROUTES.get(task, "mistral")
     order = [primary] + [p for p in FAILOVER if p != primary]

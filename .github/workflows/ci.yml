@@ -30,6 +30,11 @@ jobs:
       - name: Tests
         working-directory: backend
         run: python -m pytest -q
+      - name: Evaluation on the generated cases (heuristic mode, real OCR)
+        working-directory: backend
+        run: |
+          python -m evals run --split all --config heuristic --ocr real --no-qa --out /tmp/eval.json --gate evals/gates.json
+          python -m evals report /tmp/eval.json >> "$GITHUB_STEP_SUMMARY"
 
   frontend:
     name: Frontend · typecheck + tests + build

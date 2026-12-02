@@ -1,0 +1,15 @@
+{
+ "_comment": "CI fails if the heuristic pipeline drops below these on the generated cases (see docs/EVAL.md). Raise them as the pipeline improves.",
+ "issue_recall_explicit": {"min": 1.0},
+ "issue_precision": {"min": 1.0},
+ "unplanned_findings": {"max": 0},
+ "stage_accuracy": {"min": 1.0},
+ "incident_date_accuracy": {"min": 1.0},
+ "key_fact_recall": {"min": 0.9},
+ "leaked_items": {"max": 0},
+ "kpi_accuracy.case_value": {"min": 1.0},
+ "kpi_accuracy.coverage": {"min": 1.0},
+ "kpi_accuracy.specials": {"min": 1.0},
+ "kpi_accuracy.firm_spend": {"min": 1.0},
+ "kpi_accuracy.liens": {"min": 1.0}
+}
