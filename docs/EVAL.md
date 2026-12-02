@@ -64,6 +64,29 @@ OCR is cached by file hash.
 | A fax date of service came back as "531/2024" | dev | When OCR drops or misreads a date separator, the date is read only if exactly one split of the digits is a real date (5/31, not 53/1). "112/2024" (1/12 or 11/2) stays undated | dev latent 50% → 100% |
 | The two test misses: "11/292022" and "8/20.2023" | **test** (inspected) | The same reader, generalized to any separator OCR produces (`/ . : ,` or none) | test latent 0% → 100%. Because test informed this, holdout was created to measure it cleanly |
 
+## Verifier benchmark
+
+Every LLM-extracted fact must cite a quote that is in the source (checked in code), and the quote must support the
+claim. The benchmark asks whether the verifier can tell a supported claim from an altered one. True pairs are the
+gold key facts with their exact quotes from notes, emails and document pages. Each false pair changes one thing in a
+true claim. `python -m evals verifier --split SPLIT [--config local|groq|...]`.
+
+The code check (no LLM) was designed on dev; test and holdout were scored afterwards:
+
+| | dev | test | holdout |
+|---|---|---|---|
+| True claims accepted | 100% (119/119) | 100% (120/120) | 100% (122/122) |
+| Amount changed: caught | 100% (48/48) | 100% (49/49) | 100% (50/50) |
+| Date changed: caught | 46% (18/39) | 45% (19/42) | 42% (19/45) |
+| Body side swapped: caught | 100% (16/16) | 100% (20/20) | 100% (16/16) |
+| Provider swapped: caught | 100% (34/34) | 100% (33/33) | 100% (33/33) |
+| Meaning reversed (denies → reports): caught | 0% (0/6) | 0% (0/6) | 0% (0/6) |
+
+A changed date is caught only when the quote states a date; otherwise the date usually comes from the record's
+header and the quote alone can't settle it. Reversed meaning is left to the LLM check, which has no rows yet. The
+true claims here are clean gold text; an LLM's paraphrases are messier, so the false-rejection rate on real
+extractions still has to be measured. A flagged fact is marked partial: shown with a caution, never shared.
+
 ## Known limits
 
 - **The latent issue depends on reading one faxed line.** On holdout it was found in 1 of 3 cases with real OCR and
