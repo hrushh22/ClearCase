@@ -233,13 +233,13 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Glenhaven Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $2,885.57 on 2025-04-08"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Glenhaven Medical Center treatment charges - CT and x-ray imaging"
+     "quote": "Expense $1,971.78 on 2025-04-13"
     },
     {
      "source_type": "note",
@@ -260,31 +260,31 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $580.24 on 2025-04-10"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $365.59 on 2025-05-15"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $318.64 on 2026-01-28"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $340.48 on 2026-02-19"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $336.44 on 2026-03-30"
     }
    ]
   },
@@ -299,7 +299,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Thornbury Imaging treatment charges - MRI left shoulder"
+     "quote": "Expense $2,569.81 on 2025-04-29"
     },
     {
      "source_type": "note",
@@ -320,13 +320,13 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Brightmoor Chiropractic treatment charges - 8 chiropractic visits"
+     "quote": "Expense $776.32 on 2025-05-11"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Brightmoor Chiropractic treatment charges - 8 chiropractic visits"
+     "quote": "Expense $776.32 on 2025-06-10"
     },
     {
      "source_type": "note",
@@ -347,7 +347,7 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Stonemere Medical Group treatment charges - urgent care visit"
+     "quote": "Expense $299.50 on 2025-04-13"
     }
    ]
   },
@@ -964,7 +964,7 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Kestrel Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $580.24 on 2025-04-10"
     }
    ]
   },
@@ -1073,7 +1073,7 @@
   }
  ],
  "privileged": [
-  "$100,000",
+  "$214,000",
   "$26,000",
   "$43,000",
   "$75,500",

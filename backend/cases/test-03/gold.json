@@ -254,19 +254,19 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Kestrel Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,376.73 on 2025-03-17"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Kestrel Medical Center treatment charges - x-ray imaging"
+     "quote": "Expense $1,558.01 on 2025-03-13"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Kestrel Medical Center treatment charges - MRI lumbar spine"
+     "quote": "Expense $1,705.17 on 2025-04-08"
     },
     {
      "source_type": "note",
@@ -287,43 +287,43 @@
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $639.69 on 2025-03-20"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+     "quote": "Expense $20,961.05 on 2025-03-27"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $279.20 on 2025-04-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $277.99 on 2025-05-25"
     },
     {
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $337.45 on 2025-06-26"
     },
     {
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $308.01 on 2025-08-20"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $2,422.27 on 2025-07-21"
     },
     {
      "source_type": "note",
@@ -344,19 +344,19 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+     "quote": "Expense $1,456.74 on 2025-05-07"
     },
     {
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+     "quote": "Expense $1,456.74 on 2025-06-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-13",
      "page": null,
-     "quote": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+     "quote": "Expense $1,456.74 on 2025-07-08"
     },
     {
      "source_type": "note",
@@ -821,7 +821,7 @@
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $639.69 on 2025-03-20"
     }
    ]
   },
@@ -947,9 +947,9 @@
  ],
  "privileged": [
   "$135,500",
+  "$206,000",
   "$262,500",
   "$330,000",
-  "$500,000",
   "$87,500",
   "different accounts",
   "lumbar strain"

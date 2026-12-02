@@ -217,7 +217,7 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Cedarholm Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,634.94 on 2026-03-09"
     },
     {
      "source_type": "note",
@@ -238,37 +238,37 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $634.65 on 2026-03-16"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $296.51 on 2026-04-23"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $317.00 on 2026-05-31"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $292.53 on 2026-06-15"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $273.76 on 2026-08-05"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $2,205.29 on 2026-07-10"
     }
    ]
   },
@@ -283,7 +283,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Wrenfield Imaging treatment charges - MRI lumbar spine"
+     "quote": "Expense $2,121.99 on 2026-04-05"
     },
     {
      "source_type": "note",
@@ -304,13 +304,13 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Pinecrest Chiropractic treatment charges - 7 chiropractic visits"
+     "quote": "Expense $770.00 on 2026-04-01"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Pinecrest Chiropractic treatment charges - 7 chiropractic visits"
+     "quote": "Expense $770.00 on 2026-04-25"
     },
     {
      "source_type": "note",
@@ -331,7 +331,7 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Halcyon Medical Group treatment charges - urgent care visit"
+     "quote": "Expense $338.25 on 2026-03-12"
     }
    ]
   },
@@ -699,7 +699,7 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $634.65 on 2026-03-16"
     }
    ]
   },
@@ -792,7 +792,7 @@
   }
  ],
  "privileged": [
-  "$50,000"
+  "$98,000"
  ],
  "provider_private": {
   "Cedarholm Medical Center": [

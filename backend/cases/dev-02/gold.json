@@ -203,13 +203,13 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Stonemere Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,028.58 on 2025-09-25"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Stonemere Medical Center treatment charges - MRI right shoulder"
+     "quote": "Expense $2,797.80 on 2025-10-23"
     },
     {
      "source_type": "note",
@@ -230,31 +230,31 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $497.97 on 2025-10-12"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $291.29 on 2025-11-24"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $340.06 on 2025-12-27"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $285.68 on 2026-01-20"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $358.14 on 2026-02-13"
     },
     {
      "source_type": "note",
@@ -275,19 +275,19 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $965.65 on 2025-11-22"
     },
     {
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $965.65 on 2025-12-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $965.65 on 2026-01-05"
     },
     {
      "source_type": "note",
@@ -676,7 +676,7 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $497.97 on 2025-10-12"
     }
    ]
   },
@@ -769,7 +769,7 @@
   }
  ],
  "privileged": [
-  "$100,000",
+  "$157,000",
   "different accounts"
  ],
  "provider_private": {

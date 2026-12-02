@@ -226,7 +226,7 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Stonemere Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $3,700.88 on 2025-11-10"
     },
     {
      "source_type": "note",
@@ -247,37 +247,37 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $469.13 on 2025-11-15"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $291.86 on 2025-12-15"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $290.44 on 2026-01-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $272.07 on 2026-02-12"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $245.82 on 2026-04-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $2,260.92 on 2026-03-07"
     },
     {
      "source_type": "note",
@@ -298,7 +298,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Larkspur Imaging treatment charges - MRI lumbar spine"
+     "quote": "Expense $2,338.29 on 2025-11-16"
     },
     {
      "source_type": "note",
@@ -319,19 +319,19 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Marlowe Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,458.16 on 2025-12-14"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Marlowe Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,458.16 on 2026-01-08"
     },
     {
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Marlowe Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,458.16 on 2026-02-15"
     },
     {
      "source_type": "note",
@@ -352,13 +352,13 @@
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Thornbury Chiropractic treatment charges - 7 chiropractic visits"
+     "quote": "Expense $623.21 on 2025-11-25"
     },
     {
      "source_type": "expense",
      "source_id": "exp-13",
      "page": null,
-     "quote": "Thornbury Chiropractic treatment charges - 8 chiropractic visits"
+     "quote": "Expense $712.24 on 2025-12-30"
     },
     {
      "source_type": "note",
@@ -654,7 +654,7 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Elderglen Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $469.13 on 2025-11-15"
     }
    ]
   },
@@ -747,7 +747,7 @@
   }
  ],
  "privileged": [
-  "$25,000"
+  "$63,000"
  ],
  "provider_private": {
   "Stonemere Medical Center": [

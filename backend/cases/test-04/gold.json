@@ -232,7 +232,7 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Harrowgate Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,421.58 on 2025-07-14"
     },
     {
      "source_type": "note",
@@ -253,37 +253,37 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $650.23 on 2025-07-19"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $315.10 on 2025-08-29"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $286.82 on 2026-04-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $267.64 on 2026-05-16"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $300.92 on 2026-07-23"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $16,388.83 on 2026-06-18"
     }
    ]
   },
@@ -298,7 +298,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Fernhollow Imaging treatment charges - MRI left shoulder"
+     "quote": "Expense $2,206.19 on 2025-08-01"
     },
     {
      "source_type": "note",
@@ -319,19 +319,19 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $1,016.54 on 2025-09-04"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $1,016.54 on 2026-04-06"
     },
     {
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Wrenfield Physical Therapy treatment charges - 9 physical therapy sessions"
+     "quote": "Expense $1,306.98 on 2026-05-08"
     },
     {
      "source_type": "note",
@@ -352,7 +352,7 @@
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Cedarholm Medical Group treatment charges - urgent care visit"
+     "quote": "Expense $633.27 on 2025-07-13"
     }
    ]
   },
@@ -757,7 +757,7 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $650.23 on 2025-07-19"
     }
    ]
   },
@@ -850,7 +850,7 @@
   }
  ],
  "privileged": [
-  "$50,000",
+  "$119,000",
   "cervical strain"
  ],
  "provider_private": {

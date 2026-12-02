@@ -216,7 +216,7 @@ class CaseWriter:
 
     def expense(self, day: date, total: float, note: str) -> Rec:
         rec = Rec("expense", self._id("exp"), note)
-        rec.anchors["note"] = note
+        rec.anchors["note"] = f"Expense {money(total)} on {iso(day)}"  # the line ClearCase quotes for an expense entry
         self.expenses.append({"id": rec.id, "date": iso(day), "total": round(total, 2), "note": note})
         return rec
 
@@ -436,6 +436,7 @@ class CaseWriter:
         self.cf_doi = self.custom("Date of Incident", "date", iso(self.incident))
         self.custom("Incident Location", "text_line", f"{self.location}, {N.CITY}")
         self.cf_value = self.custom("Estimated Case Value", "currency", float(self.case_value))
+        self.privileged.append(money0(self.case_value))
         self.cf_specials = None  # written after the tally
         if p.has("limit_conflict"):  # the field was filled at intake from the exchange of information; the insurer later confirms less
             stale = self.limit_pp * 2
@@ -742,7 +743,6 @@ class CaseWriter:
         self.qa.append({"q": "What are the at-fault party's liability limits?", "expect": [[money0(self.limit_pp)]],
                         "refs": [cov.ref("limits")]})
         self.qa.append({"q": "Who is the defendant's insurance carrier?", "expect": [[self.insurer]], "refs": [cov.ref("limits")]})
-        self.privileged.append(money0(self.limit_pp))
         if p.has("limit_conflict"):
             self.plants_written.append("limit_conflict")
             self.contradictions.append({"id": "limit_conflict", "kind": "limit", "accept": ["coverage"], "difficulty": "explicit",
@@ -914,7 +914,8 @@ class CaseWriter:
             ])
             self.fact("demand", "demand", f"Demand of {money0(self.demand_amount)} served {iso(self.demand_date)}", [n.ref("demand")],
                       value=float(self.demand_amount))
-            self.privileged.append(money0(self.demand_amount))
+            if self.demand_amount != self.limit_pp:  # a policy-limits demand repeats the (shareable) coverage figure
+                self.privileged.append(money0(self.demand_amount))
             self.task("Draft demand package", "Assemble records, bills and wage documentation.", self.demand_date, True)
         if level >= 2:
             o1 = round(self.demand_amount * rng.uniform(0.18, 0.3) / 500) * 500

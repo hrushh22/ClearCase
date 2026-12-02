@@ -243,13 +243,13 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Northwind Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $3,382.86 on 2025-04-19"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Northwind Medical Center treatment charges - x-ray imaging"
+     "quote": "Expense $1,061.05 on 2025-04-21"
     },
     {
      "source_type": "note",
@@ -270,37 +270,37 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $545.76 on 2025-04-11"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+     "quote": "Expense $16,264.50 on 2025-04-21"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $376.97 on 2025-05-25"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $259.55 on 2025-06-22"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $319.06 on 2025-07-09"
     },
     {
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $379.05 on 2025-08-22"
     },
     {
      "source_type": "note",
@@ -321,7 +321,7 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Pinecrest Imaging treatment charges - MRI right knee"
+     "quote": "Expense $2,780.08 on 2025-05-10"
     },
     {
      "source_type": "note",
@@ -342,19 +342,19 @@
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Bayfront Physical Therapy treatment charges - 6 physical therapy sessions"
+     "quote": "Expense $848.16 on 2025-06-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Bayfront Physical Therapy treatment charges - 6 physical therapy sessions"
+     "quote": "Expense $848.16 on 2025-06-23"
     },
     {
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Bayfront Physical Therapy treatment charges - 7 physical therapy sessions"
+     "quote": "Expense $989.52 on 2025-07-11"
     },
     {
      "source_type": "note",
@@ -375,13 +375,13 @@
      "source_type": "expense",
      "source_id": "exp-13",
      "page": null,
-     "quote": "Ambervale Chiropractic treatment charges - 5 chiropractic visits"
+     "quote": "Expense $438.90 on 2025-05-08"
     },
     {
      "source_type": "expense",
      "source_id": "exp-14",
      "page": null,
-     "quote": "Ambervale Chiropractic treatment charges - 5 chiropractic visits"
+     "quote": "Expense $438.90 on 2025-05-25"
     },
     {
      "source_type": "note",
@@ -402,7 +402,7 @@
      "source_type": "expense",
      "source_id": "exp-15",
      "page": null,
-     "quote": "Ivybrook Medical Group treatment charges - urgent care visit"
+     "quote": "Expense $521.64 on 2025-04-19"
     }
    ]
   },
@@ -892,7 +892,7 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $545.76 on 2025-04-11"
     }
    ]
   },
@@ -1019,7 +1019,7 @@
  "privileged": [
   "$13,500",
   "$20,000",
-  "$25,000",
+  "$57,000",
   "$7,000",
   "cervical strain"
  ],

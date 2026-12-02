@@ -231,13 +231,13 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Dunmore Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $3,312.62 on 2026-04-20"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Dunmore Medical Center treatment charges - x-ray imaging"
+     "quote": "Expense $2,022.23 on 2026-04-17"
     },
     {
      "source_type": "note",
@@ -258,43 +258,43 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $637.96 on 2026-04-11"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+     "quote": "Expense $20,417.69 on 2026-04-23"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $343.21 on 2026-05-29"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $311.50 on 2026-06-22"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $268.60 on 2026-07-10"
     },
     {
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $339.28 on 2026-10-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $17,857.72 on 2026-08-14"
     },
     {
      "source_type": "note",
@@ -315,7 +315,7 @@
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Yarrowby Imaging treatment charges - MRI left knee"
+     "quote": "Expense $2,561.39 on 2026-05-13"
     },
     {
      "source_type": "note",
@@ -336,19 +336,19 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+     "quote": "Expense $1,035.06 on 2026-05-24"
     },
     {
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+     "quote": "Expense $1,035.06 on 2026-06-22"
     },
     {
      "source_type": "expense",
      "source_id": "exp-13",
      "page": null,
-     "quote": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+     "quote": "Expense $1,035.06 on 2026-07-07"
     },
     {
      "source_type": "note",
@@ -629,7 +629,7 @@
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Fernhollow Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $637.96 on 2026-04-11"
     }
    ]
   },
@@ -722,7 +722,7 @@
   }
  ],
  "privileged": [
-  "$100,000"
+  "$170,000"
  ],
  "provider_private": {
   "Dunmore Medical Center": [

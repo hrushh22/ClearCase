@@ -216,7 +216,7 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Halcyon Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,787.88 on 2025-10-02"
     },
     {
      "source_type": "note",
@@ -237,37 +237,37 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $627.14 on 2025-10-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $299.04 on 2025-11-20"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $240.12 on 2026-07-19"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $349.15 on 2026-07-29"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $325.70 on 2026-10-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $22,267.40 on 2026-09-07"
     }
    ]
   },
@@ -282,7 +282,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Cedarholm Imaging treatment charges - MRI right shoulder"
+     "quote": "Expense $2,654.70 on 2025-10-23"
     },
     {
      "source_type": "note",
@@ -705,7 +705,7 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $627.14 on 2025-10-18"
     }
    ]
   },
@@ -798,7 +798,7 @@
   }
  ],
  "privileged": [
-  "$50,000",
+  "$82,000",
   "cervical strain"
  ],
  "provider_private": {

@@ -256,19 +256,19 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Ambervale Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $3,116.55 on 2025-04-23"
     },
     {
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Ambervale Medical Center treatment charges - x-ray imaging"
+     "quote": "Expense $943.24 on 2025-04-16"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Ambervale Medical Center treatment charges - MRI lumbar spine"
+     "quote": "Expense $2,749.53 on 2025-05-13"
     },
     {
      "source_type": "note",
@@ -289,43 +289,43 @@
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $594.86 on 2025-04-18"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+     "quote": "Expense $22,514.53 on 2025-04-30"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $320.55 on 2025-06-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $317.74 on 2026-01-02"
     },
     {
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $338.23 on 2026-02-03"
     },
     {
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $324.84 on 2026-04-19"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $2,622.34 on 2026-03-10"
     },
     {
      "source_type": "note",
@@ -346,19 +346,19 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,188.16 on 2025-06-07"
     },
     {
      "source_type": "expense",
      "source_id": "exp-12",
      "page": null,
-     "quote": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,188.16 on 2026-01-10"
     },
     {
      "source_type": "expense",
      "source_id": "exp-13",
      "page": null,
-     "quote": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+     "quote": "Expense $1,188.16 on 2026-02-03"
     },
     {
      "source_type": "note",
@@ -379,13 +379,13 @@
      "source_type": "expense",
      "source_id": "exp-14",
      "page": null,
-     "quote": "Bayfront Chiropractic treatment charges - 8 chiropractic visits"
+     "quote": "Expense $756.56 on 2025-05-25"
     },
     {
      "source_type": "expense",
      "source_id": "exp-15",
      "page": null,
-     "quote": "Bayfront Chiropractic treatment charges - 9 chiropractic visits"
+     "quote": "Expense $851.13 on 2025-06-24"
     },
     {
      "source_type": "note",
@@ -836,7 +836,7 @@
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $594.86 on 2025-04-18"
     }
    ]
   },
@@ -946,9 +946,9 @@
  ],
  "privileged": [
   "$149,000",
+  "$199,000",
   "$240,500",
   "$318,000",
-  "$500,000",
   "$86,000",
   "different accounts"
  ],

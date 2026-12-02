@@ -217,7 +217,7 @@
      "source_type": "expense",
      "source_id": "exp-1",
      "page": null,
-     "quote": "Ivybrook Medical Center treatment charges - emergency department visit"
+     "quote": "Expense $4,680.32 on 2026-05-08"
     },
     {
      "source_type": "note",
@@ -238,37 +238,37 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $558.21 on 2026-05-10"
     },
     {
      "source_type": "expense",
      "source_id": "exp-3",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $356.15 on 2026-06-15"
     },
     {
      "source_type": "expense",
      "source_id": "exp-4",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $356.56 on 2026-08-01"
     },
     {
      "source_type": "expense",
      "source_id": "exp-5",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $281.05 on 2026-08-28"
     },
     {
      "source_type": "expense",
      "source_id": "exp-6",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+     "quote": "Expense $323.26 on 2026-10-29"
     },
     {
      "source_type": "expense",
      "source_id": "exp-7",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+     "quote": "Expense $2,100.82 on 2026-09-27"
     },
     {
      "source_type": "note",
@@ -289,7 +289,7 @@
      "source_type": "expense",
      "source_id": "exp-8",
      "page": null,
-     "quote": "Valemont Imaging treatment charges - MRI lumbar spine"
+     "quote": "Expense $2,458.92 on 2026-06-02"
     },
     {
      "source_type": "note",
@@ -310,13 +310,13 @@
      "source_type": "expense",
      "source_id": "exp-9",
      "page": null,
-     "quote": "Bayfront Chiropractic treatment charges - 5 chiropractic visits"
+     "quote": "Expense $572.10 on 2026-05-21"
     },
     {
      "source_type": "expense",
      "source_id": "exp-10",
      "page": null,
-     "quote": "Bayfront Chiropractic treatment charges - 6 chiropractic visits"
+     "quote": "Expense $686.52 on 2026-06-13"
     },
     {
      "source_type": "note",
@@ -337,7 +337,7 @@
      "source_type": "expense",
      "source_id": "exp-11",
      "page": null,
-     "quote": "Wrenfield Medical Group treatment charges - urgent care visit"
+     "quote": "Expense $524.71 on 2026-05-08"
     }
    ]
   },
@@ -694,7 +694,7 @@
      "source_type": "expense",
      "source_id": "exp-2",
      "page": null,
-     "quote": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+     "quote": "Expense $558.21 on 2026-05-10"
     }
    ]
   },
@@ -787,7 +787,7 @@
   }
  ],
  "privileged": [
-  "$50,000"
+  "$81,000"
  ],
  "provider_private": {
   "Ivybrook Medical Center": [
