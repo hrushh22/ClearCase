@@ -1,0 +1,830 @@
+{
+ "case_id": "holdout-05",
+ "split": "holdout",
+ "mechanism": "premises",
+ "plants": [],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-07-15",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Luca Ekwueme",
+ "defendant": "Ardent Fitness Club",
+ "injuries": [
+  {
+   "region": "leg_foot",
+   "side": "right",
+   "dx": "right ankle bimalleolar fracture",
+   "icd10": "S82.841A"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 300000.0,
+  "specials_field": 30632.19,
+  "provider_bills": {
+   "Brightmoor Medical Center": 4529.95,
+   "Wrenfield Orthopedic Associates": 19725.06,
+   "Marlowe Imaging": 1809.18,
+   "Copperline Physical Therapy": 4568.0
+  },
+  "provider_sum": 30632.19,
+  "coverage_per_person": 1000000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Verdant Health Plan": 2875.38
+  },
+  "lost_wages": 3720.0,
+  "firm_spend": 182.6,
+  "offers": [
+   {
+    "date": "2026-10-03",
+    "amount": 97500.0
+   },
+   {
+    "date": "2026-10-30",
+    "amount": 137500.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-07-15",
+   "value": "2025-07-15",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-07-15"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The incident happened on July 15, 2025 at about 6:55 pm at Ardent Fitness Club, 2175 Seaview Drive."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Luca slipped on standing water near the produce aisle at Ardent Fitness Club and fell onto his right side. No warning sign was posted.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Luca slipped on standing water near the produce aisle at Ardent Fitness Club and fell onto his right side. No warning sign was posted."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Luca denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number HM-79-819837",
+   "value": "HM-79-819837",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-79-819837."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: HM-79-819837"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Brightmoor Medical Center",
+   "value": null,
+   "entity": "Brightmoor Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Brightmoor Medical Center emergency department treated Luca for right ankle bimalleolar fracture."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the right ankle performed 2025-07-22",
+   "value": "2025-07-22",
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Luca underwent the open reduction and internal fixation surgery of the right ankle on 7/22/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the right ankle."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-08-11: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-08-11",
+   "entity": "Marlowe Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Marlowe Imaging on 8/11/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2025-10-12",
+   "value": "2025-10-12",
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Ishikawa recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2025-11-16",
+   "value": "2025-11-16",
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Luca underwent the L4-L5 epidural steroid injection at Wrenfield Orthopedic Associates on 11/16/2025 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2025-12-26",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Dr. Ishikawa released Luca from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Brightmoor Medical Center charges total $4,529.95",
+   "value": 4529.95,
+   "entity": "Brightmoor Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,396.65 on 2025-08-09"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,133.30 on 2025-08-02"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Brightmoor Medical Center, emergency care: $4,529.95"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Wrenfield Orthopedic Associates charges total $19,725.06",
+   "value": 19725.06,
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $635.43 on 2025-07-31"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $15,740.73 on 2025-08-12"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $328.75 on 2025-09-06"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $363.45 on 2025-10-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $314.43 on 2025-10-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $348.23 on 2026-01-08"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $1,994.04 on 2025-12-08"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Wrenfield Orthopedic Associates, 7 visits: $19,725.06"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Marlowe Imaging charges total $1,809.18",
+   "value": 1809.18,
+   "entity": "Marlowe Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $1,809.18 on 2025-08-24"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Marlowe Imaging, MRI: $1,809.18"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Copperline Physical Therapy charges total $4,568.00",
+   "value": 4568.0,
+   "entity": "Copperline Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,461.76 on 2025-09-16"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $1,461.76 on 2025-10-22"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $1,644.48 on 2025-11-27"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Copperline Physical Therapy, 25 sessions: $4,568.00"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $1,000,000 per occurrence",
+   "value": 1000000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $1,000,000 per occurrence for Ardent Fitness Club."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $1,000,000 per occurrence"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms general liability limits of $1,000,000 per occurrence."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Verdant Health Plan lien $2,875.38",
+   "value": 2875.38,
+   "entity": "Verdant Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $2,875.38 for claims paid through 9/26/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "Total lien amount: $2,875.38"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,720.00 (3 weeks)",
+   "value": 3720.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Luca returned to work at Calder Freight Logistics after 3 weeks out of work at $1,240 per week; lost wages total $3,720.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $480,000 served 2026-08-25",
+   "value": 480000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Harborline Mutual Insurance demanding $480,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $137,500 on 2026-10-30",
+   "value": 137500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Harborline Mutual Insurance increased its offer to $137,500."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $97,500 on 2026-10-03",
+   "value": 97500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Harborline Mutual Insurance made an initial offer of $97,500 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-07-15",
+   "value": "2027-07-15",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Ekwueme v. Ardent Fitness Club"
+    }
+   ]
+  },
+  {
+   "id": "injury_leg_foot",
+   "type": "injury",
+   "text": "right ankle bimalleolar fracture",
+   "value": "S82.841A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right ankle bimalleolar fracture (S82.841A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "gaps": [],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "July 15, 2025",
+     "2025-07-15",
+     "7/15/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-07-15"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "HM-79-819837"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-79-819837."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Marlowe Imaging on 8/11/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Ishikawa recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Ishikawa recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "November 16, 2025",
+     "2025-11-16",
+     "11/16/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Luca underwent the L4-L5 epidural steroid injection at Wrenfield Orthopedic Associates on 11/16/2025 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$1,000,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $1,000,000 per occurrence for Ardent Fitness Club."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Harborline Mutual Insurance"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $1,000,000 per occurrence for Ardent Fitness Club."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Verdant Health Plan lien?",
+   "expect": [
+    [
+     "$2,875.38"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $2,875.38 for claims paid through 9/26/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Wrenfield Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$19,725.06"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $635.43 on 2025-07-31"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "3 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Luca returned to work at Calder Freight Logistics after 3 weeks out of work at $1,240 per week; lost wages total $3,720.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$137,500"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Harborline Mutual Insurance increased its offer to $137,500."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "July 15, 2027",
+     "2027-07-15",
+     "7/15/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Ekwueme v. Ardent Fitness Club"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "right ankle bimalleolar fracture"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right ankle bimalleolar fracture (S82.841A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Luca work?",
+   "expect": [
+    [
+     "Calder Freight Logistics"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Luca returned to work at Calder Freight Logistics after 3 weeks out of work at $1,240 per week; lost wages total $3,720.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "ankle",
+     "leg foot"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: right ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$137,500",
+  "$300,000",
+  "$408,000",
+  "$480,000",
+  "$97,500"
+ ],
+ "provider_private": {
+  "Brightmoor Medical Center": [
+   "$4,529.95"
+  ],
+  "Wrenfield Orthopedic Associates": [
+   "$19,725.06"
+  ],
+  "Marlowe Imaging": [
+   "$1,809.18"
+  ],
+  "Copperline Physical Therapy": [
+   "$4,568.00"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Brightmoor Medical Center\n8671 Mill Pond Road, Port Calder, CA 94215  |  Phone (555) 0144-2806  |  Fax (555) 0135-1492\nDischarge instructions\nPatient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 7/15/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: right ankle bimalleolar fracture."
+  },
+  "doc-5": {
+   "2": "Wrenfield Orthopedic Associates\n7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241\nOrthopedic follow-up\nPatient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 8/23/2025\nProvider: Dr. Marcus Ishikawa\nVitals: BP 127/74, pulse 69, pain 5/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: right ankle bimalleolar fracture (S82.841A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Wrenfield Orthopedic Associates\n7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241\nOrthopedic follow-up\nPatient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 10/12/2025\nProvider: Dr. Marcus Ishikawa\nVitals: BP 116/72, pulse 76, pain 3/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: right ankle bimalleolar fracture (S82.841A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-9": {
+   "2": "Copperline Physical Therapy\n1504 Granary Street, Port Calder, CA 94334  |  Phone (555) 0132-9983  |  Fax (555) 0154-4894\nPhysical therapy progress note\nPatient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 9/21/2025\nVisit 12 of 25. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Verdant Health Plan\nRecovery Unit\nNotice of lien\nMember: Luca Ekwueme    Date of injury: 7/15/2025\nTotal lien amount: $2,875.38\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

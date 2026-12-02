@@ -1,0 +1,874 @@
+{
+ "case_id": "holdout-01",
+ "split": "holdout",
+ "mechanism": "premises",
+ "plants": [
+  "date_conflict",
+  "imaging_missing",
+  "overdue_request",
+  "prior_injury",
+  "records_without_bill",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-06-19",
+ "stage": "Demand sent",
+ "clio_stage": "Demand",
+ "client": "Owen Vasquez",
+ "defendant": "Freshway Grocers",
+ "injuries": [
+  {
+   "region": "leg_foot",
+   "side": "left",
+   "dx": "left ankle bimalleolar fracture",
+   "icd10": "S82.842A"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 270000.0,
+  "specials_field": 34644.85,
+  "provider_bills": {
+   "Pinecrest Medical Center": 6257.27,
+   "Copperline Orthopedic Associates": 28387.58
+  },
+  "provider_sum": 34644.85,
+  "coverage_per_person": 500000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Verdant Health Plan": 2657.14
+  },
+  "lost_wages": 3780.0,
+  "firm_spend": 135.06,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-06-19",
+   "value": "2025-06-19",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-19"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The incident happened on June 19, 2025 at about 6:55 pm at Freshway Grocers, 2464 Wexford Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Owen slipped on standing water near the produce aisle at Freshway Grocers and fell onto his left side. No warning sign was posted.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Owen slipped on standing water near the produce aisle at Freshway Grocers and fell onto his left side. No warning sign was posted."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Owen denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number IC-33-486881",
+   "value": "IC-33-486881",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-33-486881."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: IC-33-486881"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Pinecrest Medical Center",
+   "value": null,
+   "entity": "Pinecrest Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Pinecrest Medical Center emergency department treated Owen for left ankle bimalleolar fracture."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the left ankle performed 2025-06-27",
+   "value": "2025-06-27",
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Owen underwent the open reduction and internal fixation surgery of the left ankle on 6/27/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the left ankle."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-07-18: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-07-18",
+   "entity": "Pinecrest Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Pinecrest Medical Center on 7/18/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-04-07",
+   "value": "2026-04-07",
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-05-14",
+   "value": "2026-05-14",
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Owen underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 5/14/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-06-18",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Dr. Adeyemi released Owen from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Pinecrest Medical Center charges total $6,257.27",
+   "value": 6257.27,
+   "entity": "Pinecrest Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $2,915.65 on 2025-07-09"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,660.87 on 2025-07-08"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $1,680.75 on 2025-08-05"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Pinecrest Medical Center, emergency care: $6,257.27"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Copperline Orthopedic Associates charges total $28,387.58",
+   "value": 28387.58,
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $647.40 on 2025-07-05"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $23,930.06 on 2025-07-17"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $330.35 on 2025-08-19"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $248.04 on 2026-03-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $332.95 on 2026-04-22"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $243.44 on 2026-06-30"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $2,655.34 on 2026-05-29"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates, 7 visits: $28,387.58"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $500,000 per occurrence",
+   "value": 500000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing general liability limits of $500,000 per occurrence for Freshway Grocers."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $500,000 per occurrence"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms general liability limits of $500,000 per occurrence."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Verdant Health Plan lien $2,657.14",
+   "value": 2657.14,
+   "entity": "Verdant Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $2,657.14 for claims paid through 9/1/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "Total lien amount: $2,657.14"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,780.00 (4 weeks)",
+   "value": 3780.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Owen returned to work at Maple and Rye Bakery after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $432,000 served 2026-10-26",
+   "value": 432000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Ironwood Casualty Company demanding $432,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-06-19",
+   "value": "2027-06-19",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Vasquez v. Freshway Grocers"
+    }
+   ]
+  },
+  {
+   "id": "injury_leg_foot",
+   "type": "injury",
+   "text": "left ankle bimalleolar fracture",
+   "value": "S82.842A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left ankle bimalleolar fracture (S82.842A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident lumbar strain on 2024-04-16",
+   "value": "2024-04-16",
+   "entity": "Harrowgate Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-06-19",
+    "2025-06-24"
+   ],
+   "summary": "The incident field says 2025-06-19; the adjuster's email says 2025-06-24.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-19"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per the store's policy claim file, the incident occurred on 6/24/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2024-04-16"
+   ],
+   "summary": "The client denies prior injuries; Harrowgate Family Medicine treated a lumbar strain on 2024-04-16.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Owen denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-08-25",
+    "2026-03-11"
+   ],
+   "summary": "No treatment between 2025-08-25 and 2026-03-11 (198 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-7",
+     "page": null,
+     "quote": "Owen resumed treatment with Dr. Adeyemi after a long break; he said he could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Northwind Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Northwind Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Copperline Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Copperline Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Copperline Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the lumbar spine is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Pinecrest Medical Center on 7/18/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "June 19, 2025",
+     "2025-06-19",
+     "6/19/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-19"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "IC-33-486881"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-33-486881."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Pinecrest Medical Center on 7/18/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Adeyemi recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "May 14, 2026",
+     "2026-05-14",
+     "5/14/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Owen underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 5/14/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$500,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing general liability limits of $500,000 per occurrence for Freshway Grocers."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Ironwood Casualty Company"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing general liability limits of $500,000 per occurrence for Freshway Grocers."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Verdant Health Plan lien?",
+   "expect": [
+    [
+     "$2,657.14"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $2,657.14 for claims paid through 9/1/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Copperline Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$28,387.58"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $647.40 on 2025-07-05"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "4 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Owen returned to work at Maple and Rye Bakery after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "June 19, 2027",
+     "2027-06-19",
+     "6/19/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Vasquez v. Freshway Grocers"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left ankle bimalleolar fracture"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left ankle bimalleolar fracture (S82.842A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Owen work?",
+   "expect": [
+    [
+     "Maple and Rye Bakery"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Owen returned to work at Maple and Rye Bakery after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "ankle",
+     "leg foot"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$270,000",
+  "$432,000",
+  "lumbar strain"
+ ],
+ "provider_private": {
+  "Pinecrest Medical Center": [
+   "$6,257.27"
+  ],
+  "Copperline Orthopedic Associates": [
+   "$28,387.58"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Pinecrest Medical Center\n8942 Mill Pond Road, Port Calder, CA 94924  |  Phone (555) 0157-5021  |  Fax (555) 0126-3328\nDischarge instructions\nPatient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/19/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left ankle bimalleolar fracture."
+  },
+  "doc-5": {
+   "2": "Copperline Orthopedic Associates\n6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362\nOrthopedic follow-up\nPatient: Owen Vasquez    DOB: 6/6/1977    Date of service: 7/28/2025\nProvider: Dr. Lucia Adeyemi\nVitals: BP 123/79, pulse 81, pain 4/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: left ankle bimalleolar fracture (S82.842A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Copperline Orthopedic Associates\n6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362\nOrthopedic follow-up\nPatient: Owen Vasquez    DOB: 6/6/1977    Date of service: 4/7/2026\nProvider: Dr. Lucia Adeyemi\nVitals: BP 124/85, pulse 77, pain 4/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: left ankle bimalleolar fracture (S82.842A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-8": {
+   "2": "Northwind Physical Therapy\n9839 Juniper Court, Port Calder, CA 94751  |  Phone (555) 0140-3054  |  Fax (555) 0132-9490\nPhysical therapy progress note\nPatient: Owen Vasquez    DOB: 6/6/1977    Date of service: 8/14/2025\nVisit 9 of 18. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-9": {
+   "1": "Verdant Health Plan\nRecovery Unit\nNotice of lien\nMember: Owen Vasquez    Date of injury: 6/19/2025\nTotal lien amount: $2,657.14\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-11": {
+   "1": "Harrowgate Family Medicine\n118 Linden Street, Port Calder, CA 94940  |  Phone (555) 0178-9795\nOffice visit\nPatient: Owen Vasquez    DOB: 6/6/1977    Date of service: 4/16/2024\nProvider: Dr. Celeste Okafor\nChief complaint: low back pain for one week.\nAssessment: lumbar strain (S39.012A) after lifting boxes at work.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

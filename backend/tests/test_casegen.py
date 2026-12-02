@@ -44,7 +44,7 @@ def test_case_is_valid_and_explicit_plants_are_found(case_id):
 
 
 def test_plants_are_balanced_across_splits():
-    for split in ("dev", "test"):
+    for split in ("dev", "test", "holdout"):
         cases = [p for p in PROFILES if p.split == split]
         counts = Counter(x for p in cases for x in p.plants)
         assert all(counts[k] >= 2 for k in PLANTS), (split, counts)

@@ -1,0 +1,794 @@
+{
+ "case_id": "holdout-04",
+ "split": "holdout",
+ "mechanism": "intersection",
+ "plants": [
+  "amount_conflict",
+  "date_conflict",
+  "missing_records",
+  "procedure_pending",
+  "records_without_bill",
+  "stated_absence"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2026-02-25",
+ "stage": "Treatment",
+ "clio_stage": "Treatment",
+ "client": "Nikhil Navarro",
+ "defendant": "Ines Tremaine",
+ "injuries": [
+  {
+   "region": "shoulder",
+   "side": "left",
+   "dx": "left shoulder superior labral tear",
+   "icd10": "S43.432A"
+  },
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  }
+ ],
+ "money": {
+  "case_value": 82000.0,
+  "specials_field": 9602.93,
+  "provider_bills": {
+   "Valemont Medical Center": 4162.17,
+   "Northwind Orthopedic Associates": 1844.38,
+   "Dunmore Imaging": 2536.97,
+   "Brightmoor Chiropractic": 1059.41
+  },
+  "provider_sum": 9602.93,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Bluehaven Health Plan": 2786.36
+  },
+  "lost_wages": 7740.0,
+  "firm_spend": 203.58,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2026-02-25",
+   "value": "2026-02-25",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-02-25"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on February 25, 2026 at about 6:55 pm at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Nikhil was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Ines Tremaine's 2020 Subaru Outback entered against the signal and struck the driver's side of his 2021 Toyota RAV4.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Nikhil was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Ines Tremaine's 2020 Subaru Outback entered against the signal and struck the driver's side of his 2021 Toyota RAV4."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Nikhil denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number SI-35-704164",
+   "value": "SI-35-704164",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number SI-35-704164."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: SI-35-704164"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Valemont Medical Center",
+   "value": null,
+   "entity": "Valemont Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Valemont Medical Center emergency department treated Nikhil for left shoulder superior labral tear."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the left shoulder on 2026-03-19: superior labral tear extending to the biceps anchor",
+   "value": "2026-03-19",
+   "entity": "Dunmore Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Dunmore Imaging on 3/19/2026 showed superior labral tear extending to the biceps anchor."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Impression: superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "left shoulder arthroscopy with labral repair recommended 2026-06-08",
+   "value": "2026-06-08",
+   "entity": "Northwind Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Moravec recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend left shoulder arthroscopy with labral repair."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Valemont Medical Center charges total $4,162.17",
+   "value": 4162.17,
+   "entity": "Valemont Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,162.17 on 2026-03-09"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Valemont Medical Center, emergency care: $4,162.17"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Northwind Orthopedic Associates charges total $1,844.38",
+   "value": 1844.38,
+   "entity": "Northwind Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $622.59 on 2026-03-20"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $297.75 on 2026-04-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $365.84 on 2026-06-05"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $252.29 on 2026-06-27"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $305.91 on 2026-07-22"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Dunmore Imaging charges total $2,536.97",
+   "value": 2536.97,
+   "entity": "Dunmore Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $2,536.97 on 2026-04-03"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Dunmore Imaging, MRI: $2,536.97"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Brightmoor Chiropractic charges total $1,059.41",
+   "value": 1059.41,
+   "entity": "Brightmoor Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $481.55 on 2026-04-02"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $577.86 on 2026-04-26"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Brightmoor Chiropractic, 11 visits: $1,059.41"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Tremaine's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $50,000 per person / $100,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Bluehaven Health Plan lien $2,786.36",
+   "value": 2786.36,
+   "entity": "Bluehaven Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Bluehaven Health Plan lien asserted at $2,786.36 for claims paid through 5/3/2026."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Total lien amount: $2,786.36"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $7,740.00 (9 weeks)",
+   "value": 7740.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Nikhil returned to work at Northbank Credit Union after 9 weeks out of work at $860 per week; lost wages total $7,740.00."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2028-02-25",
+   "value": "2028-02-25",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Navarro v. Ines Tremaine"
+    }
+   ]
+  },
+  {
+   "id": "injury_shoulder",
+   "type": "injury",
+   "text": "left shoulder superior labral tear",
+   "value": "S43.432A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2026-02-25",
+    "2026-02-22"
+   ],
+   "summary": "The incident field says 2026-02-25; the adjuster's email says 2026-02-22.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-02-25"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per our insured's policy file, the collision occurred on 2/22/2026; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Northwind Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    1844.38,
+    1190.83
+   ],
+   "summary": "Clio charge entries for Northwind Orthopedic Associates total $1,844.38; the specials tally says $1,190.83.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Northwind Orthopedic Associates, 5 visits: $1,190.83"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "shoulder",
+   "side": "left",
+   "summary": "left shoulder arthroscopy with labral repair was recommended on 2026-06-08; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Moravec recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "stated_absence",
+   "kind": "stated",
+   "accept": [
+    "stated"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Brightmoor Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Brightmoor Chiropractic treated and billed the client; no records from Brightmoor Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Brightmoor Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Brightmoor Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Brightmoor Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Brightmoor Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Cedarholm Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Cedarholm Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "February 25, 2026",
+     "2026-02-25",
+     "2/25/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-02-25"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "SI-35-704164"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number SI-35-704164."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the left shoulder show?",
+   "expect": [
+    [
+     "superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Dunmore Imaging on 3/19/2026 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Moravec recommend?",
+   "expect": [
+    [
+     "left shoulder arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Moravec recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Tremaine's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Silverkey Indemnity"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Tremaine's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Bluehaven Health Plan lien?",
+   "expect": [
+    [
+     "$2,786.36"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Bluehaven Health Plan lien asserted at $2,786.36 for claims paid through 5/3/2026."
+    }
+   ]
+  },
+  {
+   "q": "How much has Northwind Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$1,844.38"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $622.59 on 2026-03-20"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "9 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Nikhil returned to work at Northbank Credit Union after 9 weeks out of work at $860 per week; lost wages total $7,740.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "February 25, 2028",
+     "2028-02-25",
+     "2/25/2028"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Navarro v. Ines Tremaine"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left shoulder superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Nikhil work?",
+   "expect": [
+    [
+     "Northbank Credit Union"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Nikhil returned to work at Northbank Credit Union after 9 weeks out of work at $860 per week; lost wages total $7,740.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "shoulder",
+     "shoulder"
+    ],
+    [
+     "neck",
+     "neck"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$82,000"
+ ],
+ "provider_private": {
+  "Valemont Medical Center": [
+   "$4,162.17"
+  ],
+  "Northwind Orthopedic Associates": [
+   "$1,844.38"
+  ],
+  "Dunmore Imaging": [
+   "$2,536.97"
+  ],
+  "Brightmoor Chiropractic": [
+   "$1,059.41"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Valemont Medical Center\n6027 Linden Street, Port Calder, CA 94425  |  Phone (555) 0135-7300  |  Fax (555) 0182-5351\nDischarge instructions\nPatient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 2/25/2026\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left shoulder superior labral tear."
+  },
+  "doc-5": {
+   "2": "Northwind Orthopedic Associates\n6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946\nOrthopedic follow-up\nPatient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 4/12/2026\nProvider: Dr. Kofi Moravec\nVitals: BP 123/79, pulse 78, pain 6/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Northwind Orthopedic Associates\n6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946\nOrthopedic follow-up\nPatient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 6/8/2026\nProvider: Dr. Kofi Moravec\nVitals: BP 127/77, pulse 75, pain 5/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: recommend left shoulder arthroscopy with labral repair."
+  },
+  "doc-7": {
+   "2": "Cedarholm Physical Therapy\n5972 Seaview Drive, Port Calder, CA 94006  |  Phone (555) 0145-1212  |  Fax (555) 0183-1024\nPhysical therapy progress note\nPatient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 4/20/2026\nVisit 10 of 20. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-8": {
+   "1": "Bluehaven Health Plan\nRecovery Unit\nNotice of lien\nMember: Nikhil Navarro    Date of injury: 2/25/2026\nTotal lien amount: $2,786.36\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

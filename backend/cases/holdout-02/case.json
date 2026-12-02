@@ -1,0 +1,2443 @@
+{
+ "case_id": "holdout-02",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-holdout-02",
+   "display_number": "79700-Yarborough",
+   "description": "Sofia Yarborough v. Grace Vasquez - motor vehicle injury 2025-03-29",
+   "status": "Open",
+   "open_date": "2025-04-04",
+   "close_date": null,
+   "statute_of_limitations": "2027-03-29",
+   "stage": "Litigation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Sofia Yarborough"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-03-29"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Seaview Drive and Granary Street, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 110000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$100,000 per person / $200,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Lanternfield Mutual"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "LM-82-813956"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 14390.76
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 3120.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Sofia Yarborough",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "sofia.yarborough@example.net",
+    "phone": "(555) 0152-4616",
+    "address": "2015 Seaview Drive, Port Calder, CA 94458",
+    "date_of_birth": "1977-12-12",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Grace Vasquez",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "5575 Mill Pond Road, Port Calder, CA 94858",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Felix Hartigan",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0188-9151",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Lanternfield Mutual",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@lanternfield.example.com",
+    "phone": "(555) 0164-8979",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Grace Navarro",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Lanternfield Mutual",
+    "email": "gnavarro@lanternfield.example.com",
+    "phone": "(555) 0145-9506",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Pinecrest Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@pinecrest.example.org",
+    "phone": "(555) 0105-7701",
+    "address": "736 Granary Street, Port Calder, CA 94156",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Brightmoor Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@brightmoor.example.org",
+    "phone": "(555) 0147-7453",
+    "address": "108 Oriole Way, Port Calder, CA 94637",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Elias Halvorsen",
+    "type": "Person",
+    "title": "MD",
+    "company": "Brightmoor Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Larkspur Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@larkspur.example.org",
+    "phone": "(555) 0185-8190",
+    "address": "2264 Quarry Lane, Port Calder, CA 94350",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Northwind Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@northwind.example.org",
+    "phone": "(555) 0167-8241",
+    "address": "2962 Seaview Drive, Port Calder, CA 94237",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Harrowgate Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@harrowgate.example.org",
+    "phone": "(555) 0198-3605",
+    "address": "1702 Wexford Road, Port Calder, CA 94947",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0102-6055",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Brightside Dental Studio",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0158-2424",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   },
+   {
+    "id": "contact-14",
+    "name": "Daniel Castell",
+    "type": "Person",
+    "title": null,
+    "company": "Morrow Kittredge LLP",
+    "email": "castell@morrow.example.com",
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defense counsel",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Sofia Yarborough",
+    "detail": "The collision happened on March 29, 2025 at about 8:40 am at Seaview Drive and Granary Street. Sofia was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022 Hyundai Tucson from behind. She was seen at Pinecrest Medical Center the same day. Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation. Sofia denies any prior injuries to her back. She works as a dental hygienist at Brightside Dental Studio and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Graystone Casualty includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-04-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Pinecrest Medical Center emergency department treated Sofia for cervical strain with C5-C6 disc protrusion.",
+    "date": "2025-04-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Felix Hartigan, who saw Grace Vasquez's vehicle strike the client. Police report obtained from the Port Calder Police Department.",
+    "date": "2025-04-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Return to work",
+    "detail": "Sofia returned to work at Brightside Dental Studio after 4 weeks out of work at $780 per week; lost wages total $3,120.00.",
+    "date": "2025-04-27",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Larkspur Imaging on 4/28/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Halvorsen reviewed the MRI and continued physical therapy.",
+    "date": "2025-05-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Recorded statement review",
+    "detail": "Liability risk: Sofia has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement.",
+    "date": "2025-05-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Sofia continues physical therapy at Northwind Physical Therapy twice a week. She is also treating at Harrowgate Chiropractic for her neck and back. She reports pain is a 5 out of 10.",
+    "date": "2025-05-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Sofia continues physical therapy at Northwind Physical Therapy twice a week. She reports sleep is still interrupted by pain.",
+    "date": "2025-06-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2025-07-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Sofia finished physical therapy at Northwind Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports lifting at home is still limited.",
+    "date": "2025-07-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Discharged from care",
+    "detail": "Dr. Halvorsen released Sofia from active care with a home exercise program.",
+    "date": "2025-08-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 9/5/2025:\n- Pinecrest Medical Center, emergency care: $4,424.23\n- Brightmoor Orthopedic Associates, 5 visits: $1,605.90\n- Larkspur Imaging, MRI: $2,639.24\n- Northwind Physical Therapy, 23 sessions: $3,994.41\n- Harrowgate Chiropractic, 13 visits: $1,441.31",
+    "date": "2025-09-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Demand",
+    "detail": "Demand package served on Lanternfield Mutual demanding $50,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-04-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Sofia; she authorized a counter at $40,500.",
+    "date": "2026-06-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Suit filed",
+    "detail": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-4667.",
+    "date": "2026-09-03",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Sofia Yarborough",
+    "body": "Please be advised this office represents Sofia Yarborough for injuries from the collision of March 29, 2025 involving your insured, Grace Vasquez. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-04-05",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Grace Navarro",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Sofia Yarborough",
+    "body": "We acknowledge your representation of Sofia Yarborough. This matter is set up under claim number LM-82-813956. Please send medical specials and records when available.",
+    "date": "2025-04-11",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Grace Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Sofia Yarborough",
+    "body": "Please send complete records and an itemized bill for Sofia Yarborough, date of birth 12/12/1977, for all dates of service beginning 3/29/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-12",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Pinecrest Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Sofia Yarborough",
+    "body": "Please send complete records and an itemized bill for Sofia Yarborough, date of birth 12/12/1977, for all dates of service beginning 4/6/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-16",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Brightmoor Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "EmailCommunication",
+    "subject": "Records request - Sofia Yarborough",
+    "body": "Please send complete records and an itemized bill for Sofia Yarborough, date of birth 12/12/1977, for all dates of service beginning 4/2/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Harrowgate Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim LM-82-813956",
+    "body": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy. The declarations page is attached.",
+    "date": "2025-04-29",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Grace Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Records request - Sofia Yarborough",
+    "body": "Please send complete records and an itemized bill for Sofia Yarborough, date of birth 12/12/1977, for all dates of service beginning 4/22/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-05-07",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Northwind Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Sofia Yarborough",
+    "body": "Please send complete records and an itemized bill for Sofia Yarborough, date of birth 12/12/1977, for all dates of service beginning 4/28/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-05-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Larkspur Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Sofia Yarborough",
+    "body": "Records for Sofia Yarborough are attached.",
+    "date": "2025-05-13",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Brightmoor Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Sofia Yarborough",
+    "body": "Records for Sofia Yarborough are attached.",
+    "date": "2025-05-16",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Pinecrest Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Sofia Yarborough",
+    "body": "Records for Sofia Yarborough are attached.",
+    "date": "2025-06-04",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Northwind Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Sofia Yarborough",
+    "body": "Lumenshield Health lien asserted at $3,161.82 for claims paid through 6/5/2025. An itemization is attached.",
+    "date": "2025-06-10",
+    "senders": [
+     {
+      "id": "contact-12",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Sofia Yarborough",
+    "body": "Records for Sofia Yarborough are attached.",
+    "date": "2025-06-11",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Larkspur Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Sofia",
+    "body": "Called Sofia to confirm her mailing address. No changes.",
+    "date": "2025-08-03",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Sofia Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call from Sofia",
+    "body": "Sofia sent a photo of her appointment card and asked us to keep it with the file.",
+    "date": "2025-12-03",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Sofia Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "PhoneCommunication",
+    "subject": "Call with Sofia",
+    "body": "Sofia called with a new cell number; contact record updated.",
+    "date": "2026-03-27",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Sofia Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-82-813956 - response to demand",
+    "body": "Lanternfield Mutual made an initial offer of $11,000 to resolve the claim.",
+    "date": "2026-06-06",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Grace Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-82-813956 - revised offer",
+    "body": "Lanternfield Mutual increased its offer to $19,500.",
+    "date": "2026-07-14",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Grace Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-20",
+    "type": "PhoneCommunication",
+    "subject": "Call with Sofia",
+    "body": "Returned Sofia's call about the claim process and expected next steps.",
+    "date": "2026-07-27",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Sofia Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Yarborough v. Grace Vasquez - answer",
+    "body": "Attached is the verified answer on behalf of Grace Vasquez. Our discovery demands will follow under separate cover.",
+    "date": "2026-10-06",
+    "senders": [
+     {
+      "id": "contact-14",
+      "name": "Daniel Castell",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-21",
+    "type": "EmailCommunication",
+    "subject": "Update for Sofia",
+    "body": "Sent Sofia a written update on the file and next steps.",
+    "date": "2026-11-15",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Sofia Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-04-26",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-26",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Yarborough v. Grace Vasquez",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-03-29",
+    "status": "complete",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-11-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Sofia Yarborough - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-04-11",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-11",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Pinecrest Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-06",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-06",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Brightmoor Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-09",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-09",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Larkspur Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-27",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-27",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Northwind Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-25",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "By medical provider: Harrowgate Chiropractic - Send complete treatment records",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-12-14",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Halvorsen",
+    "description": "",
+    "start_at": "2025-04-06T10:00:00-08:00",
+    "end_at": "2025-04-06T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Northwind Physical Therapy",
+    "description": "",
+    "start_at": "2025-04-22T14:00:00-08:00",
+    "end_at": "2025-04-22T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Deposition of Grace Vasquez",
+    "description": "",
+    "start_at": "2026-12-22T10:00:00-08:00",
+    "end_at": "2026-12-22T11:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-13",
+    "date": "2025-04-14",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-04-16",
+    "total": 4424.23,
+    "note": "Pinecrest Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-04-24",
+    "total": 622.76,
+    "note": "Brightmoor Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-05-07",
+    "total": 665.22,
+    "note": "Harrowgate Chiropractic treatment charges - 6 chiropractic visits"
+   },
+   {
+    "id": "exp-7",
+    "date": "2025-05-15",
+    "total": 2639.24,
+    "note": "Larkspur Imaging treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-05-21",
+    "total": 265.6,
+    "note": "Brightmoor Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-05-21",
+    "total": 37.9,
+    "note": "Records copy fee - Pinecrest Medical Center"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-05-21",
+    "total": 46.27,
+    "note": "Records copy fee - Larkspur Imaging"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-05-25",
+    "total": 776.09,
+    "note": "Harrowgate Chiropractic treatment charges - 7 chiropractic visits"
+   },
+   {
+    "id": "exp-17",
+    "date": "2025-05-26",
+    "total": 45.58,
+    "note": "Records copy fee - Northwind Physical Therapy"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-06-01",
+    "total": 1215.69,
+    "note": "Northwind Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-06-11",
+    "total": 44.35,
+    "note": "Records copy fee - Brightmoor Orthopedic Associates"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-06-26",
+    "total": 331.68,
+    "note": "Brightmoor Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-06-27",
+    "total": 1215.69,
+    "note": "Northwind Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-07-18",
+    "total": 1563.03,
+    "note": "Northwind Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-07-29",
+    "total": 339.59,
+    "note": "Brightmoor Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-08-27",
+    "total": 331.94,
+    "note": "Brightmoor Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-18",
+    "date": "2026-09-03",
+    "total": 435.0,
+    "note": "Court filing fee"
+   },
+   {
+    "id": "exp-19",
+    "date": "2026-09-12",
+    "total": 95.0,
+    "note": "Process server"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-04-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Sofia Yarborough",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 12/12/1977",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Brightside Dental Studio",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: dental hygienist",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: March 29, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Sofia was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? neck; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-04-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Sofia Yarborough retains Ellery Whitlock Injury Law to pursue claims arising from the incident of March",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "29, 2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2025-04-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 25-33488",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 8:40 am",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Grace Vasquez, driver of 2019 Honda Civic. Insurer: Lanternfield Mutual.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Sofia Yarborough, driver of 2022 Hyundai Tucson.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Witness Felix Hartigan gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 300.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Pinecrest Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7077 Bell Tower Road, Port Calder, CA 94786  |  Phone (555) 0148-7579  |  Fax (555) 0182-8779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7077 Bell Tower Road, Port Calder, CA 94786  |  Phone (555) 0148-7579  |  Fax (555) 0182-8779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: cervical strain with C5-C6 disc protrusion.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Pinecrest Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-05-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9131 Calder Boulevard, Port Calder, CA 94924  |  Phone (555) 0117-4630  |  Fax (555) 0111-9773",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    Account: 3354027",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/29/2025   emergency department visit   $4,424.23",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,424.23",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Brightmoor Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightmoor Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 4/6/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Elias Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 135/88, pulse 86, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 3/29/2025. Sofia was stopped at a red light on Seaview Drive when Grace Vasquez's 2019",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Honda Civic struck her 2022 Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Brightmoor Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 5/11/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Elias Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 116/81, pulse 67, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightmoor Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 6/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Elias Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 132/77, pulse 73, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Brightmoor Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 7/13/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Elias Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 112/85, pulse 70, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightmoor Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 8/16/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Elias Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 122/74, pulse 81, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Larkspur Imaging - MRI Report Lumbar Spine.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-05-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Larkspur Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7312 Wexford Road, Port Calder, CA 94074  |  Phone (555) 0131-7572  |  Fax (555) 0120-9186",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI lumbar spine without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 4/28/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 3/29/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Northwind Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northwind Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3484 Mill Pond Road, Port Calder, CA 94964  |  Phone (555) 0187-2746  |  Fax (555) 0112-2959",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 4/22/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with lumbar sprain with L4-L5 disc herniation.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 11 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Northwind Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3484 Mill Pond Road, Port Calder, CA 94964  |  Phone (555) 0187-2746  |  Fax (555) 0112-2959",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 5/30/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 11 of 23. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-06-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Sofia Yarborough    Date of injury: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,161.82",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Lanternfield Mutual - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-04-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Lanternfield Mutual",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim LM-82-813956    Our insured: Grace Vasquez",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Grace Navarro, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Brightside Dental Studio - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-05-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightside Dental Studio",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Sofia Yarborough is employed as a dental hygienist at $780 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 4 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Demand Letter - Lanternfield Mutual.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-04-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Sofia Yarborough    Claim LM-82-813956    Date of loss 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $50,000 to settle all claims of Sofia Yarborough.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $14,390.76; lost wages total $3,120.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Summons and Complaint.pdf",
+   "folder": "Pleadings",
+   "received_at": "2026-09-03T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Superior Court of Calder County",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Case no. CV-2026-4667",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Sofia Yarborough, Plaintiff, v. Grace Vasquez, Defendant.",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Complaint for damages: negligence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 128.5
+      },
+      {
+       "t": "1. On March 29, 2025, Defendant negligently caused the incident at Seaview Drive and Granary Street.",
+       "s": "body",
+       "x": 60.0,
+       "y": 142.5
+      },
+      {
+       "t": "2. As a direct result, Plaintiff suffered injuries including cervical strain with C5-C6 disc protrusion; lumbar sprain",
+       "s": "body",
+       "x": 60.0,
+       "y": 156.5
+      },
+      {
+       "t": "with L4-L5 disc herniation.",
+       "s": "body",
+       "x": 60.0,
+       "y": 170.5
+      },
+      {
+       "t": "Plaintiff demands judgment for damages, costs and further relief the court finds just.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

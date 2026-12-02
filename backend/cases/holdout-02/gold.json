@@ -1,0 +1,958 @@
+{
+ "case_id": "holdout-02",
+ "split": "holdout",
+ "mechanism": "rear_end",
+ "plants": [
+  "amount_conflict",
+  "flagged_accounts",
+  "limit_conflict",
+  "missing_records",
+  "procedure_pending"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-03-29",
+ "stage": "Litigation",
+ "clio_stage": "Litigation",
+ "client": "Sofia Yarborough",
+ "defendant": "Grace Vasquez",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 110000.0,
+  "specials_field": 14390.76,
+  "provider_bills": {
+   "Pinecrest Medical Center": 4424.23,
+   "Brightmoor Orthopedic Associates": 1891.57,
+   "Larkspur Imaging": 2639.24,
+   "Northwind Physical Therapy": 3994.41,
+   "Harrowgate Chiropractic": 1441.31
+  },
+  "provider_sum": 14390.76,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 3161.82
+  },
+  "lost_wages": 3120.0,
+  "firm_spend": 726.1,
+  "offers": [
+   {
+    "date": "2026-06-06",
+    "amount": 11000.0
+   },
+   {
+    "date": "2026-07-14",
+    "amount": 19500.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-03-29",
+   "value": "2025-03-29",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-29"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on March 29, 2025 at about 8:40 am at Seaview Drive and Granary Street."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Sofia was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022 Hyundai Tucson from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Sofia was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022 Hyundai Tucson from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Sofia denies any prior injuries to her back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number LM-82-813956",
+   "value": "LM-82-813956",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-82-813956."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: LM-82-813956"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Pinecrest Medical Center",
+   "value": null,
+   "entity": "Pinecrest Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Pinecrest Medical Center emergency department treated Sofia for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-04-28: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-04-28",
+   "entity": "Larkspur Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Larkspur Imaging on 4/28/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2025-07-13",
+   "value": "2025-07-13",
+   "entity": "Brightmoor Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-7",
+     "page": null,
+     "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2025-08-16",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Halvorsen released Sofia from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Pinecrest Medical Center charges total $4,424.23",
+   "value": 4424.23,
+   "entity": "Pinecrest Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,424.23 on 2025-04-16"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Pinecrest Medical Center, emergency care: $4,424.23"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Brightmoor Orthopedic Associates charges total $1,891.57",
+   "value": 1891.57,
+   "entity": "Brightmoor Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $622.76 on 2025-04-24"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $265.60 on 2025-05-21"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $331.68 on 2025-06-26"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $339.59 on 2025-07-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $331.94 on 2025-08-27"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Larkspur Imaging charges total $2,639.24",
+   "value": 2639.24,
+   "entity": "Larkspur Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $2,639.24 on 2025-05-15"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Larkspur Imaging, MRI: $2,639.24"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Northwind Physical Therapy charges total $3,994.41",
+   "value": 3994.41,
+   "entity": "Northwind Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $1,215.69 on 2025-06-01"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $1,215.69 on 2025-06-27"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $1,563.03 on 2025-07-18"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Northwind Physical Therapy, 23 sessions: $3,994.41"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Harrowgate Chiropractic charges total $1,441.31",
+   "value": 1441.31,
+   "entity": "Harrowgate Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $665.22 on 2025-05-07"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $776.09 on 2025-05-25"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Harrowgate Chiropractic, 13 visits: $1,441.31"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $3,161.82",
+   "value": 3161.82,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,161.82 for claims paid through 6/5/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "Total lien amount: $3,161.82"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,120.00 (4 weeks)",
+   "value": 3120.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Sofia returned to work at Brightside Dental Studio after 4 weeks out of work at $780 per week; lost wages total $3,120.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $50,000 served 2026-04-26",
+   "value": 50000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Demand package served on Lanternfield Mutual demanding $50,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $19,500 on 2026-07-14",
+   "value": 19500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $19,500."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $11,000 on 2026-06-06",
+   "value": 11000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Lanternfield Mutual made an initial offer of $11,000 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "suit_filed",
+   "type": "filing",
+   "text": "Suit filed 2026-09-03, case no. CV-2026-4667",
+   "value": "2026-09-03",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-4667."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-03-29",
+   "value": "2027-03-29",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Yarborough v. Grace Vasquez"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 3/29/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    100000,
+    50000
+   ],
+   "summary": "The policy-limit field says $100,000; the insurer confirmed $50,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Sofia has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Liability risk: Sofia has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement."
+    }
+   ]
+  },
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Brightmoor Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    1891.57,
+    1605.9
+   ],
+   "summary": "Clio charge entries for Brightmoor Orthopedic Associates total $1,891.57; the specials tally says $1,605.90.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Brightmoor Orthopedic Associates, 5 visits: $1,605.90"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "lower_back",
+   "side": null,
+   "summary": "L4-L5 epidural steroid injection was recommended on 2025-07-13; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-7",
+     "page": null,
+     "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Harrowgate Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Harrowgate Chiropractic treated and billed the client; no records from Harrowgate Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Harrowgate Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Harrowgate Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Harrowgate Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Harrowgate Chiropractic - Send complete treatment records"
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 29, 2025",
+     "2025-03-29",
+     "3/29/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-29"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "LM-82-813956"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-82-813956."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Larkspur Imaging on 4/28/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Halvorsen recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-7",
+     "page": null,
+     "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Lanternfield Mutual"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$3,161.82"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,161.82 for claims paid through 6/5/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Brightmoor Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$1,891.57"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $622.76 on 2025-04-24"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "4 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Sofia returned to work at Brightside Dental Studio after 4 weeks out of work at $780 per week; lost wages total $3,120.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$19,500"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $19,500."
+    }
+   ]
+  },
+  {
+   "q": "What is the court case number?",
+   "expect": [
+    [
+     "CV-2026-4667"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-4667."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 29, 2027",
+     "2027-03-29",
+     "3/29/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Yarborough v. Grace Vasquez"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Sofia work?",
+   "expect": [
+    [
+     "Brightside Dental Studio"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Sofia returned to work at Brightside Dental Studio after 4 weeks out of work at $780 per week; lost wages total $3,120.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$11,000",
+  "$110,000",
+  "$19,500",
+  "$40,500",
+  "different accounts"
+ ],
+ "provider_private": {
+  "Pinecrest Medical Center": [
+   "$4,424.23"
+  ],
+  "Brightmoor Orthopedic Associates": [
+   "$1,891.57"
+  ],
+  "Larkspur Imaging": [
+   "$2,639.24"
+  ],
+  "Northwind Physical Therapy": [
+   "$3,994.41"
+  ],
+  "Harrowgate Chiropractic": [
+   "$1,441.31"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-33488\nDate of collision: 3/29/2025\nTime: 8:40 am\nLocation: Seaview Drive and Granary Street\nParty 1\nGrace Vasquez, driver of 2019 Honda Civic. Insurer: Lanternfield Mutual.\nParty 2\nSofia Yarborough, driver of 2022 Hyundai Tucson.\nNarrative\nParty 2 was stopped at a red light on Seaview Drive when Grace Vasquez's 2019 Honda Civic struck her 2022\nHyundai Tucson from behind.\nWitness Felix Hartigan gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Pinecrest Medical Center\n7077 Bell Tower Road, Port Calder, CA 94786  |  Phone (555) 0148-7579  |  Fax (555) 0182-8779\nDischarge instructions\nPatient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 3/29/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-6": {
+   "2": "Brightmoor Orthopedic Associates\n2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035\nOrthopedic follow-up\nPatient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 5/11/2025\nProvider: Dr. Elias Halvorsen\nVitals: BP 116/81, pulse 67, pain 4/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Brightmoor Orthopedic Associates\n2268 Oriole Way, Port Calder, CA 94716  |  Phone (555) 0158-3194  |  Fax (555) 0163-6035\nOrthopedic follow-up\nPatient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 7/13/2025\nProvider: Dr. Elias Halvorsen\nVitals: BP 112/85, pulse 70, pain 5/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-8": {
+   "2": "Northwind Physical Therapy\n3484 Mill Pond Road, Port Calder, CA 94964  |  Phone (555) 0187-2746  |  Fax (555) 0112-2959\nPhysical therapy progress note\nPatient: Sofia Yarborough    DOB: 12/12/1977    Date of service: 5/30/2025\nVisit 11 of 23. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-9": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Sofia Yarborough    Date of injury: 3/29/2025\nTotal lien amount: $3,161.82\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

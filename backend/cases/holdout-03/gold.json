@@ -1,0 +1,965 @@
+{
+ "case_id": "holdout-03",
+ "split": "holdout",
+ "mechanism": "left_turn",
+ "plants": [
+  "bill_without_records",
+  "imaging_missing",
+  "lien_conflict",
+  "prior_injury",
+  "stated_absence"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-07-21",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Ines Coulter",
+ "defendant": "Zara Quaid",
+ "injuries": [
+  {
+   "region": "knee",
+   "side": "right",
+   "dx": "right knee medial meniscus tear",
+   "icd10": "S83.241A"
+  },
+  {
+   "region": "arm",
+   "side": "left",
+   "dx": "left wrist distal radius fracture",
+   "icd10": "S52.502A"
+  }
+ ],
+ "money": {
+  "case_value": 81000.0,
+  "specials_field": 63182.7,
+  "provider_bills": {
+   "Ivybrook Medical Center": 7711.16,
+   "Cedarholm Orthopedic Associates": 52041.04,
+   "Marlowe Physical Therapy": 3430.5,
+   "Bayfront Medical Group": 531.98
+  },
+  "provider_sum": 63714.68,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 3690.44
+  },
+  "lost_wages": 9660.0,
+  "firm_spend": 125.01,
+  "offers": [
+   {
+    "date": "2026-09-30",
+    "amount": 11500.0
+   },
+   {
+    "date": "2026-11-01",
+    "amount": 21000.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-07-21",
+   "value": "2025-07-21",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-07-21"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on July 21, 2025 at about 7:15 am at Harbor Avenue and Fifth Street."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Ines was riding her bicycle straight through Harbor Avenue and Fifth Street when Zara Quaid turned left across her path in a 2019 Honda Civic.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Ines was riding her bicycle straight through Harbor Avenue and Fifth Street when Zara Quaid turned left across her path in a 2019 Honda Civic."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Ines denies any prior injuries to her neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number IC-84-402628",
+   "value": "IC-84-402628",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-84-402628."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: IC-84-402628"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Ivybrook Medical Center",
+   "value": null,
+   "entity": "Ivybrook Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Ivybrook Medical Center emergency department treated Ines for right knee medial meniscus tear."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the left wrist performed 2025-07-28",
+   "value": "2025-07-28",
+   "entity": "Cedarholm Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Ines underwent the open reduction and internal fixation surgery of the left wrist on 7/28/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the left wrist."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the right knee on 2025-08-20: complex tear of the posterior horn of the medial meniscus",
+   "value": "2025-08-20",
+   "entity": "Ivybrook Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the right knee at Ivybrook Medical Center on 8/20/2025 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "right knee arthroscopy with partial meniscectomy recommended 2025-10-23",
+   "value": "2025-10-23",
+   "entity": "Cedarholm Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Moravec recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend right knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "right knee arthroscopy with partial meniscectomy performed 2025-11-16",
+   "value": "2025-11-16",
+   "entity": "Cedarholm Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Ines underwent the right knee arthroscopy with partial meniscectomy at Cedarholm Orthopedic Associates on 11/16/2025 to treat right knee pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: right knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2025-12-18",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Moravec released Ines from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Ivybrook Medical Center charges total $7,711.16",
+   "value": 7711.16,
+   "entity": "Ivybrook Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,218.37 on 2025-08-06"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,387.73 on 2025-08-06"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $2,105.06 on 2025-09-12"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Ivybrook Medical Center, emergency care: $7,711.16"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Cedarholm Orthopedic Associates charges total $52,041.04",
+   "value": 52041.04,
+   "entity": "Cedarholm Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $672.12 on 2025-08-16"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $25,625.55 on 2025-08-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $333.54 on 2025-09-13"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $319.94 on 2025-10-26"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $241.24 on 2025-11-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $276.24 on 2026-01-10"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $24,572.41 on 2025-11-29"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Cedarholm Orthopedic Associates, 7 visits: $52,041.04"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Marlowe Physical Therapy charges total $3,430.50",
+   "value": 3430.5,
+   "entity": "Marlowe Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,097.76 on 2025-09-28"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $1,097.76 on 2025-10-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $1,234.98 on 2025-11-16"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Marlowe Physical Therapy, 25 sessions: $3,430.50"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Bayfront Medical Group charges total $531.98",
+   "value": 531.98,
+   "entity": "Bayfront Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-14",
+     "page": null,
+     "quote": "Expense $531.98 on 2025-08-10"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Zara Quaid's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $50,000 per person / $100,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $3,690.44",
+   "value": 3690.44,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,690.44 for claims paid through 10/20/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "Total lien amount: $3,690.44"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $9,660.00 (7 weeks)",
+   "value": 9660.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Ines returned to work at Tessera Software after 7 weeks out of work at $1,380 per week; lost wages total $9,660.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $50,000 served 2026-08-25",
+   "value": 50000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Ironwood Casualty Company demanding $50,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $21,000 on 2026-11-01",
+   "value": 21000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $21,000."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $11,500 on 2026-09-30",
+   "value": 11500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Ironwood Casualty Company made an initial offer of $11,500 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-07-21",
+   "value": "2027-07-21",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Zara Quaid"
+    }
+   ]
+  },
+  {
+   "id": "injury_knee",
+   "type": "injury",
+   "text": "right knee medial meniscus tear",
+   "value": "S83.241A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right knee medial meniscus tear (S83.241A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_arm",
+   "type": "injury",
+   "text": "left wrist distal radius fracture",
+   "value": "S52.502A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left wrist distal radius fracture (S52.502A)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident cervical strain on 2023-03-17",
+   "value": "2023-03-17",
+   "entity": "Elderglen Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Lumenshield Health",
+   "difficulty": "explicit",
+   "values": [
+    3690.44,
+    3960.44
+   ],
+   "summary": "The lien notice states $3,690.44; the lien log states $3,960.44.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,690.44 for claims paid through 10/20/2025."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Lien log update: Lumenshield Health lien of $3,960.44 noted from a phone call with the plan."
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2023-03-17"
+   ],
+   "summary": "The client denies prior injuries; Elderglen Family Medicine treated a cervical strain on 2023-03-17.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Ines denies any prior injuries to her neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "stated_absence",
+   "kind": "stated",
+   "accept": [
+    "stated"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name."
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Bayfront Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Bayfront Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the right knee is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the right knee at Ivybrook Medical Center on 8/20/2025 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "July 21, 2025",
+     "2025-07-21",
+     "7/21/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-07-21"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "IC-84-402628"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-84-402628."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the right knee show?",
+   "expect": [
+    [
+     "complex tear of the posterior horn of the medial meniscus"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the right knee at Ivybrook Medical Center on 8/20/2025 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Moravec recommend?",
+   "expect": [
+    [
+     "right knee arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Moravec recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the right knee arthroscopy performed?",
+   "expect": [
+    [
+     "November 16, 2025",
+     "2025-11-16",
+     "11/16/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Ines underwent the right knee arthroscopy with partial meniscectomy at Cedarholm Orthopedic Associates on 11/16/2025 to treat right knee pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Zara Quaid's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Ironwood Casualty Company"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Zara Quaid's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$3,690.44"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,690.44 for claims paid through 10/20/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Cedarholm Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$52,041.04"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $672.12 on 2025-08-16"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "7 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Ines returned to work at Tessera Software after 7 weeks out of work at $1,380 per week; lost wages total $9,660.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$21,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $21,000."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "July 21, 2027",
+     "2027-07-21",
+     "7/21/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Zara Quaid"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "right knee medial meniscus tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right knee medial meniscus tear (S83.241A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Ines work?",
+   "expect": [
+    [
+     "Tessera Software"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Ines returned to work at Tessera Software after 7 weeks out of work at $1,380 per week; lost wages total $9,660.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "knee",
+     "knee"
+    ],
+    [
+     "wrist",
+     "arm"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: right knee medial meniscus tear, left wrist distal radius fracture."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$11,500",
+  "$21,000",
+  "$41,500",
+  "$81,000",
+  "cervical strain"
+ ],
+ "provider_private": {
+  "Ivybrook Medical Center": [
+   "$7,711.16"
+  ],
+  "Cedarholm Orthopedic Associates": [
+   "$52,041.04"
+  ],
+  "Marlowe Physical Therapy": [
+   "$3,430.50"
+  ],
+  "Bayfront Medical Group": [
+   "$531.98"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Ivybrook Medical Center\n6400 Granary Street, Port Calder, CA 94874  |  Phone (555) 0192-3863  |  Fax (555) 0112-2838\nDischarge instructions\nPatient: Ines Coulter    DOB: 1/10/1993    Date of service: 7/21/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: right knee medial meniscus tear."
+  },
+  "doc-5": {
+   "2": "Cedarholm Orthopedic Associates\n3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225\nOrthopedic follow-up\nPatient: Ines Coulter    DOB: 1/10/1993    Date of service: 8/29/2025\nProvider: Dr. Mateo Moravec\nVitals: BP 121/74, pulse 87, pain 4/10.\nExam: tenderness over the right knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: right knee medial meniscus tear (S83.241A)\nAssessment: left wrist distal radius fracture (S52.502A)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Cedarholm Orthopedic Associates\n3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225\nOrthopedic follow-up\nPatient: Ines Coulter    DOB: 1/10/1993    Date of service: 10/23/2025\nProvider: Dr. Mateo Moravec\nVitals: BP 112/86, pulse 74, pain 7/10.\nExam: tenderness over the right knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: right knee medial meniscus tear (S83.241A)\nAssessment: left wrist distal radius fracture (S52.502A)\nPlan: recommend right knee arthroscopy with partial meniscectomy."
+  },
+  "doc-8": {
+   "2": "Marlowe Physical Therapy\n291 Calder Boulevard, Port Calder, CA 94468  |  Phone (555) 0169-5349  |  Fax (555) 0143-2195\nPhysical therapy progress note\nPatient: Ines Coulter    DOB: 1/10/1993    Date of service: 9/24/2025\nVisit 12 of 25. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Ines Coulter    Date of injury: 7/21/2025\nTotal lien amount: $3,690.44\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-12": {
+   "1": "Elderglen Family Medicine\n6029 Juniper Court, Port Calder, CA 94780  |  Phone (555) 0136-3372\nOffice visit\nPatient: Ines Coulter    DOB: 1/10/1993    Date of service: 3/17/2023\nProvider: Dr. Kofi Achterberg\nChief complaint: neck pain for one week.\nAssessment: cervical strain (S16.1XXA) after a fall at home.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

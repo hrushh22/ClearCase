@@ -1,7 +1,10 @@
-"""The committed cases: one showcase case and two evaluation splits (dev for tuning, test for reporting).
+"""The committed cases: one showcase case and three evaluation splits.
 
-Plants are the issues deliberately written into a case. Each plant appears in at least two dev and
-two test cases, and each split has one case with no plants, to measure false alarms.
+dev is for tuning. test is for reporting; its failures were inspected once (see docs/EVAL.md), so holdout was
+added afterwards: cases generated after the last rule change and scored once, never used to choose anything.
+
+Plants are the issues deliberately written into a case. Each plant appears in at least two cases of every
+split, and each split has one case with no plants, to measure false alarms.
 """
 from __future__ import annotations
 
@@ -77,6 +80,18 @@ PROFILES: list[Profile] = [
     _p("test-06", "test", "rear_end", "Negotiation",
        {"date_conflict", "lien_conflict", "flagged_accounts", "missing_records", "imaging_missing", "procedure_pending",
         "overdue_request"}),
+    _p("holdout-01", "holdout", "premises", "Demand sent",
+       {"date_conflict", "prior_injury", "records_without_bill", "imaging_missing", "overdue_request", "treatment_gap"}),
+    _p("holdout-02", "holdout", "rear_end", "Litigation",
+       {"amount_conflict", "limit_conflict", "flagged_accounts", "missing_records", "procedure_pending"}),
+    _p("holdout-03", "holdout", "left_turn", "Negotiation",
+       {"lien_conflict", "prior_injury", "bill_without_records", "stated_absence", "imaging_missing"}),
+    _p("holdout-04", "holdout", "intersection", "Treatment",
+       {"date_conflict", "amount_conflict", "missing_records", "records_without_bill", "procedure_pending", "stated_absence"}),
+    _p("holdout-05", "holdout", "premises", "Negotiation", set()),
+    _p("holdout-06", "holdout", "rear_end", "Demand sent",
+       {"limit_conflict", "lien_conflict", "prior_injury", "flagged_accounts", "bill_without_records", "overdue_request",
+        "treatment_gap"}),
 ]
 
 BY_ID = {p.case_id: p for p in PROFILES}

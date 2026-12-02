@@ -1,7 +1,7 @@
 """python -m evals run|report
 
   run     run the pipeline on generated cases and score it against the gold files
-            --split dev|test|demo|all  --config heuristic|groq|mistral|gemini|all|replay  --ocr real|perfect
+            --split dev|test|holdout|demo|all  --config heuristic|local|groq|mistral|gemini|all|replay  --ocr real|perfect
             --cache-in FILE / --cache-out FILE   LLM answers (JSONL) to load before / save after the run
             --gate FILE   exit 1 if the summary misses a threshold (evals/gates.json)
   report  print a markdown table from result files
@@ -89,7 +89,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["run", "report"])
     ap.add_argument("files", nargs="*", type=Path)
-    ap.add_argument("--split", default="dev", choices=["dev", "test", "demo", "all"])
+    ap.add_argument("--split", default="dev", choices=["dev", "test", "holdout", "demo", "all"])
     ap.add_argument("--case", action="append")
     ap.add_argument("--config", default="heuristic", choices=sorted(CONFIGS))
     ap.add_argument("--ocr", default="real", choices=["real", "perfect"])

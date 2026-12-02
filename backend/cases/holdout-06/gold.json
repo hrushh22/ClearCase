@@ -1,0 +1,1005 @@
+{
+ "case_id": "holdout-06",
+ "split": "holdout",
+ "mechanism": "rear_end",
+ "plants": [
+  "bill_without_records",
+  "flagged_accounts",
+  "lien_conflict",
+  "limit_conflict",
+  "overdue_request",
+  "prior_injury",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-06-28",
+ "stage": "Demand sent",
+ "clio_stage": "Demand",
+ "client": "Kofi Delgado",
+ "defendant": "Lucia Castell",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 178000.0,
+  "specials_field": 15012.27,
+  "provider_bills": {
+   "Glenhaven Medical Center": 3283.13,
+   "Wrenfield Orthopedic Associates": 4541.17,
+   "Cedarholm Imaging": 2037.33,
+   "Larkspur Physical Therapy": 3712.56,
+   "Oakridge Chiropractic": 1438.08,
+   "Ambervale Medical Group": 543.55
+  },
+  "provider_sum": 15555.82,
+  "coverage_per_person": 100000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Cobaltcare Health Plan": 2174.39
+  },
+  "lost_wages": 6880.0,
+  "firm_spend": 262.13,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-06-28",
+   "value": "2025-06-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-28"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on June 28, 2025 at about 7:15 am at Quarry Lane and Bell Tower Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Kofi was stopped at a red light on Quarry Lane when Lucia Castell's 2020 Subaru Outback struck his 2019 Honda Civic from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi was stopped at a red light on Quarry Lane when Lucia Castell's 2020 Subaru Outback struck his 2019 Honda Civic from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number GC-54-266096",
+   "value": "GC-54-266096",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-54-266096."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: GC-54-266096"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Glenhaven Medical Center",
+   "value": null,
+   "entity": "Glenhaven Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Glenhaven Medical Center emergency department treated Kofi for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-07-30: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-07-30",
+   "entity": "Cedarholm Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Cedarholm Imaging on 7/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-05-08",
+   "value": "2026-05-08",
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Kowalczyk recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-06-12",
+   "value": "2026-06-12",
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Kofi underwent the L4-L5 epidural steroid injection at Wrenfield Orthopedic Associates on 6/12/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-07-19",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Kowalczyk released Kofi from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Glenhaven Medical Center charges total $3,283.13",
+   "value": 3283.13,
+   "entity": "Glenhaven Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,283.13 on 2025-07-11"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Glenhaven Medical Center, emergency care: $3,283.13"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Wrenfield Orthopedic Associates charges total $4,541.17",
+   "value": 4541.17,
+   "entity": "Wrenfield Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $659.55 on 2025-07-21"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $321.96 on 2025-08-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $324.82 on 2026-05-07"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $349.39 on 2026-06-02"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $362.83 on 2026-07-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $2,522.62 on 2026-06-30"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Wrenfield Orthopedic Associates, 6 visits: $4,541.17"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Cedarholm Imaging charges total $2,037.33",
+   "value": 2037.33,
+   "entity": "Cedarholm Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $2,037.33 on 2025-08-19"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Cedarholm Imaging, MRI: $2,037.33"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Larkspur Physical Therapy charges total $3,712.56",
+   "value": 3712.56,
+   "entity": "Larkspur Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $1,237.52 on 2025-09-07"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $1,237.52 on 2026-04-24"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,237.52 on 2026-05-23"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Larkspur Physical Therapy, 24 sessions: $3,712.56"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Oakridge Chiropractic charges total $1,438.08",
+   "value": 1438.08,
+   "entity": "Oakridge Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $719.04 on 2025-08-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $719.04 on 2025-09-09"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Oakridge Chiropractic, 16 visits: $1,438.08"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Ambervale Medical Group charges total $543.55",
+   "value": 543.55,
+   "entity": "Ambervale Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-14",
+     "page": null,
+     "quote": "Expense $543.55 on 2025-07-22"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $100,000 per person / $200,000 per accident",
+   "value": 100000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Lucia Castell's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Cobaltcare Health Plan lien $2,174.39",
+   "value": 2174.39,
+   "entity": "Cobaltcare Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $2,174.39 for claims paid through 9/18/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Total lien amount: $2,174.39"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $6,880.00 (8 weeks)",
+   "value": 6880.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Calder Freight Logistics after 8 weeks out of work at $860 per week; lost wages total $6,880.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $100,000 served 2026-10-16",
+   "value": 100000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Graystone Casualty demanding $100,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-06-28",
+   "value": "2027-06-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Delgado v. Lucia Castell"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 6/28/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident lumbar strain on 2023-08-09",
+   "value": "2023-08-09",
+   "entity": "Northwind Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-14",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    200000,
+    100000
+   ],
+   "summary": "The policy-limit field says $200,000; the insurer confirmed $100,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $200,000 per person / $400,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Lucia Castell's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Cobaltcare Health Plan",
+   "difficulty": "explicit",
+   "values": [
+    2174.39,
+    2714.39
+   ],
+   "summary": "The lien notice states $2,174.39; the lien log states $2,714.39.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $2,174.39 for claims paid through 9/18/2025."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Lien log update: Cobaltcare Health Plan lien of $2,714.39 noted from a phone call with the plan."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Kofi has given different accounts of his speed, about 25 mph at intake and 40 mph in his recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Liability risk: Kofi has given different accounts of his speed, about 25 mph at intake and 40 mph in his recorded statement."
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2023-08-09"
+   ],
+   "summary": "The client denies prior injuries; Northwind Family Medicine treated a lumbar strain on 2023-08-09.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-14",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-08-29",
+    "2026-03-30"
+   ],
+   "summary": "No treatment between 2025-08-29 and 2026-03-30 (213 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-5",
+     "page": null,
+     "quote": "Kofi resumed treatment with Dr. Kowalczyk after a long break; he said he could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Ambervale Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Ambervale Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Wrenfield Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Wrenfield Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-9",
+     "page": null,
+     "quote": "By medical provider: Wrenfield Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "June 28, 2025",
+     "2025-06-28",
+     "6/28/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-28"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "GC-54-266096"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-54-266096."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Cedarholm Imaging on 7/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Kowalczyk recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Kowalczyk recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "June 12, 2026",
+     "2026-06-12",
+     "6/12/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Kofi underwent the L4-L5 epidural steroid injection at Wrenfield Orthopedic Associates on 6/12/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$100,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Lucia Castell's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Graystone Casualty"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Lucia Castell's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Cobaltcare Health Plan lien?",
+   "expect": [
+    [
+     "$2,174.39"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $2,174.39 for claims paid through 9/18/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Wrenfield Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$4,541.17"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $659.55 on 2025-07-21"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "8 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Calder Freight Logistics after 8 weeks out of work at $860 per week; lost wages total $6,880.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "June 28, 2027",
+     "2027-06-28",
+     "6/28/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Delgado v. Lucia Castell"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Kofi work?",
+   "expect": [
+    [
+     "Calder Freight Logistics"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Calder Freight Logistics after 8 weeks out of work at $860 per week; lost wages total $6,880.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$178,000",
+  "different accounts",
+  "lumbar strain"
+ ],
+ "provider_private": {
+  "Glenhaven Medical Center": [
+   "$3,283.13"
+  ],
+  "Wrenfield Orthopedic Associates": [
+   "$4,541.17"
+  ],
+  "Cedarholm Imaging": [
+   "$2,037.33"
+  ],
+  "Larkspur Physical Therapy": [
+   "$3,712.56"
+  ],
+  "Oakridge Chiropractic": [
+   "$1,438.08"
+  ],
+  "Ambervale Medical Group": [
+   "$543.55"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-88537\nDate of collision: 6/28/2025\nTime: 7:15 am\nLocation: Quarry Lane and Bell Tower Road\nParty 1\nLucia Castell, driver of 2020 Subaru Outback. Insurer: Graystone Casualty.\nParty 2\nKofi Delgado, driver of 2019 Honda Civic.\nNarrative\nParty 2 was stopped at a red light on Quarry Lane when Lucia Castell's 2020 Subaru Outback struck his 2019\nHonda Civic from behind.\nWitness Theo Dorsey gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Glenhaven Medical Center\n4661 Bell Tower Road, Port Calder, CA 94725  |  Phone (555) 0121-6027  |  Fax (555) 0164-7200\nDischarge instructions\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 6/28/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-6": {
+   "2": "Wrenfield Orthopedic Associates\n504 Seaview Drive, Port Calder, CA 94163  |  Phone (555) 0168-9550  |  Fax (555) 0164-2276\nOrthopedic follow-up\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 8/13/2025\nProvider: Dr. Nora Kowalczyk\nVitals: BP 136/70, pulse 78, pain 6/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Wrenfield Orthopedic Associates\n504 Seaview Drive, Port Calder, CA 94163  |  Phone (555) 0168-9550  |  Fax (555) 0164-2276\nOrthopedic follow-up\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 5/8/2026\nProvider: Dr. Nora Kowalczyk\nVitals: BP 127/70, pulse 62, pain 3/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-9": {
+   "2": "Larkspur Physical Therapy\n3871 Seaview Drive, Port Calder, CA 94117  |  Phone (555) 0199-8976  |  Fax (555) 0189-7675\nPhysical therapy progress note\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 3/30/2026\nVisit 12 of 24. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Oakridge Chiropractic\n9828 Oriole Way, Port Calder, CA 94433  |  Phone (555) 0157-7491  |  Fax (555) 0180-1633\nChiropractic treatment summary\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 7/6/2025\nVisits: 16 from 7/6/2025 to 8/27/2025.\nAssessment: cervical and lumbar segmental dysfunction with muscle spasm."
+  },
+  "doc-12": {
+   "1": "Cobaltcare Health Plan\nRecovery Unit\nNotice of lien\nMember: Kofi Delgado    Date of injury: 6/28/2025\nTotal lien amount: $2,174.39\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-14": {
+   "1": "Northwind Family Medicine\n3952 Linden Street, Port Calder, CA 94736  |  Phone (555) 0191-6612\nOffice visit\nPatient: Kofi Delgado    DOB: 10/5/1990    Date of service: 8/9/2023\nProvider: Dr. Owen Castellano\nChief complaint: low back pain for one week.\nAssessment: lumbar strain (S39.012A) after lifting boxes at work.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}
