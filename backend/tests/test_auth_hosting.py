@@ -98,3 +98,46 @@ def test_signing_key_from_secret_is_stable(monkeypatch):
     s = signing.sign_claim("Current stage: Litigation.", "X", "ab" * 32, "2030-01-01T00:00:00+00:00")
     assert signing.verify(s["payload"], s["signature"], k1)
     monkeypatch.setattr(signing, "_key", None)
+
+
+def test_chat_is_rate_limited_per_client(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from app import ratelimit
+    from app.main import app
+
+    ratelimit.reset()
+    c = TestClient(app)
+    codes = [c.post("/api/provider/no-such/chat", json={"question": "hi"}).status_code for _ in range(11)]
+    assert codes[:10] == [404] * 10 and codes[10] == 429
+    r = c.post("/api/provider/no-such/chat", json={"question": "hi"})
+    assert r.status_code == 429 and int(r.headers["Retry-After"]) > 0 and ratelimit.blocked["chat"] == 2
+    assert c.get("/api/health").status_code == 200  # other endpoints are not limited
+    monkeypatch.setenv("RATE_LIMITS", "0")
+    assert c.post("/api/provider/no-such/chat", json={"question": "hi"}).status_code == 404
+    ratelimit.reset()
+
+
+def test_rate_limit_windows():
+    from app import ratelimit
+
+    ratelimit.reset()
+    limits = [(2, 60), (3, 3600)]
+    assert ratelimit.check("t", limits, "a", now=0) == 0
+    assert ratelimit.check("t", limits, "a", now=1) == 0
+    assert ratelimit.check("t", limits, "a", now=2) == 58  # per-minute limit: the first hit leaves the window at 60
+    assert ratelimit.check("t", limits, "b", now=2) == 0  # another client is not affected
+    assert ratelimit.check("t", limits, "a", now=61) == 0
+    assert ratelimit.check("t", limits, "a", now=62) == 3600 - 62  # per-hour limit
+    ratelimit.reset()
+
+
+def test_proxy_address_is_used_only_when_trusted(monkeypatch):
+    from starlette.requests import Request
+
+    from app import ratelimit
+
+    req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"6.6.6.6, 203.0.113.9")], "client": ("10.0.0.1", 1)})
+    assert ratelimit.client_of(req) == "10.0.0.1"
+    monkeypatch.setenv("TRUST_PROXY", "1")
+    assert ratelimit.client_of(req) == "203.0.113.9"  # the proxy's own entry, not one the client wrote

@@ -35,6 +35,9 @@ app.middleware("http")(auth.middleware)
 from .xray.routes import router as xray_router  # noqa: E402  (attorney-only Case X-Ray)
 
 app.include_router(xray_router)
+from . import ratelimit  # noqa: E402
+
+app.middleware("http")(ratelimit.middleware)  # outside the auth check, so password attempts are limited too
 # CORS is added after the auth middleware so it wraps it: a 401 still carries CORS headers for the Pages frontend
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 
