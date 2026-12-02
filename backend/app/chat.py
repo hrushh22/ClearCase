@@ -204,6 +204,22 @@ CONVERSATION SO FAR:
 QUESTION: {question}"""
 
 
+def _cite(n: int, it: dict) -> dict:
+    return {"n": n, "fact_id": it["fact_id"], "source_type": it["source_type"], "source_id": it["source_id"],
+            "page": it.get("page"), "quote": it.get("quote"), "text": it["text"][:160], "kind": it["kind"]}
+
+
+def extractive_answer(question: str, history: list[dict], lead: str, n: int = 3) -> dict:
+    """No model needed: the n verified items (dashboard values, facts, X-Ray issues) that best match the question,
+    each cited. Nothing is generated, so nothing can be made up."""
+    query = question + " " + " ".join(h.get("text", "") for h in history[-2:] if h.get("role") == "user")
+    top = rank(_key_items() + _items(), query, n, retrieval_method())
+    if not top:
+        return {"answer": "I couldn't find that in the verified case file.", "citations": [], "extractive": True}
+    lines = [f"- {it['text'][:240]} [{i}]" for i, it in enumerate(top, 1)]
+    return {"answer": lead + "\n" + "\n".join(lines), "citations": [_cite(i, it) for i, it in enumerate(top, 1)], "extractive": True}
+
+
 def attorney_chat(question: str, history: list[dict] | None = None) -> dict:
     question = (question or "").strip()[:800]
     if not question:
@@ -213,20 +229,18 @@ def attorney_chat(question: str, history: list[dict] | None = None) -> dict:
                         f"{', needs review' if it.get('verify_status') != 'supported' else ''}) {it['text'][:240]}"
                         for n, it in enumerate(ctx, 1))
     if not available_providers():
-        return {"answer": "The AI assistant is offline (no working LLM key). The dashboard still shows every verified fact.",
-                "citations": [], "offline": True}
+        return extractive_answer(question, history or [], "No AI model is connected, so here are the verified facts that best match your question:")
     try:
         r = complete_json("chat", ATTORNEY_PROMPT.format(items=listing, history=_history_block(history or []),
                                                          question=question), ChatAnswer)
     except LLMUnavailable:
-        return {"answer": "The AI assistant is busy right now (free-tier limit). Please try again in a minute.", "citations": [], "offline": True}
+        return extractive_answer(question, history or [], "The AI model is busy (free-tier limit), so here are the verified facts "
+                                                          "that best match your question:")
     cites = []
     for c in r.citations + re.findall(r"\[(\d+)\]", r.answer):
         idx = int(re.sub(r"\D", "", str(c)) or 0)
         if 1 <= idx <= len(ctx) and idx not in [x["n"] for x in cites]:
-            it = ctx[idx - 1]
-            cites.append({"n": idx, "fact_id": it["fact_id"], "source_type": it["source_type"], "source_id": it["source_id"],
-                          "page": it.get("page"), "quote": it.get("quote"), "text": it["text"][:160], "kind": it["kind"]})
+            cites.append(_cite(idx, ctx[idx - 1]))
     answer = re.sub(r"\[(\d+)\]", lambda m: m.group(0) if any(c["n"] == int(m.group(1)) for c in cites) else "", r.answer).strip()
     return {"answer": answer, "citations": cites}
 

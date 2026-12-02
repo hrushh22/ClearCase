@@ -128,7 +128,7 @@ def main(argv: list[str] | None = None) -> int:
         path = args.out or RESULTS / f"retrieval-{out['split']}.json"
         path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         for r in out["results"]:
-            print(f"{r['style']:11} {r['method']:8} k={r['k']:<3} source {r['source_in_context'] * 100:5.1f}%  "
+            print(f"{r['style']:11} {r['method']:8} k={r['k']!s:<4} source {r['source_in_context'] * 100:5.1f}%  "
                   f"answer {r['answer_in_context'] * 100:5.1f}%  items {r['avg_items']}  chars {r['avg_chars']}")
         print(f"saved {path}")
         return 0

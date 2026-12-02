@@ -2,8 +2,9 @@
 
 For each gold question, the chat's context (dashboard items + the top-k retrieved facts and issues) is built
 exactly as the chat builds it. Two checks: does the context contain a gold source record, and does it contain
-every expected answer value (so a model could answer it). Questions are asked as generated and as hand-written
-paraphrases that avoid the template's key words, the way a person might ask.
+every expected answer value (so a model could answer it). "top3" scores the answer given when no model is
+connected: the 3 best items among dashboard values, facts and issues. Questions are asked as generated and as
+hand-written paraphrases that avoid the template's key words, the way a person might ask.
 """
 from __future__ import annotations
 
@@ -57,12 +58,20 @@ def run(case_ids: list[str], methods: list[str], ks: list[int], work: Path) -> d
         with _env({"DATABASE_URL": f"sqlite:///{work / f'{cid}.db'}"}):
             db._initialized = False
             key = chat._key_items()
+            items = chat._items()
             for qa in gold["qa"]:
                 refs = {(r["source_type"], r["source_id"]) for r in qa["refs"]}
                 for style, q in (("generated", qa["q"]), ("paraphrased", paraphrase(qa["q"]))):
                     if not q:
                         continue
                     for method in methods:
+                        # the no-model answer: the 3 best items among dashboard values, facts and issues
+                        top = chat.rank(key + items, q, 3, method)
+                        blob3 = norm_compact(" ".join(f"{it['text']} {it.get('quote') or ''}" for it in top))
+                        rows.append({"case": cid, "q": q, "style": style, "method": method, "k": "top3",
+                                     "source": any((it["source_type"], it["source_id"]) in refs for it in top),
+                                     "answer": _answer_in(qa["expect"], blob3), "items": len(top),
+                                     "chars": sum(len(it["text"][:240]) for it in top)})
                         for k in ks:
                             ctx = key + chat._attorney_context(q, [], k=k, method=method)
                             blob = norm_compact(" ".join(f"{it['text']} {it.get('quote') or ''}" for it in ctx))
@@ -75,7 +84,7 @@ def run(case_ids: list[str], methods: list[str], ks: list[int], work: Path) -> d
     out: dict[str, Any] = {"questions": len({(r["case"], r["q"]) for r in rows if r["style"] == "generated"}), "results": []}
     for style in ("generated", "paraphrased"):
         for method in methods:
-            for k in ks:
+            for k in [*ks, "top3"]:
                 sel = [r for r in rows if r["style"] == style and r["method"] == method and r["k"] == k]
                 if sel:
                     out["results"].append({"style": style, "method": method, "k": k, "n": len(sel),

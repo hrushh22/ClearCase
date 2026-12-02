@@ -41,10 +41,13 @@ def test_attorney_chat_cites_only_real_items_and_never_sees_hidden_facts(monkeyp
     assert "Medicaid lien of $22,180" in fake.prompts[0].split("QUESTION")[0]
 
 
-def test_attorney_chat_offline_is_graceful(monkeypatch):
+def test_attorney_chat_without_a_model_returns_matching_verified_facts(monkeypatch):
+    _seed_facts()
     monkeypatch.setattr(chat, "available_providers", lambda: [])
-    r = chat.attorney_chat("anything?")
-    assert r["offline"] and r["citations"] == []
+    monkeypatch.setattr(chat, "_key_items", lambda: [])
+    r = chat.attorney_chat("What is the Medicaid lien?")
+    assert r["extractive"] and r["citations"][0]["fact_id"] == "f_lien" and "[1]" in r["answer"]
+    assert "1,000,000" not in r["answer"]  # unsupported facts are never shown
 
 
 def test_provider_chat_prompt_holds_only_this_links_approved_claims(monkeypatch):
