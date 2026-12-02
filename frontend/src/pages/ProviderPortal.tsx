@@ -1,24 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Scale } from "lucide-react";
-import nacl from "tweetnacl";
 import ProviderView, { type ProviderClaim } from "../components/ProviderView";
 import ChatWidget from "../components/ChatWidget";
 import { api } from "../lib/api";
-
-const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-
-/** Verify each claim's Ed25519 signature in the browser against the firm's public key. */
-function verifyClaim(payload: string, signature: string, publicKey: string): { ok: boolean; pkg: any } {
-  try {
-    const pkg = JSON.parse(payload);
-    const ok = nacl.sign.detached.verify(new TextEncoder().encode(payload), b64(signature), b64(publicKey));
-    const fresh = !pkg.expires_at || new Date(pkg.expires_at) > new Date();
-    return { ok: ok && fresh, pkg };
-  } catch {
-    return { ok: false, pkg: { claim: "(unreadable)" } };
-  }
-}
+import { verifyClaim } from "../lib/verify";
 
 export default function ProviderPortal() {
   const { token = "" } = useParams();

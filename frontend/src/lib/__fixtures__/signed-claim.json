@@ -1,0 +1,5 @@
+{
+  "payload": "{\"case_ref\":\"CC-DEMO-0001\",\"claim\":\"Dr. Muñoz's bill on file with the firm: $1,250.00 — awaiting reduction\",\"expires_at\":\"2099-01-01T00:00:00+00:00\",\"issued_at\":\"2026-12-02T00:00:00+00:00\",\"source_hash\":\"0000000000000000000000000000000000000000000000000000000000000000\"}",
+  "signature": "DZT0BrDwI5nvG3uSnaQEHSsCjE8LtQhyS/hWVbUuJ0z/xGPbIV2Glfbv0PsTQK8FY4RJxMumzOaPRqQSiUOmDQ==",
+  "public_key": "zjw3a86a18Hsskq2F/PfWQvRL1DMglBQBSTeiOP5Lk0="
+}
