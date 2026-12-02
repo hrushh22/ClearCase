@@ -61,6 +61,20 @@ jobs:
         run: curl --fail --silent --show-error http://127.0.0.1:8000/api/health
       - name: The app shell is served
         run: curl --fail --silent http://127.0.0.1:8000/ | grep -q '<div id="root">'
+      - name: The fictional demo case is ingested on first boot
+        run: |
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8000/api/status | python3 -c "import json, sys; sys.exit(0 if json.load(sys.stdin)['digest']['content_hash'] else 1)" && break
+            sleep 3
+          done
+          curl -fsS http://127.0.0.1:8000/api/digest | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)
+          assert d['source']['kind'] == 'fixture', d['source']
+          gold = json.load(open('backend/cases/demo/gold.json'))
+          assert d['snapshot']['incident']['date'] == gold['incident_date']
+          print('digest for', d['snapshot']['client']['name'], 'with', len(d['facts']), 'facts and', len(d['documents']), 'documents')
+          "
       - name: Logs on failure
         if: failure()
         run: docker compose logs
