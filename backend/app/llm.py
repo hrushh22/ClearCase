@@ -5,9 +5,9 @@ Routing (free tiers only):
   extraction / timeline / KPI reading -> Mistral mistral-small-latest
   verifier / priority / stage / share -> Groq openai/gpt-oss-120b
 Failover on 429 or provider error: back off, retry, then next provider in Gemini -> Mistral -> Groq order.
-  local (optional, last)              -> any OpenAI-compatible server on your machine (llama.cpp, Ollama,
-                                         LM Studio) at LOCAL_LLM_URL; no key, no quota, output constrained
-                                         to the JSON schema
+  local (optional, last)              -> any OpenAI-compatible server on your machine at LOCAL_LLM_URL
+                                         (tested with llama.cpp); no key, no quota, output constrained to
+                                         the JSON schema
 
 Every response is validated with pydantic (one retry with the error), cached by prompt hash
 (so the same question is never paid for twice), and logged with token counts.
