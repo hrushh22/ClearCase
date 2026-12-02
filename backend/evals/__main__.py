@@ -6,6 +6,7 @@
             --gate FILE   exit 1 if the summary misses a threshold (evals/gates.json)
   report  print a markdown table from result files
   verifier  score the verifier on true and altered claims (--split, --config as for run)
+  retrieval score the chat's retrieval on the gold questions (--split; --methods lexical,bm25; --k 8,16,24)
 """
 from __future__ import annotations
 
@@ -98,7 +99,9 @@ def gate(summary: dict, rules: dict) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["run", "report", "verifier"])
+    ap.add_argument("command", choices=["run", "report", "verifier", "retrieval"])
+    ap.add_argument("--methods", default="lexical,bm25")
+    ap.add_argument("--k", default="8,16,24")
     ap.add_argument("files", nargs="*", type=Path)
     ap.add_argument("--split", default="dev", choices=["dev", "test", "holdout", "demo", "all"])
     ap.add_argument("--case", action="append")
@@ -117,6 +120,18 @@ def main(argv: list[str] | None = None) -> int:
 
     ids = args.case or [p.case_id for p in PROFILES if args.split == "all" or p.split == args.split]
     work = Path(tempfile.mkdtemp(prefix="clearcase-eval-"))
+    if args.command == "retrieval":
+        from .retrieval import run as run_retrieval
+
+        out = {"split": args.split if not args.case else ",".join(ids), "commit": _commit(),
+               **run_retrieval(ids, args.methods.split(","), [int(x) for x in args.k.split(",")], work)}
+        path = args.out or RESULTS / f"retrieval-{out['split']}.json"
+        path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        for r in out["results"]:
+            print(f"{r['style']:11} {r['method']:8} k={r['k']:<3} source {r['source_in_context'] * 100:5.1f}%  "
+                  f"answer {r['answer_in_context'] * 100:5.1f}%  items {r['avg_items']}  chars {r['avg_chars']}")
+        print(f"saved {path}")
+        return 0
     if args.command == "verifier":
         from .verifier import run as run_verifier_bench
 
