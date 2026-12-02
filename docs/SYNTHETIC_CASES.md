@@ -76,15 +76,13 @@ Measured with ClearCase's OCR (RapidOCR) against `ocr_truth`, as character error
 Most of the error comes from whole lines that the OCR engine drops on skewed pages, not from misread characters.
 On faxes, money also suffers: `$3,134.50` came back as `s3.134.50`. Both are targets for later work.
 
-## Baseline: no-LLM pipeline with perfect OCR
+## Consistency check
 
-`python -m casegen check` (also part of `pytest`):
-
-- every explicit planted issue is found in every case, with zero unplanned findings, including both clean cases
-- case value, coverage limit, medical specials and firm spend are exact in all 13 cases
-- the latent `prior_injury` plant is missed in all 5 cases that have it (expected: it needs an LLM)
-- stage is right in 8 of 13 cases. The 5 misses are all "Litigation" from one rule: the pattern `IME` matches the
-  "ime" inside "time"
+`python -m casegen check` (also part of `pytest`) runs the no-LLM pipeline with perfect OCR on every case. It
+requires that every explicit planted issue is found, that there are zero unplanned findings (including in both
+clean cases), and that the case value, coverage limit, medical specials and firm spend are exact. When this check
+was first run, stage was right in only 8 of 13 cases: the pattern `IME` matched the "ime" inside "time". That and
+the other fixes it led to are in [EVAL.md](EVAL.md).
 
 ## Commands
 

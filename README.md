@@ -146,6 +146,16 @@ python -m casegen check     # validate, then run the no-LLM pipeline against the
 All people, companies, places and amounts are invented. Phone numbers use the 555-01xx fiction range and emails
 use reserved example domains. Details: [docs/SYNTHETIC_CASES.md](docs/SYNTHETIC_CASES.md).
 
+## Evaluation
+
+The full pipeline is scored against the gold answers of the generated cases. Rules are tuned on `dev`; `test` is held
+out. Heuristic mode (no LLM), test split, real OCR: 100% of the explicitly stated planted issues found, 0 unplanned
+findings, 93% of key facts extracted with an exact source quote, and stage, incident date and money figures all
+exact. The evaluation found four rule bugs; fixing them took stage accuracy from 67% to 100% and lien accuracy
+from 67% to 100% on the held-out cases. CI re-runs it on every push and fails below the thresholds in
+`backend/evals/gates.json`. Method, full table and known limits (OCR on faxes is the current bottleneck):
+[docs/EVAL.md](docs/EVAL.md).
+
 ## Host it (GitHub Pages + Hugging Face Space)
 
 GitHub Pages serves only static files, so the frontend goes on Pages and the Python backend runs on a free
