@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date as Date
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
@@ -272,7 +273,46 @@ def heuristic_facts(sources: list[dict]) -> list[Fact]:
 
 # tolerant of OCR on faxes, which drops spaces and misreads letters ("Date olsevice:5/11/2023")
 DOS_RX = re.compile(r"(?:dat[ec]\s*o[fl1t]?\s*s[a-z]{2,6}ce|date\s*of\s*visit|visit\s*date|\bDOS\b)\s*[:;#.]?\s*"
-                    r"(\d{1,2}/\d{1,2}/\d{4}|\d{4}-\d{2}-\d{2})", re.I)
+                    r"(\d{4}-\d{2}-\d{2}|\d{1,4}[/.:,]?\d{1,6}[/.:,]?\d{0,4})(?!\d)", re.I)
+
+
+def _valid(y: int, mo: int, d: int) -> str | None:
+    if not 1900 <= y <= 2100:
+        return None
+    try:
+        return Date(y, mo, d).isoformat()
+    except ValueError:
+        return None
+
+
+def _read_us_date(v: str) -> str | None:
+    """An M/D/YYYY date as fax OCR returns it: the separators may be read as . : , or dropped ("531/2024",
+    "11/292022", "8/20.2023"). Accepted only when exactly one reading is a real date ("112/2024" could be 1/12
+    or 11/2, so it is rejected)."""
+    digits = re.sub(r"\D", "", v)
+    seps = [i for i, ch in enumerate(v) if not ch.isdigit()]
+    if len(digits) < 6 or len(digits) > 8 or len(seps) > 2:
+        return None
+    # digit positions where the text itself shows a separator
+    cuts, n = [], 0
+    for ch in v:
+        if ch.isdigit():
+            n += 1
+        elif n not in cuts:
+            cuts.append(n)
+    y = int(digits[-4:])
+    md = digits[:-4]
+    found = set()
+    for k in range(1, len(md)):
+        if len(md[:k]) > 2 or len(md[k:]) > 2:
+            continue
+        # a separator the OCR did keep must sit where this reading puts one
+        if any(c not in (k, len(md)) for c in cuts):
+            continue
+        hit = _valid(y, int(md[:k]), int(md[k:]))
+        if hit:
+            found.add(hit)
+    return found.pop() if len(found) == 1 else None
 
 
 def _date_of_service(text: str) -> Optional[str]:
@@ -283,8 +323,7 @@ def _date_of_service(text: str) -> Optional[str]:
     v = m.group(1)
     if "-" in v:
         return v
-    mo, d, y = (int(x) for x in v.split("/"))
-    return f"{y:04d}-{mo:02d}-{d:02d}" if 1 <= mo <= 12 and 1 <= d <= 31 else None
+    return _read_us_date(v)
 
 
 def heuristic_doc_facts(doc: dict, pages: list[dict]) -> list[Fact]:

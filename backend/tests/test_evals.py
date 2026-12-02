@@ -24,6 +24,16 @@ def test_stage_patterns_do_not_fire_inside_ordinary_words():
     ("Date of service: 3/1/2025", "2025-03-01"),
     ("Dateof service:2/25/2026", "2026-02-25"),
     ("Date olsevice:5/11/2023", "2023-05-11"),  # fax OCR
+    ("Date of sorvice:531/2024", "2024-05-31"),  # first slash dropped; 53/1 is not a date
+    ("Date of service:1231/2024", "2024-12-31"),
+    ("Date ot service:11/292022", "2022-11-29"),  # second slash dropped
+    ("Date of service:8/20.2023", "2023-08-20"),  # slash read as a period
+    ("Date of service:8:20:2023", "2023-08-20"),
+    ("Date of service:112/2024", None),  # 1/12 or 11/2: ambiguous, left undated
+    ("Date of service:1/122024", "2024-01-12"),  # the slash that survived fixes the month
+    ("Date of service: 2/30/2024", None),
+    ("Date of service: 13/1/2024", None),
+    ("Date of service: 5/31/2024 Provider", "2024-05-31"),
     ("DOB: 4/2/1990", None),
 ])
 def test_date_of_service(text, want):
