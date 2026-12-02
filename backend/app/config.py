@@ -61,6 +61,12 @@ def clio_base_url() -> str:
     return env("CLIO_REGION_BASE_URL", "https://app.clio.com").rstrip("/")
 
 
+def fixture_case_dir() -> Path:
+    """FIXTURE_CASE is a case id under backend/cases (default: demo) or a path to a case directory."""
+    value = env("FIXTURE_CASE", "demo")
+    return resolve_path(value) if "/" in value or "\\" in value else BACKEND / "cases" / value
+
+
 def mirror_path() -> Path:
     return resolve_path(env("SAPINI_MIRROR_PATH", "../Sapini Case Materials/sapini-clio-data.json"))
 

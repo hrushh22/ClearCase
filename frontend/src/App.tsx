@@ -17,6 +17,12 @@ function Logo({ size = 34 }: { size?: number }) {
   );
 }
 
+const SOURCE_LABEL: Record<string, string> = {
+  live: "Live from Clio · read-only",
+  mirror: "Offline mirror",
+  fixture: "Fictional demo case",
+};
+
 const field = "w-full rounded-xl border border-rose-100 py-2.5 pl-9 pr-3 outline-none transition focus:border-rose-300 focus:ring-4 focus:ring-rose-100";
 
 function Login({ onDone }: { onDone: () => void }) {
@@ -170,9 +176,9 @@ function Attorney({ onSignOut }: { onSignOut?: () => void }) {
             </nav>
             <div className="ml-auto flex shrink-0 items-center gap-2">
               <div className="group relative hidden sm:block">
-                <div className={`chip cursor-default gap-1.5 px-3 py-1.5 text-xs ${ls?.kind === "mirror" ? "bg-amber-50 text-amber-800" : "bg-emerald-50 text-emerald-700"}`}>
-                  <span className={`h-2 w-2 rounded-full ${ls?.kind === "mirror" ? "bg-amber-500" : "animate-pulse bg-emerald-500"}`} />
-                  <span className="hidden lg:inline">{ls ? (ls.kind === "mirror" ? "Offline mirror" : "Live from Clio · read-only") : "Not synced yet"}</span><span className="lg:hidden">{ls?.kind === "mirror" ? "Mirror" : "Live"}</span>
+                <div className={`chip cursor-default gap-1.5 px-3 py-1.5 text-xs ${ls?.kind === "mirror" ? "bg-amber-50 text-amber-800" : ls?.kind === "fixture" ? "bg-sky-50 text-sky-800" : "bg-emerald-50 text-emerald-700"}`}>
+                  <span className={`h-2 w-2 rounded-full ${ls?.kind === "mirror" ? "bg-amber-500" : ls?.kind === "fixture" ? "bg-sky-500" : "animate-pulse bg-emerald-500"}`} />
+                  <span className="hidden lg:inline">{ls ? SOURCE_LABEL[ls.kind] ?? SOURCE_LABEL.live : "Not synced yet"}</span><span className="lg:hidden">{ls?.kind === "mirror" ? "Mirror" : ls?.kind === "fixture" ? "Demo" : "Live"}</span>
                   <Info size={13} className="opacity-60" aria-hidden />
                 </div>
                 <div className="pointer-events-none absolute right-0 top-full z-50 mt-2 w-72 rounded-2xl border border-rose-100 bg-white p-3 text-xs text-slate-600 opacity-0 shadow-xl transition group-hover:opacity-100">

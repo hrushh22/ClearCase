@@ -1,11 +1,13 @@
 """Fetch the matter bundle from Clio (live, GET only) and normalize it.
 
-Two sources produce the same normalized bundle:
-  * live   - Clio Manage API v4 through ClioReadClient (the default and what the demo uses)
-  * mirror - the organizers' sapini-clio-data.json (the exact bodies the setup app sends
-             to Clio). Offline development only; the UI labels it "offline mirror".
+Three sources produce the same normalized bundle:
+  * live    - Clio Manage API v4 through ClioReadClient (the default)
+  * fixture - a fictional generated case from backend/cases/<id>/case.json (python -m casegen);
+              its PDFs are rendered on first use. The UI labels it "fictional demo case".
+  * mirror  - the organizers' sapini-clio-data.json (the exact bodies the setup app sends
+              to Clio). Offline development only; the UI labels it "offline mirror".
 
-Nothing about the case is hardcoded here: every value comes from one of the two sources.
+Nothing about the case is hardcoded here: every value comes from one of the sources.
 """
 from __future__ import annotations
 
@@ -15,7 +17,7 @@ from typing import Any
 
 from . import clio_auth
 from .clio_client import ClioError, ClioReadClient
-from .config import ConfigError, DOC_CACHE_DIR, clio_source, env, mirror_path
+from .config import DATA_DIR, DOC_CACHE_DIR, ConfigError, clio_source, env, fixture_case_dir, mirror_path
 from .db import now_iso
 from .documents import sha256_file
 
@@ -305,5 +307,32 @@ def fetch_mirror() -> dict[str, Any]:
     }
 
 
+def _fixture_case() -> dict[str, Any]:
+    path = fixture_case_dir() / "case.json"
+    if not path.exists():
+        raise ConfigError(f"Fixture case not found at {path}. Set FIXTURE_CASE to a case id under backend/cases.")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def fixture_documents() -> list[dict[str, Any]]:
+    """The fixture's documents, rendering any PDF that is missing (deterministic, so hashes never change)."""
+    from casegen.render import ensure_rendered
+
+    case = _fixture_case()
+    return ensure_rendered(case, DATA_DIR / "fixtures" / case["case_id"])
+
+
+def fetch_fixture() -> dict[str, Any]:
+    case = _fixture_case()
+    b = case["bundle"]
+    return {**b, "documents": fixture_documents(),
+            "source": {"kind": "fixture", "synced_at": now_iso(), "requests": 0, "matter_id": b["matter"]["id"],
+                       "case_id": case["case_id"]},
+            "raw": {"case_id": case["case_id"], "generator": case.get("generator")}}
+
+
 def fetch_bundle() -> dict[str, Any]:
-    return fetch_mirror() if clio_source() == "mirror" else fetch_live()
+    source = clio_source()
+    if source == "fixture":
+        return fetch_fixture()
+    return fetch_mirror() if source == "mirror" else fetch_live()

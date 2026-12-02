@@ -1,5 +1,6 @@
 # One-command local run: docker compose up --build   ->  http://localhost:8000
-# Optional: copy .env.example to .env for LLM keys or a Clio connection. Without it, ClearCase runs in heuristic mode.
+# Out of the box it loads the fictional demo case (CLIO_SOURCE=fixture) in heuristic mode, with no keys needed.
+# Optional: copy .env.example to .env for LLM keys or a Clio connection (CLIO_SOURCE=live).
 services:
   clearcase:
     build: .
@@ -15,8 +16,9 @@ services:
       SIGNING_KEY_PATH: ./backend/data/firm_ed25519.pem
       # local defaults; set them in .env to change
       ACCOUNTS: ${ACCOUNTS:-0}
-      AUTO_SYNC_ON_START: ${AUTO_SYNC_ON_START:-0}
-      CLIO_SOURCE: ${CLIO_SOURCE:-live}
+      AUTO_SYNC_ON_START: ${AUTO_SYNC_ON_START:-1}
+      CLIO_SOURCE: ${CLIO_SOURCE:-fixture}
+      FIXTURE_CASE: ${FIXTURE_CASE:-demo}
     volumes:
       - clearcase-data:/app/backend/data
     restart: unless-stopped

@@ -171,6 +171,14 @@ def document_file(doc_id: str):
     doc = db.one("SELECT name, local_path, clio_id FROM documents WHERE id=?", (doc_id,))
     if not doc:
         raise HTTPException(404, "Document not found")
+    if not Path(doc["local_path"]).exists() and clio_source() == "fixture":
+        # a database restored on another machine: render the fictional case's PDFs here
+        from .source import fixture_documents
+        local = next((d["local_path"] for d in fixture_documents() if d["id"] == doc_id), None)
+        if local:
+            with db.tx() as c:
+                c.execute("UPDATE documents SET local_path=? WHERE id=?", (local, doc_id))
+            doc["local_path"] = local
     if not Path(doc["local_path"]).exists() and clio_source() == "live" and str(doc["clio_id"]).isdigit():
         # hosted after a restart (or a database built on another machine): read the PDF from Clio again (GET only)
         from .clio_client import ClioReadClient
