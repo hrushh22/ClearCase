@@ -310,6 +310,7 @@ class LinkIn(BaseModel):
     provider_id: str
     approved_ids: list[str]
     days: int = 30
+    allow_privileged: bool = False  # the attorney confirmed sharing strategy or other providers' items
 
 
 @app.post("/api/share/links")
@@ -318,7 +319,10 @@ def create_link(inp: LinkIn):
     p = {x["id"]: x for x in provider_contacts(db.get_setting("bundle", {}))}.get(inp.provider_id)
     if not p:
         raise HTTPException(404, "Unknown provider")
-    return sharing.create_link(d, inp.provider_id, inp.approved_ids, inp.days, provider_waterfall(d, p))
+    try:
+        return sharing.create_link(d, inp.provider_id, inp.approved_ids, inp.days, provider_waterfall(d, p), inp.allow_privileged)
+    except sharing.PrivilegedShare as e:
+        raise HTTPException(409, str(e)) from e
 
 
 @app.get("/api/share/links")

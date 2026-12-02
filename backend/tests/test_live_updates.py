@@ -3,6 +3,8 @@ items that no longer apply withdrawn; strategy never appears; polling is not log
 import copy
 import json
 
+import pytest
+
 from app import db, sharing
 from app.signing import verify
 
@@ -72,3 +74,13 @@ def test_polling_is_not_counted_as_an_open_and_revoked_links_stop():
     sharing.revoke(tok)
     assert sharing.refresh_links(_digest(stage="Settlement")) == {}
     assert sharing.provider_view(tok, "1.2.3.4", "test", poll=True)["error"] == "revoked"
+
+
+def test_privileged_items_need_a_second_confirmation():
+    _setup()
+    d = _digest()
+    with pytest.raises(sharing.PrivilegedShare, match="Case worth"):
+        sharing.create_link(d, "p1", ["status", "fact_s1"])  # the case value, ticked by mistake
+    assert db.query("SELECT COUNT(*) n FROM share_links")[0]["n"] == 0  # nothing was created
+    link = sharing.create_link(d, "p1", ["status", "fact_s1"], allow_privileged=True)  # the attorney confirmed
+    assert link["claims"] == 2

@@ -60,7 +60,13 @@ export default function ShareBuilder({ d }: { d: any }) {
   const hold = (prop?.candidates || []).filter((c: any) => c.suggested !== "share");
 
   const send = async () => {
-    const r = await api.createLink({ provider_id: pid, approved_ids: Object.keys(on).filter((k) => on[k]), days });
+    // case strategy and other providers' money are never sent without an explicit second confirmation
+    const privileged = (prop?.candidates || []).filter((c: any) => on[c.id] && (c.category === "strategy" || c.category === "other_providers"));
+    if (privileged.length && !window.confirm(
+      `You selected ${privileged.length} item(s) the firm normally keeps from providers (case strategy or another provider's money):\n\n`
+      + privileged.map((c: any) => `- ${c.text}`).join("\n") + `\n\nShare them with ${provider?.name || "this provider"} anyway?`)) return;
+    const r = await api.createLink({ provider_id: pid, approved_ids: Object.keys(on).filter((k) => on[k]), days,
+                                     allow_privileged: privileged.length > 0 });
     setCreated({ ...r, url: appUrl(`/p/${r.token}`) });
     refreshLinks();
   };
