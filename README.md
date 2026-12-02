@@ -84,6 +84,9 @@ If no LLM key is set, ClearCase still runs end to end in a clearly labeled **heu
 docker compose up --build
 ```
 
+With no `.env`, this loads a fictional demo case (see [Synthetic case files](#synthetic-case-files)) and runs in
+heuristic mode, so it works with no Clio account and no API keys. Set `CLIO_SOURCE=live` in `.env` to read Clio instead.
+
 **Without Docker.** Requirements: Python 3.12, Node 24.
 
 ```bash
@@ -106,6 +109,9 @@ The first sync OCRs about 520 scanned pages locally (roughly 5 to 10 s per page 
 
 **Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio". The demo and judging run on `CLIO_SOURCE=live`.
 
+**Fictional demo case.** `CLIO_SOURCE=fixture` reads a generated case from `backend/cases/<FIXTURE_CASE>/` (default `demo`)
+instead of Clio. Its PDFs are rendered on first use. The UI labels this "fictional demo case".
+
 Scripts: `python scripts/sync.py [--force]` (sync and build from the CLI), `python scripts/run_digest.py` (print the cached digest).
 
 Tests and lint (the same checks CI runs on every push):
@@ -113,9 +119,32 @@ Tests and lint (the same checks CI runs on every push):
 ```bash
 pip install --require-hashes -r backend/requirements-dev.txt
 ruff check backend scripts
-(cd backend && python -m pytest -q)        # read-only guard, waterfall math, verifier, signing, auth, X-Ray
+(cd backend && python -m pytest -q)        # read-only guard, waterfall math, verifier, signing, auth, X-Ray, case generator
 (cd frontend && npm test && npm run typecheck)   # includes checking the server's signatures in browser code
 ```
+
+## Synthetic case files
+
+Real case files are confidential, so ClearCase is demonstrated and evaluated on generated ones. `backend/casegen`
+writes 13 fictional personal-injury cases: one showcase case (`demo`) and two evaluation splits (`dev-01..06` for
+tuning, `test-01..06` for reporting). Each case is a Clio-shaped bundle (custom fields, contacts, notes, emails, calls,
+tasks, calendar, expenses) plus 11 to 15 PDFs. About a third of the pages are image-only scans or faxes that have to be OCR'd.
+
+Each case deliberately contains some of 14 kinds of problems. Examples: a different date of loss in an adjuster's
+email, a stale provider total, a lien with transposed digits, a denied prior injury that the old records contradict,
+a provider who billed but sent no records, a recommended surgery that never happened, and a 6-month treatment gap.
+`gold.json` records the right answer for every case: key facts with exact source quotes, money, the planted issues,
+the stage, Q&A pairs and OCR ground truth. The app never reads it.
+
+```bash
+cd backend
+python -m casegen build     # regenerate backend/cases/*/case.json and gold.json (deterministic)
+python -m casegen render    # render the PDFs into backend/data/fixtures/
+python -m casegen check     # validate, then run the no-LLM pipeline against the gold
+```
+
+All people, companies, places and amounts are invented. Phone numbers use the 555-01xx fiction range and emails
+use reserved example domains. Details: [docs/SYNTHETIC_CASES.md](docs/SYNTHETIC_CASES.md).
 
 ## Host it (GitHub Pages + Hugging Face Space)
 
