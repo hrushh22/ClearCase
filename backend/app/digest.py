@@ -9,6 +9,7 @@ Opening the dashboard only reads the cached digest; it never runs an LLM.
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import traceback
 from typing import Any
@@ -22,6 +23,8 @@ from .ingest import ingest
 from .llm import available_providers, usage_report
 from .source import fetch_bundle
 from .waterfall import DEFAULT_FEE_PCT
+
+log = logging.getLogger("clearcase.digest")
 
 _status: dict[str, Any] = {"running": False, "step": "idle", "error": None, "started_at": None, "finished_at": None}
 _run_lock = threading.Lock()
@@ -197,6 +200,12 @@ def run_pipeline(force: bool = False) -> dict:
             xray_service.build(d)
         except Exception:
             traceback.print_exc()
+        try:
+            from .chat import warm_index
+            _progress("Indexing facts for chat")
+            warm_index()
+        except Exception:
+            log.exception("chat index warm-up failed; retrieval will embed on first question")
         _progress("Digest ready")
         try:
             from . import persist

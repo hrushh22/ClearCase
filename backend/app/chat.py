@@ -9,6 +9,7 @@ Voice          - audio recorded in the browser is transcribed by Groq Whisper (s
 from __future__ import annotations
 
 import json
+import logging
 import re
 
 import httpx
@@ -20,6 +21,9 @@ from .config import env, firm_name
 from .llm import LLMUnavailable, available_providers, complete_json
 
 MAX_AUDIO_BYTES = 6 * 1024 * 1024  # ~3 minutes of compressed speech
+log = logging.getLogger("clearcase.chat")
+# measured on the generated cases (docs/EVAL.md): hybrid retrieval with 16 items beat word overlap with 24
+CONTEXT_K = {"lexical": 24, "bm25": 24, "dense": 16, "hybrid": 16}
 STOP = set("a an the of to in on for and or is are was were be been do does did what when where who why how which with "
            "this that it its at by from as about any there their his her he she they we our you your i me my can could "
            "should would will has have had tell show give case file please".split())
@@ -41,8 +45,29 @@ def _history_block(history: list[dict]) -> str:
 
 # ------------------------------------------------------------------------- attorney
 
-def _attorney_context(question: str, history: list[dict], k: int = 28) -> list[dict]:
-    """Verified facts + X-Ray issues ranked by word overlap with the question (and the last turn, for follow-ups)."""
+def warm_index() -> int:
+    """Embed every retrievable item now, so the first question after a sync is as fast as the rest."""
+    if retrieval_method() not in ("dense", "hybrid"):
+        return 0
+    from .embed import encode
+
+    items = _items()
+    encode([_doc(it)[:600] for it in items])
+    return len(items)
+
+
+def retrieval_method() -> str:
+    """CHAT_RETRIEVAL (default hybrid); word overlap when the embedding model is not installed."""
+    method = env("CHAT_RETRIEVAL") or "hybrid"
+    if method in ("dense", "hybrid"):
+        from .embed import available
+        if not available():
+            return "lexical"
+    return method
+
+
+def _items() -> list[dict]:
+    """Everything the attorney chat may cite: verified facts and X-Ray issues."""
     facts = db.query(f"SELECT fact_id, type, text, date, amount, entity, source_type, source_id, page, quote, verify_status "
                      f"FROM facts WHERE verify_status IN ({','.join('?' * len(VISIBLE))})", VISIBLE)
     items = [{"kind": "fact", **f} for f in facts]
@@ -56,12 +81,69 @@ def _attorney_context(question: str, history: list[dict], k: int = 28) -> list[d
                               "page": ev.get("page"), "quote": ev.get("quote"), "verify_status": i.get("verify_status")})
     except Exception:
         pass
-    q = set(_terms(question)) | set(_terms(" ".join(h.get("text", "") for h in (history or [])[-2:] if h.get("role") == "user")))
+    return items
+
+
+def _attorney_context(question: str, history: list[dict], k: int | None = None, method: str | None = None) -> list[dict]:
+    """Verified facts + X-Ray issues ranked against the question (and the last user turn, for follow-ups)."""
+    items = _items()
+    query = question + " " + " ".join(h.get("text", "") for h in (history or [])[-2:] if h.get("role") == "user")
+    method = method or retrieval_method()
+    return rank(items, query, k or CONTEXT_K.get(method, 24), method)
+
+
+def _doc(it: dict) -> str:
+    return f"{it['text']} {it.get('entity') or ''} {it['type']} {it.get('quote') or ''}"
+
+
+def _stem(w: str) -> str:
+    for suf, rep in (("ies", "y"), ("ing", ""), ("ed", ""), ("es", ""), ("s", "")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: len(w) - len(suf)] + rep
+    return w
+
+
+def rank(items: list[dict], query: str, k: int, method: str = "lexical") -> list[dict]:
+    """Top-k items for a question. lexical: word overlap with prefix credit (the original ranking);
+    bm25: Okapi BM25 over lightly stemmed words; dense: sentence embeddings; hybrid: lexical + dense fused."""
+    bonus = {id(it): (1 if it.get("verify_status") == "supported" else 0) + (0.5 if it.get("date") else 0) for it in items}
+    if method == "bm25":
+        import math
+        from collections import Counter
+
+        docs = [Counter(_stem(w) for w in _terms(_doc(it))) for it in items]
+        n, avg = len(docs), (sum(sum(d.values()) for d in docs) / len(docs)) if docs else 1.0
+        df = Counter(w for d in docs for w in d)
+        q = {_stem(w) for w in _terms(query)}
+        def bm25(d):
+            dl = sum(d.values())
+            return sum(math.log((n - df[w] + 0.5) / (df[w] + 0.5) + 1) * d[w] * 2.2 / (d[w] + 1.2 * (0.25 + 0.75 * dl / avg))
+                       for w in q if w in d)
+        scores = {id(it): bm25(d) for it, d in zip(items, docs, strict=True)}
+        ranked = sorted(items, key=lambda it: (-(scores[id(it)] + 0.1 * bonus[id(it)]), it.get("date") or ""))
+        top = [it for it in ranked if scores[id(it)] > 0][:k]
+        return top or ranked[:12]
+    q = set(_terms(query))
     def score(it):
-        words = set(_terms(f"{it['text']} {it.get('entity') or ''} {it['type']} {it.get('quote') or ''}"))
+        words = set(_terms(_doc(it)))
         s = len(q & words) * 3 + sum(1 for w in q if any(x.startswith(w) for x in words))
-        return s + (1 if it.get("verify_status") == "supported" else 0) + (0.5 if it.get("date") else 0)
+        return s + bonus[id(it)]
     ranked = sorted(items, key=lambda it: (-score(it), it.get("date") or ""))
+    if method in ("dense", "hybrid") and items:
+        from .embed import encode
+
+        try:
+            sims = encode([_doc(it)[:600] for it in items]) @ encode([query], query=True)[0]
+        except Exception as e:  # model missing or broken: keep answering with word overlap
+            log.warning("embedding retrieval unavailable (%s); using word overlap", e)
+            return rank(items, query, k, "lexical")
+        dense = sorted(range(len(items)), key=lambda i: -sims[i])
+        if method == "dense":
+            return [items[i] for i in dense[:k]]
+        # reciprocal-rank fusion of the word-overlap ranking and the embedding ranking
+        pos = {id(it): r for r, it in enumerate(ranked)}
+        fused = {i: 1 / (60 + pos[id(items[i])]) + 1 / (60 + r) for r, i in enumerate(dense)}
+        return [items[i] for i in sorted(fused, key=lambda i: -fused[i])[:k]]
     top = [it for it in ranked if score(it) > 1][:k]
     return top or ranked[:12]
 
@@ -126,7 +208,7 @@ def attorney_chat(question: str, history: list[dict] | None = None) -> dict:
     question = (question or "").strip()[:800]
     if not question:
         return {"answer": "Ask me anything about this case.", "citations": []}
-    ctx = _key_items() + _attorney_context(question, history or [], k=24)
+    ctx = _key_items() + _attorney_context(question, history or [])
     listing = "\n".join(f"[{n}] ({it['source_type']}{' p.' + str(it['page']) if it.get('page') else ''}, {it.get('date') or 'undated'}"
                         f"{', needs review' if it.get('verify_status') != 'supported' else ''}) {it['text'][:240]}"
                         for n, it in enumerate(ctx, 1))

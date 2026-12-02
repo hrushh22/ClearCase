@@ -82,3 +82,23 @@ def test_transcribe_limits(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "")
     with pytest.raises(LookupError):
         chat.transcribe(b"abc", "audio/webm")
+
+
+def test_docker_image_pins_the_same_embedding_model_revision():
+    from pathlib import Path
+
+    from app.embed import REVISION
+
+    dockerfile = (Path(__file__).resolve().parents[2] / "Dockerfile").read_text()
+    assert f"ARG EMBED_REVISION={REVISION}" in dockerfile
+
+
+def test_retrieval_falls_back_to_word_overlap_without_the_model(monkeypatch, tmp_path):
+    from app import chat
+
+    monkeypatch.setenv("CHAT_RETRIEVAL", "hybrid")
+    monkeypatch.setenv("EMBED_MODEL_DIR", str(tmp_path / "missing"))
+    assert chat.retrieval_method() == "lexical"
+    items = [{"text": "Lien of $3,690.37", "type": "lien", "entity": "Cobaltcare", "quote": "", "date": None, "verify_status": "supported"},
+             {"text": "MRI of the right shoulder", "type": "treatment", "entity": None, "quote": "", "date": None, "verify_status": "supported"}]
+    assert chat.rank(items, "How much is the lien?", 1, "hybrid")[0]["type"] == "lien"

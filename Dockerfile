@@ -13,6 +13,11 @@ WORKDIR /app
 COPY backend/requirements.txt backend/requirements.txt
 # exact versions with hashes (backend/requirements.in lists the direct dependencies)
 RUN pip install --no-cache-dir --require-hashes -r backend/requirements.txt
+# Sentence-embedding model for chat retrieval (BAAI/bge-small-en-v1.5, MIT), pinned to the revision in app/embed.py
+ARG EMBED_REVISION=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+ENV EMBED_MODEL_DIR=/opt/models/bge-small-en-v1.5
+RUN python -c "from huggingface_hub import hf_hub_download as get; [get('BAAI/bge-small-en-v1.5', f, revision='${EMBED_REVISION}', local_dir='/opt/models/bge-small-en-v1.5') for f in ('onnx/model.onnx', 'tokenizer.json')]" \
+    && rm -rf /opt/models/bge-small-en-v1.5/.cache /root/.cache
 COPY --chown=user backend backend
 COPY --chown=user scripts scripts
 COPY --chown=user --from=web /web/dist frontend/dist
