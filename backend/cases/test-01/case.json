@@ -1,0 +1,2387 @@
+{
+ "case_id": "test-01",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-test-01",
+   "display_number": "48555-Dorsey",
+   "description": "Daniel Dorsey v. Marcus Jansen - motor vehicle injury 2025-03-26",
+   "status": "Open",
+   "open_date": "2025-03-30",
+   "close_date": null,
+   "statute_of_limitations": "2027-03-26",
+   "stage": "Negotiation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Daniel Dorsey"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-03-26"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Calder Boulevard and Mill Pond Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 104000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$50,000 per person / $100,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Lanternfield Mutual"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "LM-96-498534"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 31194.63
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 6900.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Daniel Dorsey",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "daniel.dorsey@example.net",
+    "phone": "(555) 0163-9672",
+    "address": "4763 Wexford Road, Port Calder, CA 94737",
+    "date_of_birth": "1997-12-12",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Marcus Jansen",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "3521 Granary Street, Port Calder, CA 94545",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Hana Quaid",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0151-5991",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Lanternfield Mutual",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@lanternfield.example.com",
+    "phone": "(555) 0102-7526",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Ines Esposito",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Lanternfield Mutual",
+    "email": "iesposito@lanternfield.example.com",
+    "phone": "(555) 0105-7469",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Bayfront Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@bayfront.example.org",
+    "phone": "(555) 0179-3076",
+    "address": "5020 Bell Tower Road, Port Calder, CA 94913",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Ivybrook Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ivybrook.example.org",
+    "phone": "(555) 0154-4234",
+    "address": "827 Calder Boulevard, Port Calder, CA 94235",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Amara Varga",
+    "type": "Person",
+    "title": "MD",
+    "company": "Ivybrook Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Ravenwood Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ravenwood.example.org",
+    "phone": "(555) 0141-9448",
+    "address": "2411 Granary Street, Port Calder, CA 94212",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Harrowgate Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@harrowgate.example.org",
+    "phone": "(555) 0166-6052",
+    "address": "9585 Juniper Court, Port Calder, CA 94461",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Wrenfield Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0181-2980",
+    "address": "9609 Quarry Lane, Port Calder, CA 94583",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0194-5529",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Maple and Rye Bakery",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0130-2028",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Daniel Dorsey",
+    "detail": "The collision happened on March 26, 2025 at about 6:55 pm at Calder Boulevard and Mill Pond Road. Daniel was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen turned left across his path in a 2018 Nissan Altima. He was seen at Bayfront Medical Center the same day. Reported injuries: left knee medial meniscus tear, right wrist distal radius fracture. Daniel denies any prior injuries to his neck or back. He works as a shift supervisor at Maple and Rye Bakery and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Silverkey Indemnity includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-03-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Bayfront Medical Center emergency department treated Daniel for left knee medial meniscus tear.",
+    "date": "2025-04-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Varga recommended open reduction and internal fixation surgery of the right wrist at the first visit. Daniel underwent the open reduction and internal fixation surgery of the right wrist on 4/3/2025; treatment notes report no complications.",
+    "date": "2025-04-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Hana Quaid, who saw Marcus Jansen's vehicle strike the client. Police report obtained from the Port Calder Police Department.",
+    "date": "2025-04-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the left knee at Ravenwood Imaging on 4/21/2025 showed complex tear of the posterior horn of the medial meniscus. Dr. Varga reviewed the MRI and continued physical therapy.",
+    "date": "2025-04-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Return to work",
+    "detail": "Daniel returned to work at Maple and Rye Bakery after 5 weeks out of work at $1,380 per week; lost wages total $6,900.00.",
+    "date": "2025-05-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Daniel continues physical therapy at Harrowgate Physical Therapy twice a week. He is also treating at Wrenfield Chiropractic for his neck and back. He reports range of motion is improving slowly.",
+    "date": "2025-05-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment resumed",
+    "detail": "Daniel resumed treatment with Dr. Varga after a long break; he said he could not take time off work.",
+    "date": "2026-01-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Varga recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy.",
+    "date": "2026-01-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Daniel finished physical therapy at Harrowgate Physical Therapy and keeps up a home program; he still sees Dr. Varga for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2026-02-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Discharged from care",
+    "detail": "Dr. Varga released Daniel from active care with a home exercise program.",
+    "date": "2026-03-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 3/11/2026:\n- Bayfront Medical Center, emergency care: $6,371.56\n- Ivybrook Orthopedic Associates, 6 visits: $13,401.85\n- Ravenwood Imaging, MRI: $2,724.22\n- Wrenfield Chiropractic, 17 visits: $1,745.05",
+    "date": "2026-03-11",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Demand",
+    "detail": "Demand package served on Lanternfield Mutual demanding $50,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-08-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Daniel; he authorized a counter at $39,500.",
+    "date": "2026-09-30",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Daniel Dorsey",
+    "body": "Please be advised this office represents Daniel Dorsey for injuries from the collision of March 26, 2025 involving your insured, Marcus Jansen. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-03-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Daniel Dorsey",
+    "body": "We acknowledge your representation of Daniel Dorsey. This matter is set up under claim number LM-96-498534. Please send medical specials and records when available.",
+    "date": "2025-04-07",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Daniel Dorsey",
+    "body": "Please send complete records and an itemized bill for Daniel Dorsey, date of birth 12/12/1997, for all dates of service beginning 3/29/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Ivybrook Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Daniel Dorsey",
+    "body": "Please send complete records and an itemized bill for Daniel Dorsey, date of birth 12/12/1997, for all dates of service beginning 3/26/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-11",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Bayfront Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "EmailCommunication",
+    "subject": "Records request - Daniel Dorsey",
+    "body": "Please send complete records and an itemized bill for Daniel Dorsey, date of birth 12/12/1997, for all dates of service beginning 4/2/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-16",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Wrenfield Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-96-498534 - date of loss",
+    "body": "Per our insured's policy file, the collision occurred on 3/23/2025; please confirm the date of loss with your client.",
+    "date": "2025-04-19",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Daniel Dorsey",
+    "body": "Records for Daniel Dorsey are attached.",
+    "date": "2025-05-01",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Bayfront Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Daniel Dorsey",
+    "body": "Please send complete records and an itemized bill for Daniel Dorsey, date of birth 12/12/1997, for all dates of service beginning 4/21/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-05-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Ravenwood Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim LM-96-498534",
+    "body": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Marcus Jansen's policy. The declarations page is attached.",
+    "date": "2025-05-06",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Records request - Daniel Dorsey",
+    "body": "Please send complete records and an itemized bill for Daniel Dorsey, date of birth 12/12/1997, for all dates of service beginning 4/27/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-05-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Harrowgate Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Daniel Dorsey",
+    "body": "Records for Daniel Dorsey are attached.",
+    "date": "2025-05-14",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Ivybrook Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Daniel Dorsey",
+    "body": "Records for Daniel Dorsey are attached.",
+    "date": "2025-05-30",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Ravenwood Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Daniel Dorsey",
+    "body": "Records for Daniel Dorsey are attached.",
+    "date": "2025-06-10",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Harrowgate Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Daniel Dorsey",
+    "body": "Lumenshield Health lien asserted at $3,621.45 for claims paid through 6/12/2025. An itemization is attached.",
+    "date": "2025-06-17",
+    "senders": [
+     {
+      "id": "contact-12",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call with Daniel",
+    "body": "Daniel called with a new cell number; contact record updated.",
+    "date": "2025-07-30",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Daniel",
+    "body": "Daniel asked how settlement funds are usually paid out; explained the trust account process.",
+    "date": "2025-12-02",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "PhoneCommunication",
+    "subject": "Call from Daniel",
+    "body": "Daniel called to say his car repairs are finished and the rental is returned.",
+    "date": "2026-03-26",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-20",
+    "type": "PhoneCommunication",
+    "subject": "Call from Daniel",
+    "body": "Daniel asked whether his employer can see the file; explained confidentiality.",
+    "date": "2026-07-24",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-96-498534 - response to demand",
+    "body": "Lanternfield Mutual made an initial offer of $11,000 to resolve the claim.",
+    "date": "2026-09-22",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-96-498534 - revised offer",
+    "body": "Lanternfield Mutual increased its offer to $20,500.",
+    "date": "2026-10-27",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Ines Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-21",
+    "type": "EmailCommunication",
+    "subject": "Update for Daniel",
+    "body": "Sent Daniel a written update on the file and next steps.",
+    "date": "2026-11-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-08-14",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-08-14",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Dorsey v. Marcus Jansen",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-03-26",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Daniel Dorsey - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-04-06",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-06",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Bayfront Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-28",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-28",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Ivybrook Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-02",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-02",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Ravenwood Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-04",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-04",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Harrowgate Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-18",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-18",
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "By medical provider: Wrenfield Chiropractic - Send complete treatment records",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-12-05",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Varga",
+    "description": "",
+    "start_at": "2025-03-29T10:00:00-08:00",
+    "end_at": "2025-03-29T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the right wrist",
+    "description": "",
+    "start_at": "2025-04-03T07:00:00-08:00",
+    "end_at": "2025-04-03T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Harrowgate Physical Therapy",
+    "description": "",
+    "start_at": "2025-04-27T14:00:00-08:00",
+    "end_at": "2025-04-27T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Mediation with Lanternfield Mutual",
+    "description": "",
+    "start_at": "2026-12-08T09:00:00-08:00",
+    "end_at": "2026-12-08T10:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2025-04-08",
+    "total": 4769.71,
+    "note": "Bayfront Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-04-09",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-04-13",
+    "total": 1601.85,
+    "note": "Bayfront Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-04-14",
+    "total": 425.14,
+    "note": "Ivybrook Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-04-20",
+    "total": 18578.06,
+    "note": "Ivybrook Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-05-03",
+    "total": 2724.22,
+    "note": "Ravenwood Imaging treatment charges - MRI left knee"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-05-14",
+    "total": 340.08,
+    "note": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-05-14",
+    "total": 821.2,
+    "note": "Wrenfield Chiropractic treatment charges - 8 chiropractic visits"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-05-23",
+    "total": 64.77,
+    "note": "Records copy fee - Ivybrook Orthopedic Associates"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-06-03",
+    "total": 25.78,
+    "note": "Records copy fee - Bayfront Medical Center"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-06-07",
+    "total": 51.5,
+    "note": "Records copy fee - Ravenwood Imaging"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-06-07",
+    "total": 35.41,
+    "note": "Records copy fee - Harrowgate Physical Therapy"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-06-21",
+    "total": 923.85,
+    "note": "Wrenfield Chiropractic treatment charges - 9 chiropractic visits"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-01-15",
+    "total": 360.06,
+    "note": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-02-05",
+    "total": 305.29,
+    "note": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-03-07",
+    "total": 345.17,
+    "note": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Daniel Dorsey",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 12/12/1997",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Maple and Rye Bakery",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: shift supervisor",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: March 26, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Daniel was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "turned left across his path in a 2018 Nissan Altima.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? left knee; right wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Daniel Dorsey retains Ellery Whitlock Injury Law to pursue claims arising from the incident of March 26,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2025-04-11T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 25-67609",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 3/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 6:55 pm",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Marcus Jansen, driver of 2018 Nissan Altima. Insurer: Lanternfield Mutual.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Daniel Dorsey, bicyclist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "turned left across his path in a 2018 Nissan Altima.",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Witness Hana Quaid gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 300.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Bayfront Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Bayfront Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6973 Oriole Way, Port Calder, CA 94090  |  Phone (555) 0195-7258  |  Fax (555) 0117-6298",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 3/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Bayfront Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6973 Oriole Way, Port Calder, CA 94090  |  Phone (555) 0195-7258  |  Fax (555) 0117-6298",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 3/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left knee medial meniscus tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Bayfront Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-04-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Bayfront Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3656 Seaview Drive, Port Calder, CA 94476  |  Phone (555) 0129-4246  |  Fax (555) 0152-5729",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    Account: 3647433",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/26/2025   emergency department visit   $4,769.71",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "3/26/2025   x-ray imaging   $1,601.85",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "Total charges: $6,371.56",
+       "s": "body",
+       "x": 60.0,
+       "y": 167.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Ivybrook Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 128/83, pulse 86, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 3/26/2025. Daniel was riding his bicycle straight through Calder Boulevard and Mill Pond",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Road when Marcus Jansen turned left across his path in a 2018 Nissan Altima.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 5/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 118/84, pulse 79, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 1/2/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 130/80, pulse 88, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 1/19/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 132/87, pulse 71, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend left knee arthroscopy with partial meniscectomy.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 2/23/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 113/77, pulse 69, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Ivybrook Orthopedic Associates - Operative Report 4-3-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-13T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8620 Seaview Drive, Port Calder, CA 94294  |  Phone (555) 0184-3351  |  Fax (555) 0175-9964",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 4/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Amara Varga",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the right wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Ravenwood Imaging - MRI Report Left Knee.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2193 Granary Street, Port Calder, CA 94171  |  Phone (555) 0146-5948  |  Fax (555) 0128-8455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI left knee without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 4/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 3/26/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Harrowgate Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-03T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harrowgate Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7275 Seaview Drive, Port Calder, CA 94741  |  Phone (555) 0169-8962  |  Fax (555) 0145-7482",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 4/27/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right wrist distal radius fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 10 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Harrowgate Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7275 Seaview Drive, Port Calder, CA 94741  |  Phone (555) 0169-8962  |  Fax (555) 0145-7482",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 12/27/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 10 of 20. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-06-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Daniel Dorsey    Date of injury: 3/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,621.45",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Lanternfield Mutual - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-05-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Lanternfield Mutual",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim LM-96-498534    Our insured: Marcus Jansen",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Ines Esposito, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Maple and Rye Bakery - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-05-20T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Maple and Rye Bakery",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Daniel Dorsey is employed as a shift supervisor at $1,380 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 5 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Demand Letter - Lanternfield Mutual.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-08-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Daniel Dorsey    Claim LM-96-498534    Date of loss 3/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $50,000 to settle all claims of Daniel Dorsey.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $31,194.63; lost wages total $6,900.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

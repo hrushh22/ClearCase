@@ -1,0 +1,952 @@
+{
+ "case_id": "test-06",
+ "split": "test",
+ "mechanism": "rear_end",
+ "plants": [
+  "date_conflict",
+  "flagged_accounts",
+  "imaging_missing",
+  "lien_conflict",
+  "missing_records",
+  "overdue_request",
+  "procedure_pending"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-08-26",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Imani Rasmussen",
+ "defendant": "Kofi Hartigan",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 243000.0,
+  "specials_field": 12671.92,
+  "provider_bills": {
+   "Stonemere Medical Center": 5969.81,
+   "Valemont Orthopedic Associates": 1888.01,
+   "Bayfront Physical Therapy": 3939.3,
+   "Ambervale Chiropractic": 874.8
+  },
+  "provider_sum": 12671.92,
+  "coverage_per_person": 100000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Verdant Health Plan": 3227.17
+  },
+  "lost_wages": 3780.0,
+  "firm_spend": 151.2,
+  "offers": [
+   {
+    "date": "2026-10-14",
+    "amount": 27500.0
+   },
+   {
+    "date": "2026-11-10",
+    "amount": 51000.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-08-26",
+   "value": "2025-08-26",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-08-26"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on August 26, 2025 at about 5:40 pm at Seaview Drive and Granary Street."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Imani was stopped at a red light on Seaview Drive when Kofi Hartigan's 2020 Subaru Outback struck her 2023 Kia Sportage from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Imani was stopped at a red light on Seaview Drive when Kofi Hartigan's 2020 Subaru Outback struck her 2023 Kia Sportage from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Imani denies any prior injuries to her back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number SI-64-168178",
+   "value": "SI-64-168178",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number SI-64-168178."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: SI-64-168178"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Stonemere Medical Center",
+   "value": null,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Stonemere Medical Center emergency department treated Imani for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-09-27: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-09-27",
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Stonemere Medical Center on 9/27/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2025-12-13",
+   "value": "2025-12-13",
+   "entity": "Valemont Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Oyelaran recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-01-22",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Oyelaran released Imani from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Stonemere Medical Center charges total $5,969.81",
+   "value": 5969.81,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Stonemere Medical Center treatment charges - emergency department visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Stonemere Medical Center treatment charges - MRI lumbar spine"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Stonemere Medical Center, emergency care: $5,969.81"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Valemont Orthopedic Associates charges total $1,888.01",
+   "value": 1888.01,
+   "entity": "Valemont Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - new patient consultation"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates, 5 visits: $1,888.01"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Bayfront Physical Therapy charges total $3,939.30",
+   "value": 3939.3,
+   "entity": "Bayfront Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Bayfront Physical Therapy treatment charges - 9 physical therapy sessions"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Bayfront Physical Therapy treatment charges - 9 physical therapy sessions"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Bayfront Physical Therapy treatment charges - 9 physical therapy sessions"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Bayfront Physical Therapy, 27 sessions: $3,939.30"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Ambervale Chiropractic charges total $874.80",
+   "value": 874.8,
+   "entity": "Ambervale Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Ambervale Chiropractic treatment charges - 5 chiropractic visits"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Ambervale Chiropractic treatment charges - 5 chiropractic visits"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Ambervale Chiropractic, 10 visits: $874.80"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $100,000 per person / $200,000 per accident",
+   "value": 100000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Kofi Hartigan's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Verdant Health Plan lien $3,227.17",
+   "value": 3227.17,
+   "entity": "Verdant Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,227.17 for claims paid through 11/5/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Total lien amount: $3,227.17"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,780.00 (4 weeks)",
+   "value": 3780.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Imani returned to work at Calder Freight Logistics after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $100,000 served 2026-09-10",
+   "value": 100000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Demand package served on Silverkey Indemnity demanding $100,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $51,000 on 2026-11-10",
+   "value": 51000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Silverkey Indemnity increased its offer to $51,000."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $27,500 on 2026-10-14",
+   "value": 27500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Silverkey Indemnity made an initial offer of $27,500 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-08-26",
+   "value": "2027-08-26",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Rasmussen v. Kofi Hartigan"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 8/26/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Verdant Health Plan",
+   "difficulty": "explicit",
+   "values": [
+    3227.17,
+    3272.17
+   ],
+   "summary": "The lien notice states $3,227.17; the lien log states $3,272.17.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,227.17 for claims paid through 11/5/2025."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Lien log update: Verdant Health Plan lien of $3,272.17 noted from a phone call with the plan."
+    }
+   ]
+  },
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-08-26",
+    "2025-08-23"
+   ],
+   "summary": "The incident field says 2025-08-26; the adjuster's email says 2025-08-23.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-08-26"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per our insured's policy file, the collision occurred on 8/23/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Imani has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: Imani has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "lower_back",
+   "side": null,
+   "summary": "L4-L5 epidural steroid injection was recommended on 2025-12-13; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Oyelaran recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Ambervale Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Ambervale Chiropractic treated and billed the client; no records from Ambervale Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Ambervale Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Ambervale Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Ambervale Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Ambervale Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Valemont Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Valemont Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Valemont Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the lumbar spine is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Stonemere Medical Center on 9/27/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "August 26, 2025",
+     "2025-08-26",
+     "8/26/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-08-26"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "SI-64-168178"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number SI-64-168178."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Stonemere Medical Center on 9/27/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Oyelaran recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Oyelaran recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$100,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Kofi Hartigan's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Silverkey Indemnity"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Kofi Hartigan's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Verdant Health Plan lien?",
+   "expect": [
+    [
+     "$3,227.17"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,227.17 for claims paid through 11/5/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Valemont Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$1,888.01"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Valemont Orthopedic Associates treatment charges - new patient consultation"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "4 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Imani returned to work at Calder Freight Logistics after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$51,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Silverkey Indemnity increased its offer to $51,000."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "August 26, 2027",
+     "2027-08-26",
+     "8/26/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Rasmussen v. Kofi Hartigan"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Imani work?",
+   "expect": [
+    [
+     "Calder Freight Logistics"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Imani returned to work at Calder Freight Logistics after 4 weeks out of work at $945 per week; lost wages total $3,780.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$100,000",
+  "$27,500",
+  "$51,000",
+  "$86,500",
+  "different accounts"
+ ],
+ "provider_private": {
+  "Stonemere Medical Center": [
+   "$5,969.81"
+  ],
+  "Valemont Orthopedic Associates": [
+   "$1,888.01"
+  ],
+  "Bayfront Physical Therapy": [
+   "$3,939.30"
+  ],
+  "Ambervale Chiropractic": [
+   "$874.80"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-56468\nDate of collision: 8/26/2025\nTime: 5:40 pm\nLocation: Seaview Drive and Granary Street\nParty 1\nKofi Hartigan, driver of 2020 Subaru Outback. Insurer: Silverkey Indemnity.\nParty 2\nImani Rasmussen, driver of 2023 Kia Sportage.\nNarrative\nParty 2 was stopped at a red light on Seaview Drive when Kofi Hartigan's 2020 Subaru Outback struck her\n2023 Kia Sportage from behind.\nWitness Felix Brannigan gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Stonemere Medical Center\n5989 Oriole Way, Port Calder, CA 94524  |  Phone (555) 0198-3018  |  Fax (555) 0107-2210\nDischarge instructions\nPatient: Imani Rasmussen    DOB: 5/19/1992    Date of service: 8/26/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-6": {
+   "2": "Valemont Orthopedic Associates\n2817 Harbor Avenue, Port Calder, CA 94450  |  Phone (555) 0169-3104  |  Fax (555) 0182-6558\nOrthopedic follow-up\nPatient: Imani Rasmussen    DOB: 5/19/1992    Date of service: 10/11/2025\nProvider: Dr. Imani Oyelaran\nVitals: BP 118/86, pulse 84, pain 3/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Valemont Orthopedic Associates\n2817 Harbor Avenue, Port Calder, CA 94450  |  Phone (555) 0169-3104  |  Fax (555) 0182-6558\nOrthopedic follow-up\nPatient: Imani Rasmussen    DOB: 5/19/1992    Date of service: 12/13/2025\nProvider: Dr. Imani Oyelaran\nVitals: BP 130/80, pulse 82, pain 7/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-7": {
+   "2": "Bayfront Physical Therapy\n381 Fennel Avenue, Port Calder, CA 94857  |  Phone (555) 0177-4567  |  Fax (555) 0143-3988\nPhysical therapy progress note\nPatient: Imani Rasmussen    DOB: 5/19/1992    Date of service: 11/3/2025\nVisit 13 of 27. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-8": {
+   "1": "Verdant Health Plan\nRecovery Unit\nNotice of lien\nMember: Imani Rasmussen    Date of injury: 8/26/2025\nTotal lien amount: $3,227.17\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

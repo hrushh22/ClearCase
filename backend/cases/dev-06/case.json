@@ -1,0 +1,2189 @@
+{
+ "case_id": "dev-06",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-dev-06",
+   "display_number": "39334-Underhill",
+   "description": "Rosa Underhill v. Daniel Brannigan - motor vehicle injury 2025-09-17",
+   "status": "Open",
+   "open_date": "2025-09-23",
+   "close_date": null,
+   "statute_of_limitations": "2027-09-17",
+   "stage": "Treatment",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Rosa Underhill"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-09-17"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Seaview Drive and Granary Street, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 82000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$50,000 per person / $100,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Graystone Casualty"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "GC-58-403921"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Bluehaven Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Disputed signal: defendant says the light was yellow"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Active treatment"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 31551.13
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 4600.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Rosa Underhill",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "rosa.underhill@example.net",
+    "phone": "(555) 0108-9617",
+    "address": "7341 Wexford Road, Port Calder, CA 94166",
+    "date_of_birth": "1998-09-10",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Daniel Brannigan",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "563 Juniper Court, Port Calder, CA 94000",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Samir Bellamy",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0177-5214",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Graystone Casualty",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@graystone.example.com",
+    "phone": "(555) 0156-7562",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Arjun Delgado",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Graystone Casualty",
+    "email": "adelgado@graystone.example.com",
+    "phone": "(555) 0182-2486",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Halcyon Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@halcyon.example.org",
+    "phone": "(555) 0131-7299",
+    "address": "4886 Seaview Drive, Port Calder, CA 94275",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Thornbury Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@thornbury.example.org",
+    "phone": "(555) 0136-8918",
+    "address": "8482 Linden Street, Port Calder, CA 94518",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Lucia Adeyemi",
+    "type": "Person",
+    "title": "MD",
+    "company": "Thornbury Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Cedarholm Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@cedarholm.example.org",
+    "phone": "(555) 0107-6244",
+    "address": "4372 Granary Street, Port Calder, CA 94252",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Oakridge Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@oakridge.example.org",
+    "phone": "(555) 0159-9774",
+    "address": "9366 Mill Pond Road, Port Calder, CA 94973",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Ravenwood Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0179-7593",
+    "address": "6368 Quarry Lane, Port Calder, CA 94781",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Bluehaven Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@bluehaven.example.org",
+    "phone": "(555) 0187-4772",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Quayside Hardware",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0114-4448",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Rosa Underhill",
+    "detail": "The collision happened on September 17, 2025 at about 7:15 am at Seaview Drive and Granary Street. Rosa was driving through the intersection of Seaview Drive and Granary Street on a green light when Daniel Brannigan's 2016 Chevrolet Malibu entered against the signal and struck the driver's side of her 2019 Honda Civic. She was seen at Halcyon Medical Center the same day. Reported injuries: right shoulder superior labral tear, cervical strain with C5-C6 disc protrusion. Rosa denies any prior injuries to her neck or back. She works as a warehouse associate at Quayside Hardware and has been out of work since the collision. Health coverage is through Bluehaven Health Plan. Client's own auto policy with Ironwood Casualty Company includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-09-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Halcyon Medical Center emergency department treated Rosa for right shoulder superior labral tear.",
+    "date": "2025-09-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Samir Bellamy, who confirmed Daniel Brannigan entered the intersection against the signal. Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+    "date": "2025-10-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the right shoulder at Cedarholm Imaging on 10/11/2025 showed superior labral tear extending to the biceps anchor. Dr. Adeyemi reviewed the MRI and continued physical therapy.",
+    "date": "2025-10-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Return to work",
+    "detail": "Rosa returned to work at Quayside Hardware after 4 weeks out of work at $1,150 per week; lost wages total $4,600.00.",
+    "date": "2025-10-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Rosa continues physical therapy at Oakridge Physical Therapy twice a week. She reports range of motion is improving slowly.",
+    "date": "2025-10-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Rosa continues physical therapy at Oakridge Physical Therapy twice a week. She reports sleep is still interrupted by pain.",
+    "date": "2025-11-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Lien log",
+    "detail": "Lien log update: Bluehaven Health Plan lien of $2,681.76 noted from a phone call with the plan.",
+    "date": "2026-01-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment resumed",
+    "detail": "Rosa resumed treatment with Dr. Adeyemi after a long break; she said she could not take time off work.",
+    "date": "2026-06-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Adeyemi recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy.",
+    "date": "2026-07-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Rosa continues physical therapy at Oakridge Physical Therapy twice a week. She reports range of motion is improving slowly.",
+    "date": "2026-08-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Procedure completed",
+    "detail": "Rosa underwent the right shoulder arthroscopy with labral repair at Thornbury Orthopedic Associates on 8/16/2026 to treat right shoulder pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-08-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Rosa finished physical therapy at Oakridge Physical Therapy and keeps up a home program; she still sees Dr. Adeyemi for follow-up treatment. She reports pain is a 6 out of 10.",
+    "date": "2026-09-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Rosa finished physical therapy at Oakridge Physical Therapy and keeps up a home program; she still sees Dr. Adeyemi for follow-up treatment. She reports pain is a 6 out of 10.",
+    "date": "2026-10-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Treatment update",
+    "detail": "Rosa finished physical therapy at Oakridge Physical Therapy and keeps up a home program; she still sees Dr. Adeyemi for follow-up treatment. She reports pain is a 5 out of 10.",
+    "date": "2026-11-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 11/22/2026:\n- Halcyon Medical Center, emergency care: $4,787.88\n- Thornbury Orthopedic Associates, 6 visits: $15,050.58\n- Cedarholm Imaging, MRI: $2,654.70",
+    "date": "2026-11-22",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Rosa Underhill",
+    "body": "Please be advised this office represents Rosa Underhill for injuries from the collision of September 17, 2025 involving your insured, Daniel Brannigan. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-09-24",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Delgado",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Rosa Underhill",
+    "body": "We acknowledge your representation of Rosa Underhill. This matter is set up under claim number GC-58-403921. Please send medical specials and records when available.",
+    "date": "2025-09-28",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Delgado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Records request - Rosa Underhill",
+    "body": "Please send complete records and an itemized bill for Rosa Underhill, date of birth 9/10/1998, for all dates of service beginning 9/17/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-04",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Halcyon Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Rosa Underhill",
+    "body": "Please send complete records and an itemized bill for Rosa Underhill, date of birth 9/10/1998, for all dates of service beginning 9/25/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-05",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim GC-58-403921",
+    "body": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Daniel Brannigan's policy. The declarations page is attached.",
+    "date": "2025-10-20",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Delgado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Rosa Underhill",
+    "body": "Please send complete records and an itemized bill for Rosa Underhill, date of birth 9/10/1998, for all dates of service beginning 10/10/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-23",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Oakridge Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Rosa Underhill",
+    "body": "Records for Rosa Underhill are attached.",
+    "date": "2025-10-25",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Rosa Underhill",
+    "body": "Please send complete records and an itemized bill for Rosa Underhill, date of birth 9/10/1998, for all dates of service beginning 10/11/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-26",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Cedarholm Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Rosa Underhill",
+    "body": "Records for Rosa Underhill are attached.",
+    "date": "2025-10-27",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Halcyon Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Rosa Underhill",
+    "body": "Records for Rosa Underhill are attached.",
+    "date": "2025-11-10",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Oakridge Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Rosa Underhill",
+    "body": "Records for Rosa Underhill are attached.",
+    "date": "2025-11-14",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Cedarholm Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Rosa Underhill",
+    "body": "Bluehaven Health Plan lien asserted at $2,861.76 for claims paid through 12/7/2025. An itemization is attached.",
+    "date": "2025-12-12",
+    "senders": [
+     {
+      "id": "contact-12",
+      "name": "Bluehaven Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "PhoneCommunication",
+    "subject": "Call with Rosa",
+    "body": "Rosa asked whether she can post about the case online; advised her not to.",
+    "date": "2025-12-16",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Rosa Underhill",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call with Rosa",
+    "body": "Rosa sent a photo of her appointment card and asked us to keep it with the file.",
+    "date": "2026-03-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Rosa Underhill",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call from Rosa",
+    "body": "Called Rosa to confirm her email address for document delivery.",
+    "date": "2026-06-07",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Rosa Underhill",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call with Rosa",
+    "body": "Rosa asked whether her employer can see the file; explained confidentiality.",
+    "date": "2026-08-27",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Rosa Underhill",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "EmailCommunication",
+    "subject": "Update for Rosa",
+    "body": "Sent Rosa a written update on the file and next steps.",
+    "date": "2026-11-20",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Rosa Underhill",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Statute of limitations - Underhill v. Daniel Brannigan",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-09-17",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "By client: Rosa Underhill - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-09-30",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-30",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By medical provider: Halcyon Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-10-26",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-10-26",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Thornbury Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-11-22",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-11-22",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Cedarholm Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-11-02",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-11-02",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Oakridge Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-11-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-11-12",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "Order updated records after the next ortho visit",
+    "description": "Before preparing the claim package.",
+    "due_at": "2027-01-01",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2025-09-25T10:00:00-08:00",
+    "end_at": "2025-09-25T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Oakridge Physical Therapy",
+    "description": "",
+    "start_at": "2025-10-10T14:00:00-08:00",
+    "end_at": "2025-10-10T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Right shoulder arthroscopy with labral repair - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2026-08-16T07:00:00-08:00",
+    "end_at": "2026-08-16T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Follow-up visit - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2026-12-10T11:00:00-08:00",
+    "end_at": "2026-12-10T12:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2025-10-02",
+    "total": 4787.88,
+    "note": "Halcyon Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-10-18",
+    "total": 627.14,
+    "note": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-10-23",
+    "total": 2654.7,
+    "note": "Cedarholm Imaging treatment charges - MRI right shoulder"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-11-19",
+    "total": 47.51,
+    "note": "Records copy fee - Thornbury Orthopedic Associates"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-11-20",
+    "total": 299.04,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-11-26",
+    "total": 59.71,
+    "note": "Records copy fee - Halcyon Medical Center"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-11-29",
+    "total": 47.21,
+    "note": "Records copy fee - Cedarholm Imaging"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-11-30",
+    "total": 45.26,
+    "note": "Records copy fee - Oakridge Physical Therapy"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-07-19",
+    "total": 240.12,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-07-29",
+    "total": 349.15,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-09-07",
+    "total": 22267.4,
+    "note": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-10-03",
+    "total": 325.7,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-09-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Rosa Underhill",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 9/10/1998",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Quayside Hardware",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: warehouse associate",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Bluehaven Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: September 17, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Rosa was driving through the intersection of Seaview Drive and Granary Street on a green light when Daniel",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Brannigan's 2016 Chevrolet Malibu entered against the signal and struck the driver's side of her 2019 Honda",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 273.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 295.8
+      },
+      {
+       "t": "Where are you hurt? right shoulder; neck.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 324.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 348.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-09-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Rosa Underhill retains Ellery Whitlock Injury Law to pursue claims arising from the incident of September",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "17, 2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Halcyon Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-10-13T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Halcyon Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8846 Juniper Court, Port Calder, CA 94070  |  Phone (555) 0104-4478  |  Fax (555) 0102-2392",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 9/17/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Halcyon Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8846 Juniper Court, Port Calder, CA 94070  |  Phone (555) 0104-4478  |  Fax (555) 0102-2392",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 9/17/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: right shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Halcyon Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-10-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Halcyon Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4695 Linden Street, Port Calder, CA 94680  |  Phone (555) 0138-1689  |  Fax (555) 0199-9540",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    Account: 2290118",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "9/17/2025   emergency department visit   $4,787.88",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,787.88",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Thornbury Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9352 Juniper Court, Port Calder, CA 94423  |  Phone (555) 0183-7288  |  Fax (555) 0198-3378",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 9/25/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 124/86, pulse 86, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 9/17/2025. Rosa was driving through the intersection of Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "on a green light when Daniel Brannigan's 2016 Chevrolet Malibu entered against the signal and struck the",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "driver's side of her 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 250.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9352 Juniper Court, Port Calder, CA 94423  |  Phone (555) 0183-7288  |  Fax (555) 0198-3378",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 10/30/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 117/80, pulse 64, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9352 Juniper Court, Port Calder, CA 94423  |  Phone (555) 0183-7288  |  Fax (555) 0198-3378",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 6/26/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 131/80, pulse 64, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9352 Juniper Court, Port Calder, CA 94423  |  Phone (555) 0183-7288  |  Fax (555) 0198-3378",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 7/13/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 131/85, pulse 77, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend right shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9352 Juniper Court, Port Calder, CA 94423  |  Phone (555) 0183-7288  |  Fax (555) 0198-3378",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 9/21/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 112/84, pulse 64, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Thornbury Orthopedic Associates - Operative Report 8-16-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-08-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1237 Fennel Avenue, Port Calder, CA 94367  |  Phone (555) 0110-3560  |  Fax (555) 0131-9686",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 8/16/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: right shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Cedarholm Imaging - MRI Report Right Shoulder.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-10-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4318 Calder Boulevard, Port Calder, CA 94913  |  Phone (555) 0171-8170  |  Fax (555) 0197-1712",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI right shoulder without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 10/11/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 9/17/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Oakridge Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Oakridge Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6380 Seaview Drive, Port Calder, CA 94936  |  Phone (555) 0178-1624  |  Fax (555) 0177-4248",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 10/10/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 13 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Oakridge Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6380 Seaview Drive, Port Calder, CA 94936  |  Phone (555) 0178-1624  |  Fax (555) 0177-4248",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 11/24/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 13 of 27. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Bluehaven Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-12-12T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Bluehaven Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Rosa Underhill    Date of injury: 9/17/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,861.76",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Graystone Casualty - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-10-20T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Graystone Casualty",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim GC-58-403921    Our insured: Daniel Brannigan",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Arjun Delgado, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Ravenwood Family Medicine - Records 2024.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-11-12T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Ravenwood Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1177 Calder Boulevard, Port Calder, CA 94997  |  Phone (555) 0132-1418",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Rosa Underhill    DOB: 9/10/1998    Date of service: 5/31/2024",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: neck pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: cervical strain (S16.1XXA) after a fall at home.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Quayside Hardware - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-11-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Quayside Hardware",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Rosa Underhill is employed as a warehouse associate at $1,150 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 4 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

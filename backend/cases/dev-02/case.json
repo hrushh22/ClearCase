@@ -1,0 +1,2103 @@
+{
+ "case_id": "dev-02",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-dev-02",
+   "display_number": "43062-Sandoval",
+   "description": "Arjun Sandoval v. Hana Delgado - motor vehicle injury 2025-09-15",
+   "status": "Open",
+   "open_date": "2025-09-17",
+   "close_date": null,
+   "statute_of_limitations": "2027-09-15",
+   "stage": "Demand",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Arjun Sandoval"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-09-15"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Calder Boulevard and Mill Pond Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 157000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$100,000 per person / $200,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Graystone Casualty"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "GC-83-754428"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Cobaltcare Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Disputed signal: defendant says the light was yellow"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 11496.47
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 3440.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Arjun Sandoval",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "arjun.sandoval@example.net",
+    "phone": "(555) 0160-4035",
+    "address": "5332 Bell Tower Road, Port Calder, CA 94229",
+    "date_of_birth": "1997-09-03",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Hana Delgado",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "4658 Mill Pond Road, Port Calder, CA 94264",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Talia Navarro",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0171-2269",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Graystone Casualty",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@graystone.example.com",
+    "phone": "(555) 0122-7692",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Dmitri Esposito",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Graystone Casualty",
+    "email": "desposito@graystone.example.com",
+    "phone": "(555) 0114-9510",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Stonemere Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@stonemere.example.org",
+    "phone": "(555) 0174-1409",
+    "address": "4846 Wexford Road, Port Calder, CA 94533",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Thornbury Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@thornbury.example.org",
+    "phone": "(555) 0141-5680",
+    "address": "2918 Granary Street, Port Calder, CA 94578",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Idris Moravec",
+    "type": "Person",
+    "title": "MD",
+    "company": "Thornbury Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Wrenfield Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0127-1245",
+    "address": "5886 Bell Tower Road, Port Calder, CA 94968",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Cobaltcare Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@cobaltcare.example.org",
+    "phone": "(555) 0120-1004",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Saltmarsh Landscaping",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0128-7894",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Arjun Sandoval",
+    "detail": "The collision happened on September 15, 2025 at about 8:40 am at Calder Boulevard and Mill Pond Road. Arjun was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Hana Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019 Honda Civic. He was seen at Stonemere Medical Center the same day. Reported injuries: right shoulder superior labral tear, cervical strain with C5-C6 disc protrusion. Arjun denies any prior injuries to his neck or back. He works as a crew lead at Saltmarsh Landscaping and has been out of work since the collision. Health coverage is through Cobaltcare Health Plan. Client's own auto policy with Ironwood Casualty Company includes UM/UIM coverage of $100,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-09-17",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Stonemere Medical Center emergency department treated Arjun for right shoulder superior labral tear.",
+    "date": "2025-09-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Talia Navarro, who confirmed Hana Delgado entered the intersection against the signal. Police report obtained from the Port Calder Police Department.",
+    "date": "2025-09-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the right shoulder at Stonemere Medical Center on 10/8/2025 showed superior labral tear extending to the biceps anchor. Dr. Moravec reviewed the MRI and continued physical therapy.",
+    "date": "2025-10-11",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Return to work",
+    "detail": "Arjun returned to work at Saltmarsh Landscaping after 4 weeks out of work at $860 per week; lost wages total $3,440.00.",
+    "date": "2025-10-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Arjun continues physical therapy at Wrenfield Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2025-10-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Recorded statement review",
+    "detail": "Liability risk: Arjun has given different accounts of his speed, about 25 mph at intake and 40 mph in his recorded statement.",
+    "date": "2025-11-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Arjun continues physical therapy at Wrenfield Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2025-11-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Arjun finished physical therapy at Wrenfield Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports sleep is still interrupted by pain.",
+    "date": "2025-12-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Moravec recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy.",
+    "date": "2026-01-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Lien log",
+    "detail": "Lien log update: Cobaltcare Health Plan lien of $3,960.37 noted from a phone call with the plan.",
+    "date": "2026-01-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Arjun finished physical therapy at Wrenfield Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports pain is a 5 out of 10.",
+    "date": "2026-02-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Discharged from care",
+    "detail": "Dr. Moravec released Arjun from active care with a home exercise program.",
+    "date": "2026-02-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 2/14/2026:\n- Stonemere Medical Center, emergency care: $6,826.38\n- Thornbury Orthopedic Associates, 5 visits: $1,773.14\n- Wrenfield Physical Therapy, 21 sessions: $2,896.95",
+    "date": "2026-02-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Demand",
+    "detail": "Demand package served on Graystone Casualty demanding $100,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-10-27",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Arjun Sandoval",
+    "body": "Please be advised this office represents Arjun Sandoval for injuries from the collision of September 15, 2025 involving your insured, Hana Delgado. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-09-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Dmitri Esposito",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Arjun Sandoval",
+    "body": "We acknowledge your representation of Arjun Sandoval. This matter is set up under claim number GC-83-754428. Please send medical specials and records when available.",
+    "date": "2025-09-26",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Dmitri Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Records request - Arjun Sandoval",
+    "body": "Please send complete records and an itemized bill for Arjun Sandoval, date of birth 9/3/1997, for all dates of service beginning 9/15/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-09-29",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Stonemere Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Arjun Sandoval",
+    "body": "Please send complete records and an itemized bill for Arjun Sandoval, date of birth 9/3/1997, for all dates of service beginning 9/26/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim GC-83-754428 - date of loss",
+    "body": "Per our insured's policy file, the collision occurred on 9/13/2025; please confirm the date of loss with your client.",
+    "date": "2025-10-10",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Dmitri Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Arjun Sandoval",
+    "body": "Records for Arjun Sandoval are attached.",
+    "date": "2025-10-17",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Stonemere Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim GC-83-754428",
+    "body": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Hana Delgado's policy. The declarations page is attached.",
+    "date": "2025-10-19",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Dmitri Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Arjun Sandoval",
+    "body": "Please send complete records and an itemized bill for Arjun Sandoval, date of birth 9/3/1997, for all dates of service beginning 10/7/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-10-19",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Wrenfield Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Arjun Sandoval",
+    "body": "Records for Arjun Sandoval are attached.",
+    "date": "2025-11-04",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Arjun Sandoval",
+    "body": "Records for Arjun Sandoval are attached.",
+    "date": "2025-11-09",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Wrenfield Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "PhoneCommunication",
+    "subject": "Call from Arjun",
+    "body": "Arjun confirmed he received the copies of his signed authorizations.",
+    "date": "2025-12-08",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Arjun Sandoval",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Arjun Sandoval",
+    "body": "Cobaltcare Health Plan lien asserted at $3,690.37 for claims paid through 12/4/2025. An itemization is attached.",
+    "date": "2025-12-09",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Cobaltcare Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "PhoneCommunication",
+    "subject": "Call with Arjun",
+    "body": "Arjun called to say his car repairs are finished and the rental is returned.",
+    "date": "2026-03-04",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Arjun Sandoval",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call from Arjun",
+    "body": "Left a voicemail for Arjun to schedule a file review meeting.",
+    "date": "2026-06-02",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Arjun Sandoval",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call with Arjun",
+    "body": "Returned Arjun's call about the claim process and expected next steps.",
+    "date": "2026-08-29",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Arjun Sandoval",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "EmailCommunication",
+    "subject": "Update for Arjun",
+    "body": "Sent Arjun a written update on the file and next steps.",
+    "date": "2026-11-14",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Arjun Sandoval",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-10-27",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-10-27",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Sandoval v. Hana Delgado",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-09-15",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Arjun Sandoval - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-09-24",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-24",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Stonemere Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-10-18",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-10-18",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Thornbury Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-11-08",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-11-08",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Wrenfield Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-11-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-11-12",
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Moravec",
+    "description": "",
+    "start_at": "2025-09-26T10:00:00-08:00",
+    "end_at": "2025-09-26T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Wrenfield Physical Therapy",
+    "description": "",
+    "start_at": "2025-10-07T14:00:00-08:00",
+    "end_at": "2025-10-07T15:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2025-09-25",
+    "total": 4028.58,
+    "note": "Stonemere Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-09-27",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-10-12",
+    "total": 497.97,
+    "note": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-10-22",
+    "total": 43.96,
+    "note": "Records copy fee - Thornbury Orthopedic Associates"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-10-23",
+    "total": 2797.8,
+    "note": "Stonemere Medical Center treatment charges - MRI right shoulder"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-11-06",
+    "total": 52.18,
+    "note": "Records copy fee - Stonemere Medical Center"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-11-18",
+    "total": 48.21,
+    "note": "Records copy fee - Wrenfield Physical Therapy"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-11-22",
+    "total": 965.65,
+    "note": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-11-24",
+    "total": 291.29,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-12-03",
+    "total": 965.65,
+    "note": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-12-27",
+    "total": 340.06,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-01-05",
+    "total": 965.65,
+    "note": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-01-20",
+    "total": 285.68,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-02-13",
+    "total": 358.14,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-09-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Arjun Sandoval",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 9/3/1997",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Saltmarsh Landscaping",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: crew lead",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Cobaltcare Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: September 15, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Arjun was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Hana",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019 Honda",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 273.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 295.8
+      },
+      {
+       "t": "Where are you hurt? right shoulder; neck.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 324.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 348.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-09-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Arjun Sandoval retains Ellery Whitlock Injury Law to pursue claims arising from the incident of",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "September 15, 2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2025-09-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 25-80516",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 9/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 8:40 am",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Hana Delgado, driver of 2022 Hyundai Tucson. Insurer: Graystone Casualty.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Arjun Sandoval, driver of 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "Hana Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Witness Talia Navarro gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 314.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Stonemere Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-10-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Stonemere Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2232 Calder Boulevard, Port Calder, CA 94530  |  Phone (555) 0164-6112  |  Fax (555) 0171-1582",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 9/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Stonemere Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2232 Calder Boulevard, Port Calder, CA 94530  |  Phone (555) 0164-6112  |  Fax (555) 0171-1582",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 9/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: right shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Stonemere Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-10-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Stonemere Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6163 Harbor Avenue, Port Calder, CA 94152  |  Phone (555) 0159-7161  |  Fax (555) 0188-3104",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    Account: 1315668",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "9/15/2025   emergency department visit   $4,028.58",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "10/8/2025   MRI right shoulder   $2,797.80",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "Total charges: $6,826.38",
+       "s": "body",
+       "x": 60.0,
+       "y": 167.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Thornbury Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-02-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 9/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Idris Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 133/87, pulse 63, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 9/15/2025. Arjun was driving through the intersection of Calder Boulevard and Mill Pond",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Road on a green light when Hana Delgado's 2022 Hyundai Tucson entered against the signal and struck the",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "driver's side of his 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 250.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 10/31/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Idris Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 122/74, pulse 64, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 12/5/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Idris Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 135/84, pulse 87, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 12/30/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Idris Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 132/87, pulse 67, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend right shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 2/2/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Idris Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 113/88, pulse 64, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right shoulder superior labral tear (S43.431A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Wrenfield Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-02-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "613 Bell Tower Road, Port Calder, CA 94851  |  Phone (555) 0111-7660  |  Fax (555) 0138-3331",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 10/7/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 10 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Wrenfield Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "613 Bell Tower Road, Port Calder, CA 94851  |  Phone (555) 0111-7660  |  Fax (555) 0138-3331",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 11/11/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 10 of 21. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Cobaltcare Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-12-09T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Cobaltcare Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Arjun Sandoval    Date of injury: 9/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,690.37",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Graystone Casualty - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-10-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Graystone Casualty",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim GC-83-754428    Our insured: Hana Delgado",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Dmitri Esposito, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Saltmarsh Landscaping - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-11-02T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Saltmarsh Landscaping",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Arjun Sandoval is employed as a crew lead at $860 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 4 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Demand Letter - Graystone Casualty.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-10-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Arjun Sandoval    Claim GC-83-754428    Date of loss 9/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $100,000 to settle all claims of Arjun Sandoval.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $11,496.47; lost wages total $3,440.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

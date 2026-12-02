@@ -1,0 +1,2351 @@
+{
+ "case_id": "test-02",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-test-02",
+   "display_number": "39604-Mendel",
+   "description": "Andre Mendel v. Kofi Galloway - motor vehicle injury 2026-04-14",
+   "status": "Open",
+   "open_date": "2026-04-17",
+   "close_date": null,
+   "statute_of_limitations": "2028-04-14",
+   "stage": "Treatment",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Andre Mendel"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2026-04-14"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Calder Boulevard and Mill Pond Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 81000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$100,000 per person / $200,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Graystone Casualty"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "GC-46-565851"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Active treatment"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 12373.91
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 8050.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Andre Mendel",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "andre.mendel@example.net",
+    "phone": "(555) 0177-7395",
+    "address": "7222 Fennel Avenue, Port Calder, CA 94147",
+    "date_of_birth": "1969-08-26",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Kofi Galloway",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "1569 Juniper Court, Port Calder, CA 94321",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Freya Oduya",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0187-8434",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Graystone Casualty",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@graystone.example.com",
+    "phone": "(555) 0194-5361",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Lucia Kaminski",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Graystone Casualty",
+    "email": "lkaminski@graystone.example.com",
+    "phone": "(555) 0166-2031",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Ivybrook Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ivybrook.example.org",
+    "phone": "(555) 0118-4753",
+    "address": "7425 Mill Pond Road, Port Calder, CA 94259",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Copperline Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@copperline.example.org",
+    "phone": "(555) 0129-1061",
+    "address": "1570 Seaview Drive, Port Calder, CA 94891",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Theo Moravec",
+    "type": "Person",
+    "title": "MD",
+    "company": "Copperline Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Valemont Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@valemont.example.org",
+    "phone": "(555) 0119-8623",
+    "address": "4033 Granary Street, Port Calder, CA 94293",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Glenhaven Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@glenhaven.example.org",
+    "phone": "(555) 0158-2268",
+    "address": "9564 Oriole Way, Port Calder, CA 94850",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Bayfront Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@bayfront.example.org",
+    "phone": "(555) 0172-5475",
+    "address": "4969 Harbor Avenue, Port Calder, CA 94311",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Wrenfield Medical Group",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0138-6029",
+    "address": "871 Juniper Court, Port Calder, CA 94937",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating clinic (urgent care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0189-3873",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-14",
+    "name": "Port Calder Unified School District",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0140-6983",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Andre Mendel",
+    "detail": "The collision happened on April 14, 2026 at about 12:20 pm at Calder Boulevard and Mill Pond Road. Andre was stopped at a red light on Calder Boulevard when Kofi Galloway's 2021 Toyota RAV4 struck his 2018 Nissan Altima from behind. He was seen at Ivybrook Medical Center the same day. Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation. Andre denies any prior injuries to his back. He works as a teacher's aide at Port Calder Unified School District and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Lanternfield Mutual includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2026-04-17",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Ivybrook Medical Center emergency department treated Andre for cervical strain with C5-C6 disc protrusion.",
+    "date": "2026-04-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Freya Oduya, who saw Kofi Galloway's vehicle strike the client. Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+    "date": "2026-04-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Valemont Imaging on 5/11/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Moravec reviewed the MRI and continued physical therapy.",
+    "date": "2026-05-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Andre continues physical therapy at Glenhaven Physical Therapy twice a week. He is also treating at Bayfront Chiropractic for his neck and back. He reports pain is a 6 out of 10.",
+    "date": "2026-05-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Andre returned to work at Port Calder Unified School District after 7 weeks out of work at $1,150 per week; lost wages total $8,050.00.",
+    "date": "2026-06-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Andre continues physical therapy at Glenhaven Physical Therapy twice a week. He reports range of motion is improving slowly.",
+    "date": "2026-06-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Andre continues physical therapy at Glenhaven Physical Therapy twice a week. He reports pain is a 5 out of 10.",
+    "date": "2026-07-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Lien log",
+    "detail": "Lien log update: Lumenshield Health lien of $3,912.00 noted from a phone call with the plan.",
+    "date": "2026-07-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Moravec recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2026-08-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Andre finished physical therapy at Glenhaven Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports pain is a 5 out of 10.",
+    "date": "2026-08-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Procedure completed",
+    "detail": "Andre underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 9/2/2026 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-09-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Andre finished physical therapy at Glenhaven Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports pain is a 5 out of 10.",
+    "date": "2026-09-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Andre finished physical therapy at Glenhaven Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports pain is a 6 out of 10.",
+    "date": "2026-10-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 11/22/2026:\n- Ivybrook Medical Center, emergency care: $4,680.32\n- Copperline Orthopedic Associates, 6 visits: $3,976.05\n- Valemont Imaging, MRI: $2,458.92\n- Bayfront Chiropractic, 11 visits: $1,258.62",
+    "date": "2026-11-22",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Andre Mendel",
+    "body": "Please be advised this office represents Andre Mendel for injuries from the collision of April 14, 2026 involving your insured, Kofi Galloway. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2026-04-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Lucia Kaminski",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Andre Mendel",
+    "body": "We acknowledge your representation of Andre Mendel. This matter is set up under claim number GC-46-565851. Please send medical specials and records when available.",
+    "date": "2026-04-22",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Lucia Kaminski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 4/19/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-04-28",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-12",
+      "name": "Wrenfield Medical Group",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 4/14/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Ivybrook Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 4/21/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Bayfront Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 4/28/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-13",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Copperline Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 5/11/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-19",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Valemont Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Andre Mendel",
+    "body": "Please send complete records and an itemized bill for Andre Mendel, date of birth 8/26/1969, for all dates of service beginning 5/7/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-22",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Glenhaven Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim GC-46-565851",
+    "body": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Kofi Galloway's policy. The declarations page is attached.",
+    "date": "2026-05-29",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Lucia Kaminski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Andre Mendel",
+    "body": "Records for Andre Mendel are attached.",
+    "date": "2026-05-30",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Bayfront Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call with Andre",
+    "body": "Andre called with a new cell number; contact record updated.",
+    "date": "2026-06-02",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Andre Mendel",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Andre Mendel",
+    "body": "Records for Andre Mendel are attached.",
+    "date": "2026-06-06",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Ivybrook Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Andre Mendel",
+    "body": "Records for Andre Mendel are attached.",
+    "date": "2026-06-07",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Copperline Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Andre Mendel",
+    "body": "Records for Andre Mendel are attached.",
+    "date": "2026-06-14",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Glenhaven Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Andre Mendel",
+    "body": "Records for Andre Mendel are attached.",
+    "date": "2026-06-19",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Valemont Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Andre Mendel",
+    "body": "Lumenshield Health lien asserted at $3,192.00 for claims paid through 6/22/2026. An itemization is attached.",
+    "date": "2026-06-27",
+    "senders": [
+     {
+      "id": "contact-13",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Andre",
+    "body": "Called Andre to confirm his mailing address. No changes.",
+    "date": "2026-07-10",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Andre Mendel",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Andre",
+    "body": "Returned Andre's call about the claim process and expected next steps.",
+    "date": "2026-08-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Andre Mendel",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "PhoneCommunication",
+    "subject": "Call from Andre",
+    "body": "Andre asked whether he can post about the case online; advised his not to.",
+    "date": "2026-10-06",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Andre Mendel",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-20",
+    "type": "EmailCommunication",
+    "subject": "Update for Andre",
+    "body": "Sent Andre a written update on the file and next steps.",
+    "date": "2026-11-19",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Andre Mendel",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Statute of limitations - Mendel v. Kofi Galloway",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2028-04-14",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "By client: Andre Mendel - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2026-04-24",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-24",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By medical provider: Ivybrook Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-06-10",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-06-10",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Copperline Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-06-11",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-06-11",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Valemont Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-05-23",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-23",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Glenhaven Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-06-06",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-06-06",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Bayfront Chiropractic - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-06-14",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-06-14",
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "Order updated records after the next ortho visit",
+    "description": "Before preparing the claim package.",
+    "due_at": "2026-12-31",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Moravec",
+    "description": "",
+    "start_at": "2026-04-28T10:00:00-08:00",
+    "end_at": "2026-04-28T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Glenhaven Physical Therapy",
+    "description": "",
+    "start_at": "2026-05-07T14:00:00-08:00",
+    "end_at": "2026-05-07T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "L4-L5 epidural steroid injection - Dr. Moravec",
+    "description": "",
+    "start_at": "2026-09-02T07:00:00-08:00",
+    "end_at": "2026-09-02T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Follow-up visit - Dr. Moravec",
+    "description": "",
+    "start_at": "2026-12-11T11:00:00-08:00",
+    "end_at": "2026-12-11T12:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2026-05-08",
+    "total": 4680.32,
+    "note": "Ivybrook Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2026-05-08",
+    "total": 524.71,
+    "note": "Wrenfield Medical Group treatment charges - urgent care visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2026-05-10",
+    "total": 558.21,
+    "note": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-05-21",
+    "total": 572.1,
+    "note": "Bayfront Chiropractic treatment charges - 5 chiropractic visits"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-06-02",
+    "total": 2458.92,
+    "note": "Valemont Imaging treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-14",
+    "date": "2026-06-03",
+    "total": 28.75,
+    "note": "Records copy fee - Valemont Imaging"
+   },
+   {
+    "id": "exp-15",
+    "date": "2026-06-09",
+    "total": 43.2,
+    "note": "Records copy fee - Glenhaven Physical Therapy"
+   },
+   {
+    "id": "exp-16",
+    "date": "2026-06-11",
+    "total": 54.14,
+    "note": "Records copy fee - Bayfront Chiropractic"
+   },
+   {
+    "id": "exp-13",
+    "date": "2026-06-12",
+    "total": 55.0,
+    "note": "Records copy fee - Copperline Orthopedic Associates"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-06-13",
+    "total": 686.52,
+    "note": "Bayfront Chiropractic treatment charges - 6 chiropractic visits"
+   },
+   {
+    "id": "exp-12",
+    "date": "2026-06-14",
+    "total": 37.3,
+    "note": "Records copy fee - Ivybrook Medical Center"
+   },
+   {
+    "id": "exp-3",
+    "date": "2026-06-15",
+    "total": 356.15,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-08-01",
+    "total": 356.56,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-08-28",
+    "total": 281.05,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-09-27",
+    "total": 2100.82,
+    "note": "Copperline Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-10-29",
+    "total": 323.26,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2026-04-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Andre Mendel",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 8/26/1969",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Port Calder Unified School District",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: teacher's aide",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: April 14, 2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Andre was stopped at a red light on Calder Boulevard when Kofi Galloway's 2021 Toyota RAV4 struck his",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "2018 Nissan Altima from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? neck; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2026-04-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Andre Mendel retains Ellery Whitlock Injury Law to pursue claims arising from the incident of April 14,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Ivybrook Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-05-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1654 Calder Boulevard, Port Calder, CA 94702  |  Phone (555) 0198-5063  |  Fax (555) 0137-8146",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/14/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1654 Calder Boulevard, Port Calder, CA 94702  |  Phone (555) 0198-5063  |  Fax (555) 0137-8146",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/14/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: cervical strain with C5-C6 disc protrusion.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Ivybrook Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-05-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1821 Harbor Avenue, Port Calder, CA 94560  |  Phone (555) 0101-6972  |  Fax (555) 0147-7921",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    Account: 7788922",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "4/14/2026   emergency department visit   $4,680.32",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,680.32",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Copperline Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/28/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 119/85, pulse 62, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 4/14/2026. Andre was stopped at a red light on Calder Boulevard when Kofi Galloway's",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "2021 Toyota RAV4 struck his 2018 Nissan Altima from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 6/2/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 135/85, pulse 64, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 7/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 128/86, pulse 74, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 8/6/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 135/86, pulse 87, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 10/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 126/77, pulse 85, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Copperline Orthopedic Associates - Operative Report 9-2-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-09-12T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1609 Seaview Drive, Port Calder, CA 94829  |  Phone (555) 0123-3016  |  Fax (555) 0110-3288",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 9/2/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Theo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Valemont Imaging - MRI Report Lumbar Spine.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-05-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Valemont Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3420 Fennel Avenue, Port Calder, CA 94530  |  Phone (555) 0166-1782  |  Fax (555) 0198-5366",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI lumbar spine without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 5/11/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 4/14/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Glenhaven Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Glenhaven Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5887 Fennel Avenue, Port Calder, CA 94648  |  Phone (555) 0155-6732  |  Fax (555) 0164-8914",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 5/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with lumbar sprain with L4-L5 disc herniation.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 14 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Glenhaven Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5887 Fennel Avenue, Port Calder, CA 94648  |  Phone (555) 0155-6732  |  Fax (555) 0164-8914",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 6/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 14 of 28. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Bayfront Chiropractic - Treatment Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-06-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Bayfront Chiropractic",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4012 Wexford Road, Port Calder, CA 94664  |  Phone (555) 0174-6766  |  Fax (555) 0116-4229",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Chiropractic treatment summary",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/21/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visits: 11 from 4/21/2026 to 5/26/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: cervical and lumbar segmental dysfunction with muscle spasm.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Wrenfield Medical Group - Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-05-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Medical Group",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9769 Harbor Avenue, Port Calder, CA 94293  |  Phone (555) 0112-9437  |  Fax (555) 0170-3499",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Patient statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Andre Mendel    Date of service: 4/19/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "4/19/2026   urgent care visit   $524.71",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Balance due: $524.71",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2026-06-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Andre Mendel    Date of injury: 4/14/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,192.00",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Graystone Casualty - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2026-05-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Graystone Casualty",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim GC-46-565851    Our insured: Kofi Galloway",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Lucia Kaminski, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Port Calder Unified School District - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-06-22T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Port Calder Unified School District",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Andre Mendel is employed as a teacher's aide at $1,150 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 7 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

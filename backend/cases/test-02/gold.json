@@ -1,0 +1,827 @@
+{
+ "case_id": "test-02",
+ "split": "test",
+ "mechanism": "rear_end",
+ "plants": [
+  "bill_without_records",
+  "lien_conflict",
+  "limit_conflict",
+  "records_without_bill",
+  "stated_absence"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2026-04-14",
+ "stage": "Treatment",
+ "clio_stage": "Treatment",
+ "client": "Andre Mendel",
+ "defendant": "Kofi Galloway",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 81000.0,
+  "specials_field": 12373.91,
+  "provider_bills": {
+   "Ivybrook Medical Center": 4680.32,
+   "Copperline Orthopedic Associates": 3976.05,
+   "Valemont Imaging": 2458.92,
+   "Bayfront Chiropractic": 1258.62,
+   "Wrenfield Medical Group": 524.71
+  },
+  "provider_sum": 12898.62,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 3192.0
+  },
+  "lost_wages": 8050.0,
+  "firm_spend": 218.39,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2026-04-14",
+   "value": "2026-04-14",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-04-14"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on April 14, 2026 at about 12:20 pm at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Andre was stopped at a red light on Calder Boulevard when Kofi Galloway's 2021 Toyota RAV4 struck his 2018 Nissan Altima from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Andre was stopped at a red light on Calder Boulevard when Kofi Galloway's 2021 Toyota RAV4 struck his 2018 Nissan Altima from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Andre denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number GC-46-565851",
+   "value": "GC-46-565851",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-46-565851."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: GC-46-565851"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Ivybrook Medical Center",
+   "value": null,
+   "entity": "Ivybrook Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Ivybrook Medical Center emergency department treated Andre for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2026-05-11: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2026-05-11",
+   "entity": "Valemont Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Valemont Imaging on 5/11/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-08-06",
+   "value": "2026-08-06",
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Moravec recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-09-02",
+   "value": "2026-09-02",
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Andre underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 9/2/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Ivybrook Medical Center charges total $4,680.32",
+   "value": 4680.32,
+   "entity": "Ivybrook Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Ivybrook Medical Center treatment charges - emergency department visit"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Ivybrook Medical Center, emergency care: $4,680.32"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Copperline Orthopedic Associates charges total $3,976.05",
+   "value": 3976.05,
+   "entity": "Copperline Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates, 6 visits: $3,976.05"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Valemont Imaging charges total $2,458.92",
+   "value": 2458.92,
+   "entity": "Valemont Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Valemont Imaging treatment charges - MRI lumbar spine"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Valemont Imaging, MRI: $2,458.92"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Bayfront Chiropractic charges total $1,258.62",
+   "value": 1258.62,
+   "entity": "Bayfront Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Bayfront Chiropractic treatment charges - 5 chiropractic visits"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Bayfront Chiropractic treatment charges - 6 chiropractic visits"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Bayfront Chiropractic, 11 visits: $1,258.62"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Wrenfield Medical Group charges total $524.71",
+   "value": 524.71,
+   "entity": "Wrenfield Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Wrenfield Medical Group treatment charges - urgent care visit"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Kofi Galloway's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $3,192.00",
+   "value": 3192.0,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,192.00 for claims paid through 6/22/2026."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Total lien amount: $3,192.00"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $8,050.00 (7 weeks)",
+   "value": 8050.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Andre returned to work at Port Calder Unified School District after 7 weeks out of work at $1,150 per week; lost wages total $8,050.00."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2028-04-14",
+   "value": "2028-04-14",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Mendel v. Kofi Galloway"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    100000,
+    50000
+   ],
+   "summary": "The policy-limit field says $100,000; the insurer confirmed $50,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Kofi Galloway's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Lumenshield Health",
+   "difficulty": "explicit",
+   "values": [
+    3192.0,
+    3912.0
+   ],
+   "summary": "The lien notice states $3,192.00; the lien log states $3,912.00.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,192.00 for claims paid through 6/22/2026."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Lien log update: Lumenshield Health lien of $3,912.00 noted from a phone call with the plan."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "stated_absence",
+   "kind": "stated",
+   "accept": [
+    "stated"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name."
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Wrenfield Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Wrenfield Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Glenhaven Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Glenhaven Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "April 14, 2026",
+     "2026-04-14",
+     "4/14/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-04-14"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "GC-46-565851"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-46-565851."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Valemont Imaging on 5/11/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Moravec recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Moravec recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "September 2, 2026",
+     "2026-09-02",
+     "9/2/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Andre underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 9/2/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Kofi Galloway's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Graystone Casualty"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Kofi Galloway's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$3,192.00"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,192.00 for claims paid through 6/22/2026."
+    }
+   ]
+  },
+  {
+   "q": "How much has Copperline Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$3,976.05"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "7 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Andre returned to work at Port Calder Unified School District after 7 weeks out of work at $1,150 per week; lost wages total $8,050.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "April 14, 2028",
+     "2028-04-14",
+     "4/14/2028"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Mendel v. Kofi Galloway"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Andre work?",
+   "expect": [
+    [
+     "Port Calder Unified School District"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Andre returned to work at Port Calder Unified School District after 7 weeks out of work at $1,150 per week; lost wages total $8,050.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$50,000"
+ ],
+ "provider_private": {
+  "Ivybrook Medical Center": [
+   "$4,680.32"
+  ],
+  "Copperline Orthopedic Associates": [
+   "$3,976.05"
+  ],
+  "Valemont Imaging": [
+   "$2,458.92"
+  ],
+  "Bayfront Chiropractic": [
+   "$1,258.62"
+  ],
+  "Wrenfield Medical Group": [
+   "$524.71"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Ivybrook Medical Center\n1654 Calder Boulevard, Port Calder, CA 94702  |  Phone (555) 0198-5063  |  Fax (555) 0137-8146\nDischarge instructions\nPatient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/14/2026\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-5": {
+   "2": "Copperline Orthopedic Associates\n3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320\nOrthopedic follow-up\nPatient: Andre Mendel    DOB: 8/26/1969    Date of service: 6/2/2026\nProvider: Dr. Theo Moravec\nVitals: BP 135/85, pulse 64, pain 6/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Copperline Orthopedic Associates\n3663 Seaview Drive, Port Calder, CA 94784  |  Phone (555) 0119-8518  |  Fax (555) 0158-6320\nOrthopedic follow-up\nPatient: Andre Mendel    DOB: 8/26/1969    Date of service: 8/6/2026\nProvider: Dr. Theo Moravec\nVitals: BP 135/86, pulse 87, pain 4/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-8": {
+   "2": "Glenhaven Physical Therapy\n5887 Fennel Avenue, Port Calder, CA 94648  |  Phone (555) 0155-6732  |  Fax (555) 0164-8914\nPhysical therapy progress note\nPatient: Andre Mendel    DOB: 8/26/1969    Date of service: 6/25/2026\nVisit 14 of 28. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-9": {
+   "1": "Bayfront Chiropractic\n4012 Wexford Road, Port Calder, CA 94664  |  Phone (555) 0174-6766  |  Fax (555) 0116-4229\nChiropractic treatment summary\nPatient: Andre Mendel    DOB: 8/26/1969    Date of service: 4/21/2026\nVisits: 11 from 4/21/2026 to 5/26/2026.\nAssessment: cervical and lumbar segmental dysfunction with muscle spasm."
+  },
+  "doc-11": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Andre Mendel    Date of injury: 4/14/2026\nTotal lien amount: $3,192.00\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

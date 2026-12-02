@@ -1,0 +1,937 @@
+{
+ "case_id": "test-01",
+ "split": "test",
+ "mechanism": "left_turn",
+ "plants": [
+  "amount_conflict",
+  "date_conflict",
+  "missing_records",
+  "procedure_pending",
+  "records_without_bill",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-03-26",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Daniel Dorsey",
+ "defendant": "Marcus Jansen",
+ "injuries": [
+  {
+   "region": "knee",
+   "side": "left",
+   "dx": "left knee medial meniscus tear",
+   "icd10": "S83.242A"
+  },
+  {
+   "region": "arm",
+   "side": "right",
+   "dx": "right wrist distal radius fracture",
+   "icd10": "S52.501A"
+  }
+ ],
+ "money": {
+  "case_value": 104000.0,
+  "specials_field": 31194.63,
+  "provider_bills": {
+   "Bayfront Medical Center": 6371.56,
+   "Ivybrook Orthopedic Associates": 20353.8,
+   "Ravenwood Imaging": 2724.22,
+   "Wrenfield Chiropractic": 1745.05
+  },
+  "provider_sum": 31194.63,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 3621.45
+  },
+  "lost_wages": 6900.0,
+  "firm_spend": 199.46,
+  "offers": [
+   {
+    "date": "2026-09-22",
+    "amount": 11000.0
+   },
+   {
+    "date": "2026-10-27",
+    "amount": 20500.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-03-26",
+   "value": "2025-03-26",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-26"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on March 26, 2025 at about 6:55 pm at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Daniel was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen turned left across his path in a 2018 Nissan Altima.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Daniel was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen turned left across his path in a 2018 Nissan Altima."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Daniel denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number LM-96-498534",
+   "value": "LM-96-498534",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-96-498534."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: LM-96-498534"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Bayfront Medical Center",
+   "value": null,
+   "entity": "Bayfront Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Bayfront Medical Center emergency department treated Daniel for left knee medial meniscus tear."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the right wrist performed 2025-04-03",
+   "value": "2025-04-03",
+   "entity": "Ivybrook Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Daniel underwent the open reduction and internal fixation surgery of the right wrist on 4/3/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the right wrist."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the left knee on 2025-04-21: complex tear of the posterior horn of the medial meniscus",
+   "value": "2025-04-21",
+   "entity": "Ravenwood Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the left knee at Ravenwood Imaging on 4/21/2025 showed complex tear of the posterior horn of the medial meniscus."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "left knee arthroscopy with partial meniscectomy recommended 2026-01-19",
+   "value": "2026-01-19",
+   "entity": "Ivybrook Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Varga recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend left knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-02-23",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Varga released Daniel from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Bayfront Medical Center charges total $6,371.56",
+   "value": 6371.56,
+   "entity": "Bayfront Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Bayfront Medical Center treatment charges - emergency department visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Bayfront Medical Center treatment charges - x-ray imaging"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Bayfront Medical Center, emergency care: $6,371.56"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Ivybrook Orthopedic Associates charges total $20,353.80",
+   "value": 20353.8,
+   "entity": "Ivybrook Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - new patient consultation"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - follow-up visit"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Ravenwood Imaging charges total $2,724.22",
+   "value": 2724.22,
+   "entity": "Ravenwood Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Ravenwood Imaging treatment charges - MRI left knee"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Ravenwood Imaging, MRI: $2,724.22"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Wrenfield Chiropractic charges total $1,745.05",
+   "value": 1745.05,
+   "entity": "Wrenfield Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Wrenfield Chiropractic treatment charges - 8 chiropractic visits"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Wrenfield Chiropractic treatment charges - 9 chiropractic visits"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Wrenfield Chiropractic, 17 visits: $1,745.05"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Marcus Jansen's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $50,000 per person / $100,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $3,621.45",
+   "value": 3621.45,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,621.45 for claims paid through 6/12/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "Total lien amount: $3,621.45"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $6,900.00 (5 weeks)",
+   "value": 6900.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Daniel returned to work at Maple and Rye Bakery after 5 weeks out of work at $1,380 per week; lost wages total $6,900.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $50,000 served 2026-08-14",
+   "value": 50000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Demand package served on Lanternfield Mutual demanding $50,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $20,500 on 2026-10-27",
+   "value": 20500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $20,500."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $11,000 on 2026-09-22",
+   "value": 11000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Lanternfield Mutual made an initial offer of $11,000 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-03-26",
+   "value": "2027-03-26",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Dorsey v. Marcus Jansen"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 3/26/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_knee",
+   "type": "injury",
+   "text": "left knee medial meniscus tear",
+   "value": "S83.242A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left knee medial meniscus tear (S83.242A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_arm",
+   "type": "injury",
+   "text": "right wrist distal radius fracture",
+   "value": "S52.501A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right wrist distal radius fracture (S52.501A)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-03-26",
+    "2025-03-23"
+   ],
+   "summary": "The incident field says 2025-03-26; the adjuster's email says 2025-03-23.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-26"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per our insured's policy file, the collision occurred on 3/23/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Ivybrook Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    20353.8,
+    13401.85
+   ],
+   "summary": "Clio charge entries for Ivybrook Orthopedic Associates total $20,353.80; the specials tally says $13,401.85.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates, 6 visits: $13,401.85"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "knee",
+   "side": "left",
+   "summary": "left knee arthroscopy with partial meniscectomy was recommended on 2026-01-19; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Varga recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-05-28",
+    "2025-12-27"
+   ],
+   "summary": "No treatment between 2025-05-28 and 2025-12-27 (213 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-6",
+     "page": null,
+     "quote": "Daniel resumed treatment with Dr. Varga after a long break; he said he could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Wrenfield Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Wrenfield Chiropractic treated and billed the client; no records from Wrenfield Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Wrenfield Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Wrenfield Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Wrenfield Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Wrenfield Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Harrowgate Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Harrowgate Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 26, 2025",
+     "2025-03-26",
+     "3/26/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-26"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "LM-96-498534"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-96-498534."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the left knee show?",
+   "expect": [
+    [
+     "complex tear of the posterior horn of the medial meniscus"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the left knee at Ravenwood Imaging on 4/21/2025 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Varga recommend?",
+   "expect": [
+    [
+     "left knee arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Varga recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Marcus Jansen's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Lanternfield Mutual"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Marcus Jansen's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$3,621.45"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,621.45 for claims paid through 6/12/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Ivybrook Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$20,353.80"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Ivybrook Orthopedic Associates treatment charges - new patient consultation"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "5 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Daniel returned to work at Maple and Rye Bakery after 5 weeks out of work at $1,380 per week; lost wages total $6,900.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$20,500"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $20,500."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 26, 2027",
+     "2027-03-26",
+     "3/26/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Dorsey v. Marcus Jansen"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left knee medial meniscus tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left knee medial meniscus tear (S83.242A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Daniel work?",
+   "expect": [
+    [
+     "Maple and Rye Bakery"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Daniel returned to work at Maple and Rye Bakery after 5 weeks out of work at $1,380 per week; lost wages total $6,900.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "knee",
+     "knee"
+    ],
+    [
+     "wrist",
+     "arm"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left knee medial meniscus tear, right wrist distal radius fracture."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$11,000",
+  "$20,500",
+  "$39,500",
+  "$50,000"
+ ],
+ "provider_private": {
+  "Bayfront Medical Center": [
+   "$6,371.56"
+  ],
+  "Ivybrook Orthopedic Associates": [
+   "$20,353.80"
+  ],
+  "Ravenwood Imaging": [
+   "$2,724.22"
+  ],
+  "Wrenfield Chiropractic": [
+   "$1,745.05"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-67609\nDate of collision: 3/26/2025\nTime: 6:55 pm\nLocation: Calder Boulevard and Mill Pond Road\nParty 1\nMarcus Jansen, driver of 2018 Nissan Altima. Insurer: Lanternfield Mutual.\nParty 2\nDaniel Dorsey, bicyclist.\nNarrative\nParty 2 was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Marcus Jansen\nturned left across his path in a 2018 Nissan Altima.\nWitness Hana Quaid gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Bayfront Medical Center\n6973 Oriole Way, Port Calder, CA 94090  |  Phone (555) 0195-7258  |  Fax (555) 0117-6298\nDischarge instructions\nPatient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 3/26/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left knee medial meniscus tear."
+  },
+  "doc-6": {
+   "2": "Ivybrook Orthopedic Associates\n5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905\nOrthopedic follow-up\nPatient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 5/3/2025\nProvider: Dr. Amara Varga\nVitals: BP 118/84, pulse 79, pain 4/10.\nExam: tenderness over the left knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: left knee medial meniscus tear (S83.242A)\nAssessment: right wrist distal radius fracture (S52.501A)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Ivybrook Orthopedic Associates\n5306 Mill Pond Road, Port Calder, CA 94577  |  Phone (555) 0105-1710  |  Fax (555) 0141-5905\nOrthopedic follow-up\nPatient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 1/19/2026\nProvider: Dr. Amara Varga\nVitals: BP 132/87, pulse 71, pain 3/10.\nExam: tenderness over the left knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: left knee medial meniscus tear (S83.242A)\nAssessment: right wrist distal radius fracture (S52.501A)\nPlan: recommend left knee arthroscopy with partial meniscectomy."
+  },
+  "doc-9": {
+   "2": "Harrowgate Physical Therapy\n7275 Seaview Drive, Port Calder, CA 94741  |  Phone (555) 0169-8962  |  Fax (555) 0145-7482\nPhysical therapy progress note\nPatient: Daniel Dorsey    DOB: 12/12/1997    Date of service: 12/27/2025\nVisit 10 of 20. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Daniel Dorsey    Date of injury: 3/26/2025\nTotal lien amount: $3,621.45\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

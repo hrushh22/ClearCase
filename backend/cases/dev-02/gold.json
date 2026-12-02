@@ -1,0 +1,804 @@
+{
+ "case_id": "dev-02",
+ "split": "dev",
+ "mechanism": "intersection",
+ "plants": [
+  "date_conflict",
+  "flagged_accounts",
+  "imaging_missing",
+  "lien_conflict",
+  "procedure_pending"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-09-15",
+ "stage": "Demand sent",
+ "clio_stage": "Demand",
+ "client": "Arjun Sandoval",
+ "defendant": "Hana Delgado",
+ "injuries": [
+  {
+   "region": "shoulder",
+   "side": "right",
+   "dx": "right shoulder superior labral tear",
+   "icd10": "S43.431A"
+  },
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  }
+ ],
+ "money": {
+  "case_value": 157000.0,
+  "specials_field": 11496.47,
+  "provider_bills": {
+   "Stonemere Medical Center": 6826.38,
+   "Thornbury Orthopedic Associates": 1773.14,
+   "Wrenfield Physical Therapy": 2896.95
+  },
+  "provider_sum": 11496.47,
+  "coverage_per_person": 100000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Cobaltcare Health Plan": 3690.37
+  },
+  "lost_wages": 3440.0,
+  "firm_spend": 166.35,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-09-15",
+   "value": "2025-09-15",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-09-15"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on September 15, 2025 at about 8:40 am at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Arjun was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Hana Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019 Honda Civic.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Arjun was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Hana Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019 Honda Civic."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Arjun denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number GC-83-754428",
+   "value": "GC-83-754428",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-83-754428."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: GC-83-754428"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Stonemere Medical Center",
+   "value": null,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Stonemere Medical Center emergency department treated Arjun for right shoulder superior labral tear."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the right shoulder on 2025-10-08: superior labral tear extending to the biceps anchor",
+   "value": "2025-10-08",
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the right shoulder at Stonemere Medical Center on 10/8/2025 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "right shoulder arthroscopy with labral repair recommended 2025-12-30",
+   "value": "2025-12-30",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Moravec recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend right shoulder arthroscopy with labral repair."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-02-02",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Moravec released Arjun from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Stonemere Medical Center charges total $6,826.38",
+   "value": 6826.38,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Stonemere Medical Center treatment charges - emergency department visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Stonemere Medical Center treatment charges - MRI right shoulder"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Stonemere Medical Center, emergency care: $6,826.38"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Thornbury Orthopedic Associates charges total $1,773.14",
+   "value": 1773.14,
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates, 5 visits: $1,773.14"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Wrenfield Physical Therapy charges total $2,896.95",
+   "value": 2896.95,
+   "entity": "Wrenfield Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Wrenfield Physical Therapy, 21 sessions: $2,896.95"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $100,000 per person / $200,000 per accident",
+   "value": 100000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Hana Delgado's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Cobaltcare Health Plan lien $3,690.37",
+   "value": 3690.37,
+   "entity": "Cobaltcare Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $3,690.37 for claims paid through 12/4/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Total lien amount: $3,690.37"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,440.00 (4 weeks)",
+   "value": 3440.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Arjun returned to work at Saltmarsh Landscaping after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $100,000 served 2026-10-27",
+   "value": 100000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Demand package served on Graystone Casualty demanding $100,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-09-15",
+   "value": "2027-09-15",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Sandoval v. Hana Delgado"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 9/15/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_shoulder",
+   "type": "injury",
+   "text": "right shoulder superior labral tear",
+   "value": "S43.431A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right shoulder superior labral tear (S43.431A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Cobaltcare Health Plan",
+   "difficulty": "explicit",
+   "values": [
+    3690.37,
+    3960.37
+   ],
+   "summary": "The lien notice states $3,690.37; the lien log states $3,960.37.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $3,690.37 for claims paid through 12/4/2025."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Lien log update: Cobaltcare Health Plan lien of $3,960.37 noted from a phone call with the plan."
+    }
+   ]
+  },
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-09-15",
+    "2025-09-13"
+   ],
+   "summary": "The incident field says 2025-09-15; the adjuster's email says 2025-09-13.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-09-15"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per our insured's policy file, the collision occurred on 9/13/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Arjun has given different accounts of his speed, about 25 mph at intake and 40 mph in his recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: Arjun has given different accounts of his speed, about 25 mph at intake and 40 mph in his recorded statement."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "shoulder",
+   "side": "right",
+   "summary": "right shoulder arthroscopy with labral repair was recommended on 2025-12-30; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Moravec recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the right shoulder is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the right shoulder at Stonemere Medical Center on 10/8/2025 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "September 15, 2025",
+     "2025-09-15",
+     "9/15/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-09-15"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "GC-83-754428"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-83-754428."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the right shoulder show?",
+   "expect": [
+    [
+     "superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the right shoulder at Stonemere Medical Center on 10/8/2025 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Moravec recommend?",
+   "expect": [
+    [
+     "right shoulder arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Moravec recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$100,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Hana Delgado's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Graystone Casualty"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Hana Delgado's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Cobaltcare Health Plan lien?",
+   "expect": [
+    [
+     "$3,690.37"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $3,690.37 for claims paid through 12/4/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Thornbury Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$1,773.14"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "4 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Arjun returned to work at Saltmarsh Landscaping after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "September 15, 2027",
+     "2027-09-15",
+     "9/15/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Sandoval v. Hana Delgado"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "right shoulder superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right shoulder superior labral tear (S43.431A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Arjun work?",
+   "expect": [
+    [
+     "Saltmarsh Landscaping"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Arjun returned to work at Saltmarsh Landscaping after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "shoulder",
+     "shoulder"
+    ],
+    [
+     "neck",
+     "neck"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: right shoulder superior labral tear, cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$100,000",
+  "different accounts"
+ ],
+ "provider_private": {
+  "Stonemere Medical Center": [
+   "$6,826.38"
+  ],
+  "Thornbury Orthopedic Associates": [
+   "$1,773.14"
+  ],
+  "Wrenfield Physical Therapy": [
+   "$2,896.95"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-80516\nDate of collision: 9/15/2025\nTime: 8:40 am\nLocation: Calder Boulevard and Mill Pond Road\nParty 1\nHana Delgado, driver of 2022 Hyundai Tucson. Insurer: Graystone Casualty.\nParty 2\nArjun Sandoval, driver of 2019 Honda Civic.\nNarrative\nParty 2 was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when\nHana Delgado's 2022 Hyundai Tucson entered against the signal and struck the driver's side of his 2019\nHonda Civic.\nWitness Talia Navarro gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Stonemere Medical Center\n2232 Calder Boulevard, Port Calder, CA 94530  |  Phone (555) 0164-6112  |  Fax (555) 0171-1582\nDischarge instructions\nPatient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 9/15/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: right shoulder superior labral tear."
+  },
+  "doc-6": {
+   "2": "Thornbury Orthopedic Associates\n1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021\nOrthopedic follow-up\nPatient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 10/31/2025\nProvider: Dr. Idris Moravec\nVitals: BP 122/74, pulse 64, pain 5/10.\nExam: tenderness over the right shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: right shoulder superior labral tear (S43.431A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Thornbury Orthopedic Associates\n1691 Oriole Way, Port Calder, CA 94437  |  Phone (555) 0170-6938  |  Fax (555) 0140-5021\nOrthopedic follow-up\nPatient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 12/30/2025\nProvider: Dr. Idris Moravec\nVitals: BP 132/87, pulse 67, pain 7/10.\nExam: tenderness over the right shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: right shoulder superior labral tear (S43.431A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: recommend right shoulder arthroscopy with labral repair."
+  },
+  "doc-7": {
+   "2": "Wrenfield Physical Therapy\n613 Bell Tower Road, Port Calder, CA 94851  |  Phone (555) 0111-7660  |  Fax (555) 0138-3331\nPhysical therapy progress note\nPatient: Arjun Sandoval    DOB: 9/3/1997    Date of service: 11/11/2025\nVisit 10 of 21. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-8": {
+   "1": "Cobaltcare Health Plan\nRecovery Unit\nNotice of lien\nMember: Arjun Sandoval    Date of injury: 9/15/2025\nTotal lien amount: $3,690.37\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}
