@@ -19,13 +19,20 @@ from casegen.layout import STYLES, text_width
 
 from .score import answer_ok, cer, score_case
 
-LLM_KEYS = ("GEMINI_API_KEY", "MISTRAL_API_KEY", "GROQ_API_KEY")
+LLM_KEYS = ("GEMINI_API_KEY", "MISTRAL_API_KEY", "GROQ_API_KEY", "LOCAL_LLM_URL")
+
+
+def _only(*keep: str) -> dict[str, str]:
+    return {k: "" for k in LLM_KEYS if k not in keep}
+
+
 CONFIGS = {
     # name -> environment overrides ("" clears a key)
-    "heuristic": {k: "" for k in LLM_KEYS},
-    "groq": {"GEMINI_API_KEY": "", "MISTRAL_API_KEY": ""},
-    "mistral": {"GEMINI_API_KEY": "", "GROQ_API_KEY": ""},
-    "gemini": {"MISTRAL_API_KEY": "", "GROQ_API_KEY": ""},
+    "heuristic": _only(),
+    "groq": _only("GROQ_API_KEY"),
+    "mistral": _only("MISTRAL_API_KEY"),
+    "gemini": _only("GEMINI_API_KEY"),
+    "local": _only("LOCAL_LLM_URL"),  # an OpenAI-compatible server on this machine, e.g. llama.cpp
     "all": {},
     "replay": {**{k: "" for k in LLM_KEYS}, "LLM_REPLAY_ONLY": "1"},
 }
@@ -132,6 +139,9 @@ def run_case(case_id: str, config: str, work: Path, ocr: str = "real", cache_in:
     with _env(env):
         db._initialized = False
         llm._disabled.clear()
+        if config not in ("heuristic", "replay") and not llm.available_providers():
+            raise RuntimeError(f"--config {config} needs its provider configured in .env "
+                               f"({', '.join(k for k in LLM_KEYS if k not in CONFIGS[config]) or 'any LLM key'})")
         if cache_in and cache_in.exists():
             rows = [json.loads(line) for line in cache_in.read_text(encoding="utf-8").splitlines() if line.strip()]
             with db.tx() as c:
@@ -156,6 +166,7 @@ def run_case(case_id: str, config: str, work: Path, ocr: str = "real", cache_in:
         calls = db.query("SELECT COUNT(*) n, COALESCE(SUM(prompt_tokens + completion_tokens), 0) t FROM llm_calls WHERE ok=1")[0]
         result["llm"] = {"calls": calls["n"], "tokens": calls["t"],
                          "by_provider": {r["provider"]: r["n"] for r in db.query("SELECT provider, COUNT(*) n FROM llm_calls WHERE ok=1 GROUP BY 1")},
+                         "models": sorted(r["model"] for r in db.query("SELECT DISTINCT model FROM llm_calls WHERE ok=1")),
                          "failed": db.query("SELECT COUNT(*) n FROM llm_calls WHERE ok=0")[0]["n"]}
         result["seconds"] = round(seconds, 2)
         if cache_out:
