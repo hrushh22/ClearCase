@@ -1,0 +1,509 @@
+{
+ "split": "holdout",
+ "commit": "0968060",
+ "questions": 86,
+ "results": [
+  {
+   "style": "generated",
+   "method": "lexical",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.8256,
+   "answer_in_context": 0.8837,
+   "avg_items": 17.1,
+   "avg_chars": 1280
+  },
+  {
+   "style": "generated",
+   "method": "lexical",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 25.1,
+   "avg_chars": 1856
+  },
+  {
+   "style": "generated",
+   "method": "lexical",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 33.1,
+   "avg_chars": 2537
+  },
+  {
+   "style": "generated",
+   "method": "lexical",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.6512,
+   "answer_in_context": 0.8023,
+   "avg_items": 3.0,
+   "avg_chars": 231
+  },
+  {
+   "style": "generated",
+   "method": "bm25",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.8721,
+   "answer_in_context": 0.907,
+   "avg_items": 15.5,
+   "avg_chars": 1175
+  },
+  {
+   "style": "generated",
+   "method": "bm25",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 18.0,
+   "avg_chars": 1412
+  },
+  {
+   "style": "generated",
+   "method": "bm25",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 18.6,
+   "avg_chars": 1477
+  },
+  {
+   "style": "generated",
+   "method": "bm25",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.6163,
+   "answer_in_context": 0.8605,
+   "avg_items": 2.9,
+   "avg_chars": 217
+  },
+  {
+   "style": "generated",
+   "method": "dense",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.907,
+   "answer_in_context": 0.9419,
+   "avg_items": 17.1,
+   "avg_chars": 1300
+  },
+  {
+   "style": "generated",
+   "method": "dense",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 25.1,
+   "avg_chars": 2026
+  },
+  {
+   "style": "generated",
+   "method": "dense",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 33.1,
+   "avg_chars": 2714
+  },
+  {
+   "style": "generated",
+   "method": "dense",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.6279,
+   "answer_in_context": 0.6744,
+   "avg_items": 3.0,
+   "avg_chars": 225
+  },
+  {
+   "style": "generated",
+   "method": "hybrid",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 17.1,
+   "avg_chars": 1305
+  },
+  {
+   "style": "generated",
+   "method": "hybrid",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 25.1,
+   "avg_chars": 1989
+  },
+  {
+   "style": "generated",
+   "method": "hybrid",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9651,
+   "avg_items": 33.1,
+   "avg_chars": 2623
+  },
+  {
+   "style": "generated",
+   "method": "hybrid",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.7558,
+   "answer_in_context": 0.8488,
+   "avg_items": 3.0,
+   "avg_chars": 230
+  },
+  {
+   "style": "paraphrased",
+   "method": "lexical",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.7791,
+   "answer_in_context": 0.7674,
+   "avg_items": 17.1,
+   "avg_chars": 1270
+  },
+  {
+   "style": "paraphrased",
+   "method": "lexical",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.8605,
+   "answer_in_context": 0.8837,
+   "avg_items": 25.1,
+   "avg_chars": 1913
+  },
+  {
+   "style": "paraphrased",
+   "method": "lexical",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.8605,
+   "answer_in_context": 0.8837,
+   "avg_items": 33.1,
+   "avg_chars": 2619
+  },
+  {
+   "style": "paraphrased",
+   "method": "lexical",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.3372,
+   "answer_in_context": 0.3721,
+   "avg_items": 3.0,
+   "avg_chars": 222
+  },
+  {
+   "style": "paraphrased",
+   "method": "bm25",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.593,
+   "answer_in_context": 0.6744,
+   "avg_items": 15.7,
+   "avg_chars": 1165
+  },
+  {
+   "style": "paraphrased",
+   "method": "bm25",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.814,
+   "answer_in_context": 0.8837,
+   "avg_items": 18.7,
+   "avg_chars": 1474
+  },
+  {
+   "style": "paraphrased",
+   "method": "bm25",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.814,
+   "answer_in_context": 0.8837,
+   "avg_items": 19.6,
+   "avg_chars": 1580
+  },
+  {
+   "style": "paraphrased",
+   "method": "bm25",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.3488,
+   "answer_in_context": 0.4767,
+   "avg_items": 2.9,
+   "avg_chars": 192
+  },
+  {
+   "style": "paraphrased",
+   "method": "dense",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.8837,
+   "answer_in_context": 0.8605,
+   "avg_items": 17.1,
+   "avg_chars": 1316
+  },
+  {
+   "style": "paraphrased",
+   "method": "dense",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9186,
+   "answer_in_context": 0.9535,
+   "avg_items": 25.1,
+   "avg_chars": 2040
+  },
+  {
+   "style": "paraphrased",
+   "method": "dense",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9302,
+   "answer_in_context": 0.9535,
+   "avg_items": 33.1,
+   "avg_chars": 2737
+  },
+  {
+   "style": "paraphrased",
+   "method": "dense",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.5465,
+   "answer_in_context": 0.6047,
+   "avg_items": 3.0,
+   "avg_chars": 228
+  },
+  {
+   "style": "paraphrased",
+   "method": "hybrid",
+   "k": 8,
+   "n": 86,
+   "source_in_context": 0.8721,
+   "answer_in_context": 0.814,
+   "avg_items": 17.1,
+   "avg_chars": 1318
+  },
+  {
+   "style": "paraphrased",
+   "method": "hybrid",
+   "k": 16,
+   "n": 86,
+   "source_in_context": 0.9186,
+   "answer_in_context": 0.9419,
+   "avg_items": 25.1,
+   "avg_chars": 2013
+  },
+  {
+   "style": "paraphrased",
+   "method": "hybrid",
+   "k": 24,
+   "n": 86,
+   "source_in_context": 0.9186,
+   "answer_in_context": 0.9419,
+   "avg_items": 33.1,
+   "avg_chars": 2657
+  },
+  {
+   "style": "paraphrased",
+   "method": "hybrid",
+   "k": "top3",
+   "n": 86,
+   "source_in_context": 0.4767,
+   "answer_in_context": 0.5116,
+   "avg_items": 3.0,
+   "avg_chars": 216
+  }
+ ],
+ "misses": [
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-01",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-01",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-02",
+   "method": "dense",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-02",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "What is the court case number?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What is the court case number?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What is the court case number?",
+   "case": "holdout-02",
+   "method": "dense",
+   "k": 24
+  },
+  {
+   "q": "What is the court case number?",
+   "case": "holdout-02",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "What's the docket number for the lawsuit?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What's the docket number for the lawsuit?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What's the docket number for the lawsuit?",
+   "case": "holdout-02",
+   "method": "dense",
+   "k": 24
+  },
+  {
+   "q": "What's the docket number for the lawsuit?",
+   "case": "holdout-02",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "Which body parts were injured?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "Which body parts were injured?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "Which body parts were injured?",
+   "case": "holdout-02",
+   "method": "dense",
+   "k": 24
+  },
+  {
+   "q": "Which body parts were injured?",
+   "case": "holdout-02",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "What parts of the body got hurt?",
+   "case": "holdout-02",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What parts of the body got hurt?",
+   "case": "holdout-02",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What parts of the body got hurt?",
+   "case": "holdout-02",
+   "method": "dense",
+   "k": 24
+  },
+  {
+   "q": "What parts of the body got hurt?",
+   "case": "holdout-02",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-03",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-03",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-03",
+   "method": "hybrid",
+   "k": 24
+  },
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-05",
+   "method": "lexical",
+   "k": 24
+  },
+  {
+   "q": "What did the low back scan find?",
+   "case": "holdout-05",
+   "method": "bm25",
+   "k": 24
+  },
+  {
+   "q": "What's the latest number from the insurer?",
+   "case": "holdout-05",
+   "method": "lexical",
+   "k": 24
+  }
+ ]
+}
