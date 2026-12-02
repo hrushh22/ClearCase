@@ -7,6 +7,7 @@
   report  print a markdown table from result files
   verifier  score the verifier on true and altered claims (--split, --config as for run)
   retrieval score the chat's retrieval on the gold questions (--split; --methods lexical,bm25; --k 8,16,24)
+  leakage   attack every provider link with an echo model and search for privileged text (--split)
 """
 from __future__ import annotations
 
@@ -99,7 +100,7 @@ def gate(summary: dict, rules: dict) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m evals", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["run", "report", "verifier", "retrieval"])
+    ap.add_argument("command", choices=["run", "report", "verifier", "retrieval", "leakage"])
     ap.add_argument("--methods", default="lexical,bm25")
     ap.add_argument("--k", default="8,16,24")
     ap.add_argument("files", nargs="*", type=Path)
@@ -120,6 +121,15 @@ def main(argv: list[str] | None = None) -> int:
 
     ids = args.case or [p.case_id for p in PROFILES if args.split == "all" or p.split == args.split]
     work = Path(tempfile.mkdtemp(prefix="clearcase-eval-"))
+    if args.command == "leakage":
+        from .leakage import run as run_leakage
+
+        out = {"split": args.split if not args.case else ",".join(ids), "commit": _commit(), **run_leakage(ids, work)}
+        path = args.out or RESULTS / f"leakage-{out['split']}.json"
+        path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(json.dumps({k: out[k] for k in ("cases", "links", "prompts", "by_approval")}, indent=1))
+        print(f"saved {path}")
+        return 1 if out["leaks"] else 0
     if args.command == "retrieval":
         from .retrieval import run as run_retrieval
 
