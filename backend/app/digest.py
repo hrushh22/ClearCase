@@ -57,6 +57,11 @@ def build_digest(content_hash: str) -> dict:
     bundle = db.get_setting("bundle", {})
     sources = _load_sources()
     facts = _visible_facts()
+    senders = {s["source_id"]: [p.get("name") or "" for p in s["meta"].get("senders") or []]
+               for s in sources if s["source_type"] == "communication"}
+    for f in facts:
+        if f["source_type"] == "communication":
+            f["senders"] = senders.get(f["source_id"], [])
     m = bundle["matter"]
     docs = db.query("SELECT id,name,folder,doc_type,page_count,scanned_pages,local_path,received_at FROM documents")
 
