@@ -146,6 +146,7 @@ if (LIVE) {
   await step("once the live server answers, Go live signs in as the demo attorney", async () => {
     await page.getByRole("button", { name: "Go live" }).click({ timeout: 30000 });
     await page.getByRole("button", { name: /Sync/ }).waitFor({ timeout: 15000 });
+    await settled();  // the server's status has arrived
     if (await page.getByRole("button", { name: /Rebuild/ }).count()) throw new Error("Rebuild offered on the public demo");
   });
   await step("live: chat and a signed share link come from the server", async () => {

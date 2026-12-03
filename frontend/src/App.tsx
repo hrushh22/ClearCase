@@ -247,7 +247,7 @@ function Attorney({ onSignOut }: { onSignOut?: () => void }) {
                   <button className="btn-primary" disabled={running} onClick={() => sync(false)} title="Read Clio (GET only); rebuild only if something changed">
                     <RefreshCw size={15} className={running ? "animate-spin" : ""} aria-hidden /><span className="hidden sm:inline">{running ? "Syncing…" : "Sync"}</span>
                   </button>
-                  {!status?.public_demo && (
+                  {status && !status.public_demo && (  /* not until the server has said whether it is the public demo */
                     <button className="btn-ghost" disabled={running} onClick={() => sync(true)} title="Rebuild the digest even if Clio did not change (slow)">
                       <RotateCcw size={15} aria-hidden /><span className="hidden xl:inline">Rebuild</span>
                     </button>
