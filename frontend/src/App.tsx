@@ -7,8 +7,10 @@ import ProviderPortal from "./pages/ProviderPortal";
 import StatusPage from "./pages/StatusPage";
 import { SourceProvider } from "./components/SourceViewer";
 import ChatWidget from "./components/ChatWidget";
-import { Activity, ArrowRight, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, RefreshCw, RotateCcw, Scale, ScanSearch, Share2, UserPlus } from "lucide-react";
-import { api, authedUrl, fmtDateTime, session } from "./lib/api";
+import { Activity, ArrowRight, CloudOff, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, PlayCircle, RefreshCw, RotateCcw, Scale, ScanSearch, Share2, UserPlus, Zap } from "lucide-react";
+import { api, authedUrl, fmtDateTime, mode as dataMode, session } from "./lib/api";
+import { STATIC_BUILD } from "./lib/demo";
+import { useLiveServer } from "./lib/live";
 
 function Logo({ size = 34 }: { size?: number }) {
   return (
@@ -26,7 +28,7 @@ const SOURCE_LABEL: Record<string, string> = {
 
 const field = "w-full rounded-xl border border-rose-100 py-2.5 pl-9 pr-3 outline-none transition focus:border-rose-300 focus:ring-4 focus:ring-rose-100";
 
-function Login({ onDone }: { onDone: () => void }) {
+function Login({ onDone, demo }: { onDone: () => void; demo: boolean }) {
   const [tab, setTab] = useState<"signin" | "signup">("signin");
   const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
@@ -35,6 +37,11 @@ function Login({ onDone }: { onDone: () => void }) {
   const [busy, setBusy] = useState(false);
   const signup = tab === "signup";
   const switchTo = (t: "signin" | "signup") => { setTab(t); setErr(null); setPw(""); setPw2(""); };
+  const openDemo = () => {
+    setErr(null); setBusy(true);
+    api.demoLogin().then((r) => { session.set(r.token, r.email); onDone(); })
+      .catch((x) => setErr(x.message || "Something went wrong")).finally(() => setBusy(false));
+  };
   const submit = (e: any) => {
     e.preventDefault(); setErr(null);
     if (signup && pw.length < 8) return setErr("Password must be at least 8 characters");
@@ -58,6 +65,14 @@ function Login({ onDone }: { onDone: () => void }) {
           </div>
         </div>
         <div className="space-y-3 p-6">
+          {demo && (
+            <div className="space-y-2 border-b border-rose-100 pb-4">
+              <button type="button" className="btn-primary w-full justify-center py-2.5" onClick={openDemo} disabled={busy}>
+                <PlayCircle size={16} aria-hidden />Open the demo case (no sign-up)
+              </button>
+              <div className="text-center text-xs text-slate-500">A fictional personal-injury case. Nothing here is real.</div>
+            </div>
+          )}
           <div className="tabs flex w-full" role="tablist" aria-label="Account">
             <button type="button" role="tab" aria-selected={!signup} className="tab flex-1 justify-center" onClick={() => switchTo("signin")}><LogIn size={15} aria-hidden />Sign in</button>
             <button type="button" role="tab" aria-selected={signup} className="tab flex-1 justify-center" onClick={() => switchTo("signup")}><UserPlus size={15} aria-hidden />Create account</button>
@@ -105,24 +120,60 @@ function PageSkeleton() {
   );
 }
 
+const backToStatic = () => { dataMode.set("static"); window.location.reload(); };
+
 function Gate() {
   const [state, setState] = useState<"checking" | "login" | "ok">("checking");
   const [gate, setGate] = useState(false);
+  const [demo, setDemo] = useState(false);
   useEffect(() => {
     const onAuth = () => setState("login");
     window.addEventListener("clearcase:auth", onAuth);
-    api.health().then((h) => { setGate(!!h.gate); setState(h.gate && !session.get() ? "login" : "ok"); }).catch(() => setState("ok"));
+    // on the Pages build, a live server that has gone back to sleep sends the visitor back to the static demo
+    const liveOnPages = STATIC_BUILD && !dataMode.isStatic();
+    const health = liveOnPages ? Promise.race([api.health(), new Promise((_, no) => setTimeout(() => no(new Error("timeout")), 20000))]) : api.health();
+    health.then((h: any) => { setGate(!!h.gate); setDemo(!!h.demo); setState(h.gate && !session.get() ? "login" : "ok"); })
+      .catch(() => (liveOnPages ? backToStatic() : setState("ok")));
     return () => window.removeEventListener("clearcase:auth", onAuth);
   }, []);
   if (state === "checking") return <div className="w-full px-3 sm:px-5 lg:px-8 2xl:px-12 py-6"><PageSkeleton /></div>;
-  if (state === "login") return <Login onDone={() => setState("ok")} />;
+  if (state === "login") return <Login onDone={() => setState("ok")} demo={demo} />;
   const signOut = () => {
     api.logout().catch(() => {}).finally(() => { session.set(null); window.location.hash = "#/"; setState("login"); });
   };
   return <Attorney onSignOut={gate ? signOut : undefined} />;
 }
 
+/** Static demo header control: wakes the live server in the background, then offers to switch to it. */
+function LiveSwitch() {
+  const live = useLiveServer(true);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const goLive = async () => {
+    setBusy(true); setErr(null);
+    try {
+      if (live.demo) { const r = await api.demoLogin(); session.set(r.token, r.email); }
+      dataMode.set("live");
+      window.location.reload();
+    } catch (e: any) { setErr(e.message); setBusy(false); }
+  };
+  const note = "This page runs on a recording of the fictional demo case, so it opens instantly at any hour. Chat answers with the "
+    + "verified facts that match; time travel, sources and the waterfall all work. The live server adds AI chat, share links and saved scenarios.";
+  if (live.state === "ready") return (
+    <button className="btn-primary" onClick={goLive} disabled={busy} title={err || `The live server is awake (ready in ${live.seconds} s). ${note}`}>
+      <Zap size={15} aria-hidden /><span>{busy ? "Connecting…" : "Go live"}</span>
+    </button>
+  );
+  return (
+    <div className={`chip cursor-default gap-1.5 px-3 py-1.5 text-xs ${live.state === "down" ? "bg-amber-50 text-amber-800" : "bg-sky-50 text-sky-800"}`} title={note}>
+      {live.state === "down" ? <CloudOff size={13} aria-hidden /> : <span className={`h-2 w-2 rounded-full bg-sky-500 ${live.state === "waking" ? "animate-pulse" : ""}`} />}
+      <span>Static demo{live.state === "waking" ? " · waking the live server…" : live.state === "down" ? " · live server unavailable" : ""}</span>
+    </div>
+  );
+}
+
 function Attorney({ onSignOut }: { onSignOut?: () => void }) {
+  const statik = dataMode.isStatic();
   const [d, setD] = useState<any>(null);
   const [status, setStatus] = useState<any>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -188,12 +239,23 @@ function Attorney({ onSignOut }: { onSignOut?: () => void }) {
                   <div className="mt-1 text-slate-500">Cached: opening a case runs no AI. ClearCase only reads Clio; it never writes.</div>
                 </div>
               </div>
-              <button className="btn-primary" disabled={running} onClick={() => sync(false)} title="Read Clio (GET only); rebuild only if something changed">
-                <RefreshCw size={15} className={running ? "animate-spin" : ""} aria-hidden /><span className="hidden sm:inline">{running ? "Syncing…" : "Sync"}</span>
-              </button>
-              <button className="btn-ghost" disabled={running} onClick={() => sync(true)} title="Rebuild the digest even if Clio did not change (slow)">
-                <RotateCcw size={15} aria-hidden /><span className="hidden xl:inline">Rebuild</span>
-              </button>
+              {statik ? <LiveSwitch /> : (
+                <>
+                  <button className="btn-primary" disabled={running} onClick={() => sync(false)} title="Read Clio (GET only); rebuild only if something changed">
+                    <RefreshCw size={15} className={running ? "animate-spin" : ""} aria-hidden /><span className="hidden sm:inline">{running ? "Syncing…" : "Sync"}</span>
+                  </button>
+                  {!status?.public_demo && (
+                    <button className="btn-ghost" disabled={running} onClick={() => sync(true)} title="Rebuild the digest even if Clio did not change (slow)">
+                      <RotateCcw size={15} aria-hidden /><span className="hidden xl:inline">Rebuild</span>
+                    </button>
+                  )}
+                  {STATIC_BUILD && (
+                    <button className="btn-ghost" onClick={backToStatic} title="Back to the static demo (no server needed)">
+                      <CloudOff size={15} aria-hidden /><span className="hidden xl:inline">Static</span>
+                    </button>
+                  )}
+                </>
+              )}
               <a className="btn-ghost" href="#/status" title="Service status: uptime, build, latency">
                 <Activity size={15} aria-hidden /><span className="hidden 2xl:inline">Status</span>
               </a>
@@ -215,7 +277,7 @@ function Attorney({ onSignOut }: { onSignOut?: () => void }) {
             </div>
           )}
           {status?.pipeline?.error && <div className="border-t bg-red-50 px-4 py-1.5 text-center text-xs text-red-800">{status.pipeline.error}</div>}
-          {status && status.llm_providers.length === 0 && (
+          {status && status.llm_providers.length === 0 && !statik && !status.public_demo && (
             <div className="border-t bg-amber-50 px-4 py-1.5 text-center text-xs text-amber-900">
               No LLM keys in .env: running in heuristic mode (rules instead of AI). Add GEMINI / MISTRAL / GROQ keys and press Rebuild.
             </div>

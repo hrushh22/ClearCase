@@ -44,7 +44,11 @@ export function SplitView({ issue }: { issue: any }) {
 function Resolve({ issue, onDone }: { issue: any; onDone: () => void }) {
   const [draft, setDraft] = useState<any>(null);
   const [busy, setBusy] = useState(false);
-  const act = (t: string) => { setBusy(true); api.xrayAction(issue.id, t).then((r) => { if (r.status === "draft") setDraft(r); onDone(); }).finally(() => setBusy(false)); };
+  const [err, setErr] = useState<string | null>(null);
+  const act = (t: string) => {
+    setBusy(true); setErr(null);
+    api.xrayAction(issue.id, t).then((r) => { if (r.status === "draft") setDraft(r); onDone(); }).catch((e) => setErr(e.message)).finally(() => setBusy(false));
+  };
   return (
     <div className="mt-3 rounded-lg bg-slate-50 p-3">
       <div className="text-xs font-semibold uppercase text-slate-500">Resolve this {issue.issue_type.includes("contradiction") || issue.issue_type === "amount_mismatch" ? "issue" : "gap"}</div>
@@ -57,6 +61,7 @@ function Resolve({ issue, onDone }: { issue: any; onDone: () => void }) {
         <button disabled={busy} className="btn-ghost border bg-white" onClick={() => act("mark_explained")}>Explained / resolved</button>
       </div>
       <div className="mt-1 text-[11px] text-slate-500">Saved in ClearCase only. Nothing is sent and nothing is written to Clio.</div>
+      {err && <div className="mt-1 text-xs text-amber-800" role="alert">{err}</div>}
       {draft && (
         <div className="mt-2">
           <textarea readOnly value={draft.content} className="h-44 w-full rounded border bg-white p-2 font-mono text-xs" />

@@ -49,7 +49,8 @@ export default function ProviderPortal() {
       </div>
       <ProviderView firm={data.firm_name} provider={data.provider_name} claims={claims} waterfall={data.waterfall} events={data.events}
         subscribed={sub || (data.notify_email ? `Updates go to ${data.notify_email}` : null)}
-        onSubscribe={(email) => api.subscribe(token, email).then((r) => setSub(r.ok ? `Subscribed ${email} (${r.email_mode}).` : "Could not subscribe."))} />
+        onSubscribe={(email) => api.subscribe(token, email).then((r) => setSub(r.ok ? `Subscribed ${email} (${r.email_mode}).` : "Could not subscribe."))
+          .catch((e) => setSub(e.message))} />
       <ChatWidget mode="provider" token={token} firm={data.firm_name} />
       <div className="mt-6 text-center text-xs text-slate-400">Shared on purpose, item by item. You are not seeing the firm's file. Link expires {new Date(data.expires_at).toLocaleDateString()}.</div>
     </Shell>

@@ -135,7 +135,8 @@ def status():
     d = db.get_setting("current_digest")
     row = db.one("SELECT created_at, record_count FROM digests WHERE content_hash=?", (d,)) if d else None
     return {"pipeline": digest.status(), "last_sync": db.get_setting("last_sync"), "clio": {**clio_auth.status(), "source": clio_source()},
-            "llm_providers": available_providers(), "digest": {"content_hash": d, **(row or {})}, "firm_name": firm_name()}
+            "llm_providers": available_providers(), "digest": {"content_hash": d, **(row or {})}, "firm_name": firm_name(),
+            "public_demo": public_demo()}
 
 
 @app.post("/api/sync")

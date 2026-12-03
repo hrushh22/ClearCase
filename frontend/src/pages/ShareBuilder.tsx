@@ -40,6 +40,7 @@ export default function ShareBuilder({ d }: { d: any }) {
   const [loading, setLoading] = useState(false);
   const [days, setDays] = useState(30);
   const [copied, setCopied] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
 
   const refreshLinks = () => api.links().then(setLinks);
   useEffect(() => { api.providers().then((p) => { setProviders(p); if (p[0]) setPid(p[0].id); }); refreshLinks(); }, []);
@@ -65,10 +66,13 @@ export default function ShareBuilder({ d }: { d: any }) {
     if (privileged.length && !window.confirm(
       `You selected ${privileged.length} item(s) the firm normally keeps from providers (case strategy or another provider's money):\n\n`
       + privileged.map((c: any) => `- ${c.text}`).join("\n") + `\n\nShare them with ${provider?.name || "this provider"} anyway?`)) return;
-    const r = await api.createLink({ provider_id: pid, approved_ids: Object.keys(on).filter((k) => on[k]), days,
-                                     allow_privileged: privileged.length > 0 });
-    setCreated({ ...r, url: appUrl(`/p/${r.token}`) });
-    refreshLinks();
+    setErr(null);
+    try {
+      const r = await api.createLink({ provider_id: pid, approved_ids: Object.keys(on).filter((k) => on[k]), days,
+                                       allow_privileged: privileged.length > 0 });
+      setCreated({ ...r, url: appUrl(`/p/${r.token}`) });
+      refreshLinks();
+    } catch (e: any) { setErr(e.message); }
   };
   const copy = () => { navigator.clipboard?.writeText(created.url); setCopied(true); setTimeout(() => setCopied(false), 1800); };
 
@@ -155,6 +159,7 @@ export default function ShareBuilder({ d }: { d: any }) {
               </select>
               <button className="btn-primary ml-auto" disabled={!preview.length} onClick={send}><Lock size={14} />Sign and create link ({preview.length})</button>
             </div>
+            {err && <div className="mt-2 text-sm text-amber-800" role="alert">{err}</div>}
             {created && (
               <div className="fade-up mt-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-3 text-sm">
                 <div className="flex items-center gap-1.5 font-semibold text-emerald-800"><Check size={15} />Link ready: {created.claims} signed claims, expires {fmtDateTime(created.expires_at)}</div>
@@ -201,7 +206,7 @@ export default function ShareBuilder({ d }: { d: any }) {
               </div>
               <div className="mt-3 flex gap-2">
                 <a className="btn-ghost border border-rose-100" href={appUrl(`/p/${l.token}`)} target="_blank"><ExternalLink size={14} />Open</a>
-                {!l.revoked && <button className="btn-ghost border border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => api.revoke(l.token).then(refreshLinks)}><ShieldOff size={14} />Revoke</button>}
+                {!l.revoked && <button className="btn-ghost border border-red-100 text-red-600 hover:bg-red-50 hover:text-red-700" onClick={() => api.revoke(l.token).then(refreshLinks).catch((e) => setErr(e.message))}><ShieldOff size={14} />Revoke</button>}
               </div>
             </div>
           ))}

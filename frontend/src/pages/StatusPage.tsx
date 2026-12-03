@@ -96,7 +96,7 @@ export default function StatusPage() {
         <div className={`card flex items-center gap-3 p-5 ${up ? "" : "border-rose-200"}`} role="status">
           <span className={`h-3 w-3 rounded-full ${!checked ? "bg-slate-300" : up ? "bg-emerald-500" : "bg-rose-500"}`} aria-hidden />
           <div>
-            <div className="font-semibold text-slate-900">{!checked ? "Checking the service…" : up ? "All systems up" : "The service is not answering"}</div>
+            <div className="font-semibold text-slate-900">{!checked ? "Checking the service… (a free host can take a minute to wake)" : up ? "All systems up" : "The service is not answering"}</div>
             <div className="text-xs text-slate-500">
               {r ? <>Version {r.version} · commit <span className="font-mono">{r.commit}</span> · up {fmtAge(r.uptime_s)}</>
                  : err ? `${err}. A free host may be waking up; this page retries every 15 s.` : ""}

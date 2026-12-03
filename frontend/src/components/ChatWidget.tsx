@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Cite } from "./SourceViewer";
 import { api } from "../lib/api";
+import SUGGESTIONS from "../lib/suggestions.json";
 
 type Msg = { role: "user" | "assistant"; text: string; citations?: any[]; offline?: boolean };
 
-const SUGGEST = {
-  attorney: ["What changed recently?", "When did we last talk to the client?", "What's the Medicaid lien?", "Why is liability a problem?"],
-  provider: ["Is the case still active?", "What does the firm need from my office?", "What is my balance on file?", "When is the next visit?"],
-};
+// shared with the static demo export, which answers these ahead of time (backend/app/static_demo.py)
+const SUGGEST: { attorney: string[]; provider: string[] } = SUGGESTIONS;
 
 /** Floating assistant, bottom-right. mode "attorney" = verified case facts with citations; "provider" = this link's shared items only. */
 export default function ChatWidget({ mode, token, firm }: { mode: "attorney" | "provider"; token?: string; firm?: string }) {

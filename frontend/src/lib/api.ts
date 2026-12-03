@@ -1,3 +1,5 @@
+import { STATIC_BUILD, staticRequest, staticUrl } from "./demo";
+
 export type Src = {
   fact_id?: string;
   source_type: string;
@@ -24,8 +26,16 @@ export type Fact = Src & {
 export type Digest = any;
 
 // Where the backend lives. Empty = same origin (local: the backend serves this app).
-// On GitHub Pages it is set at build time: VITE_API_BASE=https://<space>.hf.space
+// On GitHub Pages it is set at build time: VITE_API_BASE=https://<service>.onrender.com
 export const API_BASE = (import.meta.env.VITE_API_BASE || "").replace(/\/$/, "");
+
+// The GitHub Pages build (VITE_STATIC_DEMO=1) opens on the recorded demo case (lib/demo.ts) and moves to the live
+// server when the visitor asks. The choice lasts for the browser tab.
+const MODE_KEY = "clearcase.mode";
+export const mode = {
+  isStatic: (): boolean => { try { return STATIC_BUILD && sessionStorage.getItem(MODE_KEY) !== "live"; } catch { return STATIC_BUILD; } },
+  set: (m: "live" | "static") => { try { sessionStorage.setItem(MODE_KEY, m); } catch { /* private mode */ } },
+};
 
 // sessionStorage: the sign-in lasts until the browser is closed (the server also expires it after 24 h)
 const TOKEN_KEY = "clearcase.session";
@@ -52,7 +62,19 @@ export const authedUrl = (path: string) => {
 /** Absolute link to a page of this app (hash routes work on GitHub Pages without server rewrites). */
 export const appUrl = (route: string) => `${window.location.origin}${window.location.pathname}#${route}`;
 
+/** A URL for a file the browser opens itself (PDFs): the recorded copy in the static demo, else the API with the token. */
+export const fileUrl = async (path: string): Promise<string> => (mode.isStatic() && (await staticUrl(path))) || authedUrl(path);
+
+/** The live server, whatever the mode (public endpoints only: health, status). */
+async function live<T>(path: string, init?: RequestInit): Promise<T> {
+  const r = await fetch(`${API_BASE}${path}`, init);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || body.error || `${r.status}`);
+  return body as T;
+}
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
+  if (mode.isStatic()) return staticRequest(path, init) as Promise<T>;
   const t = session.get();
   const r = await fetch(`${API_BASE}${path}`, {
     ...init, headers: { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}), ...(init?.headers || {}) },
@@ -68,6 +90,7 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
 
 /** Raw upload (voice recordings): the body is the audio itself, no form encoding. */
 async function upload(path: string, blob: Blob): Promise<any> {
+  if (mode.isStatic()) throw new Error("Server transcription needs the live server");
   const t = session.get();
   const r = await fetch(`${API_BASE}${path}`, { method: "POST", body: blob,
     headers: { "Content-Type": blob.type || "audio/webm", ...(t ? { Authorization: `Bearer ${t}` } : {}) } });
@@ -78,7 +101,9 @@ async function upload(path: string, blob: Blob): Promise<any> {
 
 export const api = {
   health: () => req<any>("/api/health"),
-  healthDetails: () => req<any>("/api/health/details"),
+  liveHealth: (signal?: AbortSignal) => live<any>("/api/health", { signal }),
+  healthDetails: () => live<any>("/api/health/details"),
+  demoLogin: () => live<any>("/api/demo/login", { method: "POST" }),
   login: (email: string, password: string) => req<any>("/api/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   signup: (email: string, password: string) => req<any>("/api/signup", { method: "POST", body: JSON.stringify({ email, password }) }),
   logout: () => req<any>("/api/logout", { method: "POST" }),

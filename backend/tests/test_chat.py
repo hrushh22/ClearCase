@@ -105,3 +105,17 @@ def test_retrieval_falls_back_to_word_overlap_without_the_model(monkeypatch, tmp
     items = [{"text": "Lien of $3,690.37", "type": "lien", "entity": "Cobaltcare", "quote": "", "date": None, "verify_status": "supported"},
              {"text": "MRI of the right shoulder", "type": "treatment", "entity": None, "quote": "", "date": None, "verify_status": "supported"}]
     assert chat.rank(items, "How much is the lien?", 1, "hybrid")[0]["type"] == "lien"
+
+
+def test_browser_ranking_fixture_is_current():
+    """The static demo ranks chat items in the browser (frontend/src/lib/demo.ts), tested against these results."""
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("make_chat_rank_fixture", root / "scripts" / "make_chat_rank_fixture.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    fx = json.loads(mod.OUT.read_text())
+    assert mod.ranked(fx["items"], [c["query"] for c in fx["cases"]]) == fx["cases"], "run: python scripts/make_chat_rank_fixture.py"

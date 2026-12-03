@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import * as pdfjs from "pdfjs-dist";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 import { Briefcase, CalendarDays, Database, FileText, ListChecks, Mail, Receipt, StickyNote, User } from "lucide-react";
-import { api, authedUrl, fmtDate, SOURCE_LABEL, type Src } from "../lib/api";
+import { api, fileUrl, fmtDate, SOURCE_LABEL, type Src } from "../lib/api";
 
 pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -120,10 +120,15 @@ function PdfView({ doc, src }: { doc: any; src: Src }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [scale, setScale] = useState(1.2);
   const [loading, setLoading] = useState(true);
+  const [url, setUrl] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    pdfjs.getDocument({ url: authedUrl(`/api/documents/${doc.id}/file`) }).promise.then((p) => !cancelled && setPdf(p));
+    fileUrl(`/api/documents/${doc.id}/file`).then((u) => {
+      if (cancelled) return;
+      setUrl(u);
+      pdfjs.getDocument({ url: u }).promise.then((p) => !cancelled && setPdf(p));
+    });
     return () => { cancelled = true; };
   }, [doc.id]);
 
@@ -158,7 +163,7 @@ function PdfView({ doc, src }: { doc: any; src: Src }) {
           <button className="btn-ghost" disabled={page >= doc.page_count} onClick={() => setPage(page + 1)}>›</button>
           <button className="btn-ghost" onClick={() => setScale(Math.max(0.6, scale - 0.2))}>−</button>
           <button className="btn-ghost" onClick={() => setScale(Math.min(2.4, scale + 0.2))}>+</button>
-          <a className="btn-ghost" href={authedUrl(`/api/documents/${doc.id}/file#page=${page}`)} target="_blank">Open PDF</a>
+          {url && <a className="btn-ghost" href={`${url}#page=${page}`} target="_blank" rel="noreferrer">Open PDF</a>}
         </div>
       </div>
       {loc && (

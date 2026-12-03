@@ -42,3 +42,15 @@ def test_steps_sum_to_client_net():
 
 def test_breakeven():
     assert breakeven_gross(0.5, 100, 900) == 2000
+
+
+def test_browser_port_fixture_is_current():
+    """frontend/src/lib/waterfall.ts is tested against these Python results; regenerate them when the math changes."""
+    import importlib.util
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    spec = importlib.util.spec_from_file_location("make_waterfall_fixture", root / "scripts" / "make_waterfall_fixture.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.OUT.read_text() == mod.render(mod.cases()), "run: python scripts/make_waterfall_fixture.py"

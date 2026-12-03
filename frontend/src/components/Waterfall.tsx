@@ -23,6 +23,8 @@ export default function Waterfall({ d }: { d: any }) {
   const timer = useRef<any>(null);
   const sources = useMemo(() => Object.fromEntries(wf.liens.map((l: any) => [l.name, l.sources])), [wf]);
 
+  const [failed, setFailed] = useState(false);
+  const say = (msg: string, bad = false) => { setSaved(msg); setFailed(bad); setTimeout(() => setSaved(null), bad ? 6000 : 3000); };
   const load = () =>
     api.waterfallSettings().then((s) => { setGross(s.gross); setFee(s.fee_pct); setLiens(s.liens); });
   useEffect(() => { load(); }, [d.content_hash]);
@@ -31,9 +33,10 @@ export default function Waterfall({ d }: { d: any }) {
     if (!liens.length && wf.liens.length) return;
     clearTimeout(timer.current);
     timer.current = setTimeout(() => {
-      api.waterfall({ gross, fee_pct: fee, liens }).then(setRes);
+      api.waterfall({ gross, fee_pct: fee, liens }).then(setRes).catch((e) => say(e.message, true));
     }, 60);
   }, [gross, fee, liens]);
+  useEffect(() => () => clearTimeout(timer.current), []);  // nothing fires after the page is left (or signed out)
 
   const chart = useMemo(() => {
     if (!res) return [];
@@ -56,7 +59,8 @@ export default function Waterfall({ d }: { d: any }) {
     [next[i], next[j]] = [next[j], next[i]];
     setLiens(next);
   };
-  const save = () => api.waterfall({ gross, fee_pct: fee, liens, save: true }).then(() => { setSaved("Scenario saved; provider shares use it."); setTimeout(() => setSaved(null), 3000); });
+  const save = () => api.waterfall({ gross, fee_pct: fee, liens, save: true })
+    .then(() => say("Scenario saved; provider shares use it.")).catch((e) => say(e.message, true));
   const reset = () => api.waterfallReset().then(load);
   const cov = d.kpis.coverage.value;
   const cv = d.kpis.case_value.value;
@@ -70,7 +74,7 @@ export default function Waterfall({ d }: { d: any }) {
           <button className="btn-primary" onClick={save}><Save size={14} />Save scenario</button>
         </div>
       </SectionHeader>
-      {saved && <div className="mt-2 text-xs text-emerald-700">{saved}</div>}
+      {saved && <div className={`mt-2 text-xs ${failed ? "text-amber-800" : "text-emerald-700"}`} role="status">{saved}</div>}
 
       <div className="mt-4 grid gap-6 lg:grid-cols-5">
         <div className="space-y-4 lg:col-span-2">

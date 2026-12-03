@@ -1,0 +1,128 @@
+// Browser check of the published demo, in a fresh profile: the static demo (recorded case, no server) and, with
+// --live, the switch to a public-demo server. Uses an installed Chrome through playwright-core (CHROME_PATH).
+//
+//   node e2e/demo.mjs http://127.0.0.1:8080/ClearCase/ [--live] [--out shots/]
+//
+// Exits 1 on any failed step or browser error. CI runs it on every push (.github/workflows/ci.yml).
+import { chromium } from "playwright-core";
+import { mkdirSync } from "node:fs";
+
+const args = process.argv.slice(2);
+const BASE = args.find((a) => a.startsWith("http"));
+const LIVE = args.includes("--live");
+const OUT = args.includes("--out") ? args[args.indexOf("--out") + 1] : "e2e-shots";
+const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+mkdirSync(OUT, { recursive: true });
+
+const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const page = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
+const problems = [];
+let failed = 0;
+page.on("pageerror", (e) => problems.push(`page error: ${e.message.slice(0, 200)}`));
+page.on("console", (m) => {
+  // without --live there is no server: the static demo's wake-up ping is expected to fail
+  if (m.type() === "error" && (LIVE || !/ERR_CONNECTION_REFUSED|Failed to fetch/.test(m.text()))) problems.push(`console: ${m.text().slice(0, 200)}`);
+});
+page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) problems.push(`${r.status()} ${r.url()}`); });
+
+async function step(name, fn) {
+  const t = Date.now();
+  try {
+    await fn();
+    console.log(`ok    ${name} (${Date.now() - t} ms)`);
+  } catch (e) {
+    failed++;
+    console.log(`FAIL  ${name}: ${String(e.message).split("\n")[0]}`);
+    await page.screenshot({ path: `${OUT}/fail-${name.replace(/\W+/g, "-")}.png` }).catch(() => {});
+  }
+}
+const dialog = () => page.getByRole("dialog");
+
+const t0 = Date.now();
+await page.goto(BASE);
+await step("the static demo opens on the recorded case", async () => {
+  await page.getByText("Case digest").first().waitFor({ timeout: 15000 });
+  await page.getByText(/Static demo|Go live/).first().waitFor();
+  console.log(`      first view ${Date.now() - t0} ms`);
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: `${OUT}/dashboard.png` });
+});
+await step("chat answers a suggested question and any other one, with sources", async () => {
+  await page.getByLabel("Open the case assistant").click();
+  await page.getByRole("button", { name: "What's the Medicaid lien?" }).click();
+  await dialog().getByText(/static demo, so no AI model/).first().waitFor({ timeout: 8000 });
+  await page.getByPlaceholder("Ask about this case…").fill("What is the insurance claim number?");
+  await page.getByLabel("Send").click();
+  await dialog().getByText(/static demo, so no AI model/).nth(1).waitFor({ timeout: 8000 });
+  await dialog().locator("button.cite").last().click();
+  await page.getByText(/Opened from Clio record/i).first().waitFor({ timeout: 8000 });
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Close").click();
+});
+await step("the waterfall recomputes in the browser; saving needs the live server", async () => {
+  await page.getByRole("tab", { name: /money/i }).click();
+  const net = () => page.getByText("Client net").first().locator("xpath=..").innerText();
+  const before = await net();
+  await page.locator('input[type="range"]').first().fill("150000");
+  await page.waitForTimeout(400);
+  if ((await net()) === before) throw new Error("client net did not change");
+  await page.getByRole("button", { name: "Save scenario" }).click();
+  await page.getByText(/needs the live server/).waitFor({ timeout: 4000 });
+});
+await step("a scanned PDF opens at the cited page", async () => {
+  await page.getByRole("button", { name: "Dig deep" }).click();
+  await page.getByRole("button", { name: /Open source: Document/ }).first().click();
+  await page.locator("canvas").first().waitFor({ timeout: 10000 });
+  await page.getByText(/Highlighted on page \d+/).waitFor({ timeout: 10000 });
+  await page.waitForTimeout(600);
+  await page.screenshot({ path: `${OUT}/pdf.png` });
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "2-minute brief" }).click();
+});
+await step("X-Ray time travel shows the file as of an earlier day", async () => {
+  await page.goto(BASE + "#/xray");
+  await page.getByText("Case Constellation").waitFor({ timeout: 10000 });
+  const slider = page.getByLabel("Show the file as of a date");
+  await slider.fill(String(Number(await slider.getAttribute("min")) + 60));
+  await page.getByText(/What the file showed as of/).waitFor({ timeout: 8000 });
+  await page.screenshot({ path: `${OUT}/xray.png` });
+});
+await step("the recorded provider link verifies every signature in the browser", async () => {
+  const m = await (await fetch(new URL("demo/manifest.json", BASE))).json();
+  await page.goto(BASE + "#/p/" + m.provider_token);
+  await page.getByText(/Every item below was checked in your browser/).waitFor({ timeout: 10000 });
+});
+
+if (LIVE) {
+  await page.goto(BASE + "#/");
+  await step("once the live server answers, Go live signs in as the demo attorney", async () => {
+    await page.getByRole("button", { name: "Go live" }).click({ timeout: 30000 });
+    await page.getByRole("button", { name: /Sync/ }).waitFor({ timeout: 15000 });
+    if (await page.getByRole("button", { name: /Rebuild/ }).count()) throw new Error("Rebuild offered on the public demo");
+  });
+  await step("live: chat and a signed share link come from the server", async () => {
+    await page.getByLabel("Open the case assistant").click();
+    await page.getByPlaceholder("Ask about this case…").fill("What is the insurance claim number?");
+    await page.getByLabel("Send").click();
+    await dialog().getByText(/verified facts|\[1\]/).first().waitFor({ timeout: 20000 });
+    await page.getByLabel("Close").click();
+    await page.goto(BASE + "#/share");
+    await page.getByRole("button", { name: /Sign and create link/ }).click();
+    await page.getByText(/Link ready/).waitFor({ timeout: 10000 });
+  });
+  await step("signed out, the sign-in screen offers the demo in one click", async () => {
+    await page.goto(BASE + "#/");
+    await page.getByRole("button", { name: /Sign out/ }).click();
+    await page.getByRole("button", { name: /Open the demo case/ }).click();
+    await page.getByText("Case digest").first().waitFor({ timeout: 15000 });
+  });
+  await step("Static goes back to the recording", async () => {
+    await page.getByRole("button", { name: /Static/ }).click();
+    await page.getByText(/Static demo|Go live/).first().waitFor({ timeout: 15000 });
+  });
+}
+
+await browser.close();
+for (const p of new Set(problems)) console.log(`ERROR ${p}`);
+console.log(failed || problems.length ? `${failed} failed step(s), ${problems.length} browser error(s)` : "all steps passed, no browser errors");
+process.exit(failed || problems.length ? 1 : 0);
