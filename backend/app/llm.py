@@ -26,7 +26,7 @@ from typing import Any, TypeVar
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from . import db
+from . import db, telemetry
 from .config import env
 
 T = TypeVar("T", bound=BaseModel)
@@ -238,7 +238,8 @@ def complete_json(task: str, prompt: str, schema: type[T], images: list[bytes] |
     ckey = hashlib.sha256((task + "\x00" + full + "".join(hashlib.sha256(i).hexdigest() for i in images or [])).encode()).hexdigest()
     cached = db.one("SELECT response_json FROM llm_cache WHERE key=?", (ckey,))
     if cached:
-        return schema.model_validate_json(cached["response_json"])
+        with telemetry.span("llm cache", {"clearcase.task": task}):
+            return schema.model_validate_json(cached["response_json"])
     if replay_only():
         raise LLMUnavailable(f"Replay mode: no recorded answer for '{task}'.")
 
@@ -263,7 +264,11 @@ def complete_json(task: str, prompt: str, schema: type[T], images: list[bytes] |
             if attempt > 0:
                 _acquire([provider], len(attempt_prompt) // 4 + 900, pinned=provider)
             try:
-                text, pt, ct, model = _call(provider, attempt_prompt, images, schema.model_json_schema())
+                with telemetry.span(f"llm {provider}", {"gen_ai.operation.name": "chat", "gen_ai.system": provider,
+                                                        "clearcase.task": task, "clearcase.attempt": attempt}) as sp:
+                    text, pt, ct, model = _call(provider, attempt_prompt, images, schema.model_json_schema())
+                    sp.set_attributes({"gen_ai.response.model": model, "gen_ai.usage.input_tokens": pt,
+                                       "gen_ai.usage.output_tokens": ct})
             except httpx.HTTPStatusError as e:
                 code = e.response.status_code
                 _log(task, provider, "", 0, 0, False, f"{code}: {str(e)[:200]}")

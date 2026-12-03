@@ -78,6 +78,7 @@ async function upload(path: string, blob: Blob): Promise<any> {
 
 export const api = {
   health: () => req<any>("/api/health"),
+  healthDetails: () => req<any>("/api/health/details"),
   login: (email: string, password: string) => req<any>("/api/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   signup: (email: string, password: string) => req<any>("/api/signup", { method: "POST", body: JSON.stringify({ email, password }) }),
   logout: () => req<any>("/api/logout", { method: "POST" }),
@@ -125,6 +126,19 @@ export const fmtDate = (d?: string | null) => {
 
 export const fmtDateTime = (d?: string | null) =>
   d ? new Date(d).toLocaleString("en-US", { month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" }) : "—";
+
+/** 0.4 -> "0.4 ms", 37.2 -> "37 ms", 1530 -> "1.5 s", 61000 -> "61 s" */
+export const fmtMs = (ms: number) =>
+  ms >= 1000 ? `${(ms / 1000).toFixed(ms >= 10000 ? 0 : 1)} s` : `${ms < 10 ? ms.toFixed(1) : Math.round(ms)} ms`;
+
+/** A duration in seconds, in the largest unit that reads naturally. */
+export const fmtAge = (s: number | null | undefined) => {
+  if (s === null || s === undefined) return "—";
+  if (s < 90) return `${s} s`;
+  if (s < 5400) return `${Math.round(s / 60)} min`;
+  if (s < 172800) return `${Math.round(s / 3600)} h`;
+  return `${Math.round(s / 86400)} days`;
+};
 
 export const daysFrom = (d?: string | null) => {
   if (!d) return null;

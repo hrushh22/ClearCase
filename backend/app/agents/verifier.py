@@ -20,7 +20,7 @@ from typing import Literal
 
 from pydantic import BaseModel
 
-from .. import db
+from .. import db, telemetry
 from ..documents import locate_snippet, norm_compact
 from ..llm import LLMUnavailable, available_providers, complete_json
 
@@ -224,7 +224,7 @@ def run_verifier(progress=None) -> dict[str, int]:
                 progress(f"Checking that each quote supports its claim ({done[0]}/{len(batches)} batches)")
 
         with ThreadPoolExecutor(max_workers=4) as pool:
-            list(pool.map(one, batches))
+            list(pool.map(telemetry.carry(one), batches))
     for r in db.query("SELECT verify_status s, COUNT(*) n FROM facts GROUP BY verify_status"):
         if r["s"] in stats:
             stats[r["s"]] = r["n"]

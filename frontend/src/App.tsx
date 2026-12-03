@@ -4,9 +4,10 @@ import Dashboard from "./pages/Dashboard";
 import ShareBuilder from "./pages/ShareBuilder";
 import CaseXRay from "./pages/CaseXRay";
 import ProviderPortal from "./pages/ProviderPortal";
+import StatusPage from "./pages/StatusPage";
 import { SourceProvider } from "./components/SourceViewer";
 import ChatWidget from "./components/ChatWidget";
-import { ArrowRight, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, RefreshCw, RotateCcw, Scale, ScanSearch, Share2, UserPlus } from "lucide-react";
+import { Activity, ArrowRight, Info, LayoutDashboard, Lock, LogIn, LogOut, Mail, RefreshCw, RotateCcw, Scale, ScanSearch, Share2, UserPlus } from "lucide-react";
 import { api, authedUrl, fmtDateTime, session } from "./lib/api";
 
 function Logo({ size = 34 }: { size?: number }) {
@@ -193,6 +194,9 @@ function Attorney({ onSignOut }: { onSignOut?: () => void }) {
               <button className="btn-ghost" disabled={running} onClick={() => sync(true)} title="Rebuild the digest even if Clio did not change (slow)">
                 <RotateCcw size={15} aria-hidden /><span className="hidden xl:inline">Rebuild</span>
               </button>
+              <a className="btn-ghost" href="#/status" title="Service status: uptime, build, latency">
+                <Activity size={15} aria-hidden /><span className="hidden 2xl:inline">Status</span>
+              </a>
               {onSignOut && (
                 <div className="flex items-center gap-1 border-l border-rose-100 pl-2">
                   {session.email() && (
@@ -250,6 +254,7 @@ export default function App() {
   return (
     <Routes>
       <Route path="/p/:token" element={<ProviderPortal />} />
+      <Route path="/status" element={<StatusPage />} />
       <Route path="/*" element={<Gate />} />
     </Routes>
   );

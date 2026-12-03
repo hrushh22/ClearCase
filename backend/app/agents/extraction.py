@@ -18,7 +18,7 @@ from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from .. import db
+from .. import db, telemetry
 from ..llm import LLMUnavailable, available_providers, bulk_capacity, complete_json, probe
 
 WORKERS = 5
@@ -408,7 +408,7 @@ def run_extraction(progress=None) -> dict[str, int]:
                 progress(f"Extracting facts from notes and emails ({done[0]}/{len(batches)})")
 
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            list(pool.map(one, batches))
+            list(pool.map(telemetry.carry(one), batches))
         stats["records"] += len(todo)
     elif todo:
         _save(heuristic_facts(todo), "heuristic", [(s["source_type"], s["source_id"], "all", s["sha256"]) for s in todo])
@@ -450,7 +450,7 @@ def run_extraction(progress=None) -> dict[str, int]:
             return out
 
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            for (doc, _), (chunk_facts, how) in zip(jobs, pool.map(one, jobs), strict=True):
+            for (doc, _), (chunk_facts, how) in zip(jobs, pool.map(telemetry.carry(one), jobs), strict=True):
                 facts, used = results[doc["id"]]
                 results[doc["id"]] = (facts + chunk_facts, "heuristic" if how == "heuristic" else used)
         stats["doc_pages_read"] = sum(len(pages) for _, pages, _ in plan)

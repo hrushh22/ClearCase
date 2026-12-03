@@ -12,13 +12,14 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import clio_auth, db, digest, sharing
+from . import clio_auth, db, digest, health as health_report, sharing, telemetry
 from .agents import code_agents
 from .agents.share_policy import propose, provider_contacts
 from .config import ROOT, ConfigError, clio_source, env, firm_name
 from .documents import find_page_for_quote
 from .llm import available_providers, usage_report
 from .signing import public_key_b64
+from .version import VERSION
 from .scenario import ordered_liens as _ordered_liens, provider_waterfall
 from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, compute
 
@@ -26,9 +27,10 @@ from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, c
 async def _lifespan(_app: FastAPI):
     _startup()
     yield
+    telemetry.shutdown()
 
 
-app = FastAPI(title="ClearCase", version="1.0", lifespan=_lifespan)
+app = FastAPI(title="ClearCase", version=VERSION, lifespan=_lifespan)
 from . import auth  # noqa: E402  (attorney accounts; off when ACCOUNTS=0)
 
 app.middleware("http")(auth.middleware)
@@ -40,6 +42,7 @@ from . import ratelimit  # noqa: E402
 app.middleware("http")(ratelimit.middleware)  # outside the auth check, so password attempts are limited too
 # CORS is added after the auth middleware so it wraps it: a 401 still carries CORS headers for the Pages frontend
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.middleware("http")(telemetry.middleware)  # outermost: request spans include auth, rate limits and CORS
 
 
 class CredentialsIn(BaseModel):
@@ -89,6 +92,12 @@ def _startup():
 @app.get("/api/health")
 def health():
     return {"ok": True, "gate": auth.enabled()}
+
+
+@app.get("/api/health/details")
+def health_details():
+    """Public: build, uptime, configuration and latency percentiles. Nothing about the case."""
+    return health_report.report()
 
 
 @app.exception_handler(ConfigError)

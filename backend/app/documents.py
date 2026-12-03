@@ -17,6 +17,7 @@ from typing import Any
 
 import pymupdf
 
+from . import telemetry
 from .config import OCR_CACHE_DIR
 
 OCR_DPI = 150
@@ -102,7 +103,8 @@ def extract_pages(path: Path, sha: str | None = None, progress=None) -> list[dic
             text, words = _text_page(page)
             method = "text"
         else:
-            text, words = _ocr_page(page)
+            with telemetry.span("ocr page"):
+                text, words = _ocr_page(page)
             method = "ocr"
         pages.append({"page": i + 1, "text": text, "words": words, "method": method,
                       "width": page.rect.width, "height": page.rect.height})

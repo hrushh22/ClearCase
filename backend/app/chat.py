@@ -15,7 +15,7 @@ import re
 import httpx
 from pydantic import BaseModel
 
-from . import db
+from . import db, telemetry
 from .agents.verifier import VISIBLE
 from .config import env, firm_name
 from .llm import LLMUnavailable, available_providers, complete_json
@@ -89,7 +89,9 @@ def _attorney_context(question: str, history: list[dict], k: int | None = None, 
     items = _items()
     query = question + " " + " ".join(h.get("text", "") for h in (history or [])[-2:] if h.get("role") == "user")
     method = method or retrieval_method()
-    return rank(items, query, k or CONTEXT_K.get(method, 24), method)
+    k = k or CONTEXT_K.get(method, 24)
+    with telemetry.span("chat retrieve", {"retrieval.method": method, "retrieval.k": k, "retrieval.items": len(items)}):
+        return rank(items, query, k, method)
 
 
 def _doc(it: dict) -> str:
@@ -213,7 +215,9 @@ def extractive_answer(question: str, history: list[dict], lead: str, n: int = 3)
     """No model needed: the n verified items (dashboard values, facts, X-Ray issues) that best match the question,
     each cited. Nothing is generated, so nothing can be made up."""
     query = question + " " + " ".join(h.get("text", "") for h in history[-2:] if h.get("role") == "user")
-    top = rank(_key_items() + _items(), query, n, retrieval_method())
+    method = retrieval_method()
+    with telemetry.span("chat retrieve", {"retrieval.method": method, "retrieval.k": n, "chat.extractive": True}):
+        top = rank(_key_items() + _items(), query, n, method)
     if not top:
         return {"answer": "I couldn't find that in the verified case file.", "citations": [], "extractive": True}
     lines = [f"- {it['text'][:240]} [{i}]" for i, it in enumerate(top, 1)]
