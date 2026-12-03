@@ -233,7 +233,8 @@ their latency.
 - **Rate limits** per client address, for the routes that spend model calls, CPU or password attempts: chat 10 per
   minute and 200 per day, voice 5 per minute and 60 per day, sync 3 per 10 minutes, sign-in and sign-up 10 per 5
   minutes, MCP 60 per minute and 2,000 per day. A refusal is HTTP 429 with `Retry-After`. Behind a proxy that appends the client address to
-  `X-Forwarded-For`, set `TRUST_PROXY=1`. `RATE_LIMITS=0` turns them off.
+  `X-Forwarded-For`, set `TRUST_PROXY=1` (on by default on Render, so visitors don't share the proxy's limits).
+  `RATE_LIMITS=0` turns them off.
 
 Measured on the demo case (16 GB Apple M4, no model): a whole sync takes 1.1 s once OCR is cached; a chat question
 7.7 ms median and 10.9 ms p95; opening the dashboard 4 ms.

@@ -1,8 +1,9 @@
 """Per-client rate limits for the endpoints that spend LLM calls, CPU time or password attempts.
 
 Sliding windows kept in memory (one process). The client is the connecting address; behind a proxy that appends
-the real address to X-Forwarded-For (Render does), set TRUST_PROXY=1 to use the last entry. RATE_LIMITS=0 turns
-limits off.
+the real address to X-Forwarded-For, set TRUST_PROXY=1 to use the last entry. On Render (which sets RENDER=true and
+whose proxy appends it) that is the default, or every visitor would share the proxy's limits; TRUST_PROXY=0 turns it
+off. RATE_LIMITS=0 turns limits off.
 """
 from __future__ import annotations
 
@@ -38,8 +39,12 @@ def enabled() -> bool:
     return env("RATE_LIMITS", "1") != "0"
 
 
+def trust_proxy() -> bool:
+    return env("TRUST_PROXY") == "1" or (env("TRUST_PROXY") == "" and env("RENDER") == "true")
+
+
 def client_of(request: Request) -> str:
-    if env("TRUST_PROXY") == "1":
+    if trust_proxy():
         fwd = request.headers.get("x-forwarded-for", "")
         if fwd.strip():
             return fwd.split(",")[-1].strip()

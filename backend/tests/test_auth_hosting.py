@@ -141,3 +141,16 @@ def test_proxy_address_is_used_only_when_trusted(monkeypatch):
     assert ratelimit.client_of(req) == "10.0.0.1"
     monkeypatch.setenv("TRUST_PROXY", "1")
     assert ratelimit.client_of(req) == "203.0.113.9"  # the proxy's own entry, not one the client wrote
+
+
+def test_on_render_visitors_are_told_apart_by_default(monkeypatch):
+    from starlette.requests import Request
+
+    from app import ratelimit
+
+    req = Request({"type": "http", "headers": [(b"x-forwarded-for", b"203.0.113.9")], "client": ("10.0.0.1", 1)})
+    monkeypatch.delenv("TRUST_PROXY", raising=False)
+    monkeypatch.setenv("RENDER", "true")
+    assert ratelimit.client_of(req) == "203.0.113.9"  # not one shared bucket for everyone behind Render's proxy
+    monkeypatch.setenv("TRUST_PROXY", "0")
+    assert ratelimit.client_of(req) == "10.0.0.1"

@@ -80,6 +80,7 @@ def report() -> dict[str, Any]:
         "llm": {"providers": available_providers(), "replay_only": replay_only()},
         "retrieval": {"method": chat.retrieval_method(), "embedding_model": embed.MODEL_ID if embed.available() else None},
         "rate_limits": {"enabled": ratelimit.enabled(),
+                        "client": "last X-Forwarded-For entry" if ratelimit.trust_proxy() else "connection address",
                         "rules": {name: [{"max": n, "per_s": w} for n, w in limits] for name, _, limits in ratelimit.RULES},
                         "blocked": dict(ratelimit.blocked)},
         "latency": _group(telemetry.window.snapshot()),
