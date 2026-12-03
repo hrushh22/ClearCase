@@ -30,11 +30,11 @@ page.on("console", (m) => {
   if (m.type() === "error" && (LIVE || !/ERR_CONNECTION_REFUSED|Failed to fetch/.test(m.text()))) problems.push(`${current}: console: ${m.text().slice(0, 200)}`);
 });
 page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) problems.push(`${current}: ${r.status()} ${r.url()}`); });
-let pending = 0;  // API requests in flight
+const inflight = new Set();  // API requests not yet answered
 const isApi = (r) => r.url().includes("/api/");
-page.on("request", (r) => isApi(r) && pending++);
-page.on("requestfinished", (r) => isApi(r) && pending--);
-page.on("requestfailed", (r) => isApi(r) && pending--);
+page.on("request", (r) => isApi(r) && inflight.add(r));
+page.on("requestfinished", (r) => inflight.delete(r));
+page.on("requestfailed", (r) => inflight.delete(r));
 
 // on GitHub Actions, failures also become annotations on the run page
 const annotate = (msg) => process.env.GITHUB_ACTIONS && console.log(`::error title=Browser check::${msg.replace(/%/g, "%25").replace(/\r?\n/g, " ")}`);
@@ -61,11 +61,12 @@ async function until(ok, what, ms = 8000) {
   for (const end = Date.now() + ms; Date.now() < end; await page.waitForTimeout(150)) if (await ok()) return;
   throw new Error(what);
 }
-/** Waits until the page has had no API request in flight for half a second. */
+/** Waits until the page has had no API request in flight for half a second (a free host can be slow). */
 async function settled() {
   let quietSince = 0;
-  await until(async () => (pending ? (quietSince = 0) : (quietSince ||= Date.now())) && Date.now() - quietSince >= 500,
-    "API requests still running", 15000);
+  const waiting = () => [...inflight].map((r) => `${r.method()} ${new URL(r.url()).pathname}`).join(", ");
+  await until(async () => (inflight.size ? (quietSince = 0) : (quietSince ||= Date.now())) && Date.now() - quietSince >= 500,
+    "API requests still running", 45000).catch(() => { throw new Error(`API requests still running: ${waiting()}`); });
 }
 
 const openAssistant = async () => { if (!(await dialog().count())) await page.getByLabel("Open the case assistant").click(); };
