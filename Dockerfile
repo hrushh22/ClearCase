@@ -23,6 +23,9 @@ COPY --chown=user scripts scripts
 COPY --chown=user --from=web /web/dist frontend/dist
 RUN mkdir -p /app/backend/data && chown -R user /app
 USER user
+# the commit shown on /status and attached to traces (Render sets RENDER_GIT_COMMIT itself)
+ARG GIT_COMMIT=
+ENV GIT_COMMIT=${GIT_COMMIT}
 # Secrets (Clio, Groq, FIRM_SIGNING_KEY_PEM, HF_TOKEN, PERSIST_DATASET...) come from the host's settings.
 ENV CLIO_SOURCE=live \
     DATABASE_URL=sqlite:///./backend/data/clearcase.db \

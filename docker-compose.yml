@@ -3,7 +3,10 @@
 # Optional: copy .env.example to .env for LLM keys or a Clio connection (CLIO_SOURCE=live).
 services:
   clearcase:
-    build: .
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
     image: clearcase:local
     ports:
       - "127.0.0.1:8000:7860"
