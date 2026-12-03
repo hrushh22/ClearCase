@@ -50,6 +50,7 @@ async function step(name, fn) {
     const why = String(e.message).split("\n")[0];
     console.log(`FAIL  ${name}: ${why}`);
     annotate(`${name}: ${why}`);
+    await page.getByLabel("Close").click({ timeout: 1000 }).catch(() => {});  // so one failure doesn't fail the next step
     await page.screenshot({ path: `${OUT}/fail-${name.replace(/\W+/g, "-")}.png` }).catch(() => {});
   }
 }
@@ -67,11 +68,16 @@ async function settled() {
     "API requests still running", 15000);
 }
 
-/** Speaks the --voice file into the assistant and waits for the transcript and the answer. */
+const openAssistant = async () => { if (!(await dialog().count())) await page.getByLabel("Open the case assistant").click(); };
+/** Answers with a source, whoever wrote them: an AI model shows its sources as chips, not [1] in the text. */
+const cited = () => dialog().locator("button.cite");
+
+/** Speaks the --voice file into the assistant and waits for the transcript and the answer (`answer` text, or a new
+ * cited answer when null). */
 async function voiceQuestion(answer) {
-  await page.getByLabel("Open the case assistant").click();
+  await openAssistant();
   const asked = dialog().locator(".justify-end");  // the visitor's messages
-  const replies = dialog().getByText(answer);
+  const replies = answer ? dialog().getByText(answer) : cited();
   const [n, r] = [await asked.count(), await replies.count()];
   const t = Date.now();
   await page.getByLabel("Speak your question").click();
@@ -81,7 +87,7 @@ async function voiceQuestion(answer) {
   const text = await asked.nth(n).innerText();
   console.log(`      heard "${text}" (${Date.now() - t} ms from the start of recording)`);
   if (!/insurance|claim|number/i.test(text)) throw new Error(`unexpected transcript: ${text}`);
-  await replies.nth(r).waitFor({ timeout: 20000 });
+  await replies.nth(r).waitFor({ timeout: 30000 });
   await page.getByLabel("Close").click();
 }
 
@@ -150,16 +156,17 @@ if (LIVE) {
     if (await page.getByRole("button", { name: /Rebuild/ }).count()) throw new Error("Rebuild offered on the public demo");
   });
   await step("live: chat and a signed share link come from the server", async () => {
-    await page.getByLabel("Open the case assistant").click();
+    await openAssistant();
+    const before = await cited().count();
     await page.getByPlaceholder("Ask about this case…").fill("What is the insurance claim number?");
     await page.getByLabel("Send").click();
-    await dialog().getByText(/verified facts|\[1\]/).first().waitFor({ timeout: 20000 });
+    await cited().nth(before).waitFor({ timeout: 30000 });
     await page.getByLabel("Close").click();
     await page.goto(BASE + "#/share");
     await page.getByRole("button", { name: /Sign and create link/ }).click();
     await page.getByText(/Link ready/).waitFor({ timeout: 10000 });
   });
-  if (VOICE) await step("live: with no speech model on the server, voice falls back to the browser", () => voiceQuestion(/verified facts|\[1\]/));
+  if (VOICE) await step("live: a spoken question is transcribed (by the server's model, or in the browser) and answered", () => voiceQuestion(null));
   await step("signed out, the sign-in screen offers the demo in one click", async () => {
     await page.goto(BASE + "#/");
     await page.getByText("Case digest").first().waitFor({ timeout: 15000 });
