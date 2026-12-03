@@ -106,7 +106,7 @@ export const api = {
   demoLogin: () => live<any>("/api/demo/login", { method: "POST" }),
   login: (email: string, password: string) => req<any>("/api/login", { method: "POST", body: JSON.stringify({ email, password }) }),
   signup: (email: string, password: string) => req<any>("/api/signup", { method: "POST", body: JSON.stringify({ email, password }) }),
-  logout: () => req<any>("/api/logout", { method: "POST" }),
+  logout: (token: string) => req<any>("/api/logout", { method: "POST", headers: { Authorization: `Bearer ${token}` } }),
   me: () => req<{ email: string | null }>("/api/me"),
   status: () => req<any>("/api/status"),
   sync: (force = false) => req<any>(`/api/sync?force=${force}`, { method: "POST" }),

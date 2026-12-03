@@ -23,17 +23,24 @@ const browser = await chromium.launch({ executablePath: CHROME, headless: true,
 const page = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
 const problems = [];
 let failed = 0;
-page.on("pageerror", (e) => problems.push(`page error: ${e.message.slice(0, 200)}`));
+let current = "opening";  // the step running, for error reports
+page.on("pageerror", (e) => problems.push(`${current}: page error: ${e.message.slice(0, 200)}`));
 page.on("console", (m) => {
   // without --live there is no server: the static demo's wake-up ping is expected to fail
-  if (m.type() === "error" && (LIVE || !/ERR_CONNECTION_REFUSED|Failed to fetch/.test(m.text()))) problems.push(`console: ${m.text().slice(0, 200)}`);
+  if (m.type() === "error" && (LIVE || !/ERR_CONNECTION_REFUSED|Failed to fetch/.test(m.text()))) problems.push(`${current}: console: ${m.text().slice(0, 200)}`);
 });
-page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) problems.push(`${r.status()} ${r.url()}`); });
+page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) problems.push(`${current}: ${r.status()} ${r.url()}`); });
+let pending = 0;  // API requests in flight
+const isApi = (r) => r.url().includes("/api/");
+page.on("request", (r) => isApi(r) && pending++);
+page.on("requestfinished", (r) => isApi(r) && pending--);
+page.on("requestfailed", (r) => isApi(r) && pending--);
 
 // on GitHub Actions, failures also become annotations on the run page
 const annotate = (msg) => process.env.GITHUB_ACTIONS && console.log(`::error title=Browser check::${msg.replace(/%/g, "%25").replace(/\r?\n/g, " ")}`);
 
 async function step(name, fn) {
+  current = name;
   const t = Date.now();
   try {
     await fn();
@@ -52,6 +59,12 @@ const dialog = () => page.getByRole("dialog");
 async function until(ok, what, ms = 8000) {
   for (const end = Date.now() + ms; Date.now() < end; await page.waitForTimeout(150)) if (await ok()) return;
   throw new Error(what);
+}
+/** Waits until the page has had no API request in flight for half a second. */
+async function settled() {
+  let quietSince = 0;
+  await until(async () => (pending ? (quietSince = 0) : (quietSince ||= Date.now())) && Date.now() - quietSince >= 500,
+    "API requests still running", 15000);
 }
 
 /** Speaks the --voice file into the assistant and waits for the transcript and the answer. */
@@ -148,6 +161,8 @@ if (LIVE) {
   if (VOICE) await step("live: with no speech model on the server, voice falls back to the browser", () => voiceQuestion(/verified facts|\[1\]/));
   await step("signed out, the sign-in screen offers the demo in one click", async () => {
     await page.goto(BASE + "#/");
+    await page.getByText("Case digest").first().waitFor({ timeout: 15000 });
+    await settled();  // a request still loading when the session ends would rightly get 401
     await page.getByRole("button", { name: /Sign out/ }).click();
     await page.getByRole("button", { name: /Open the demo case/ }).click();
     await page.getByText("Case digest").first().waitFor({ timeout: 15000 });

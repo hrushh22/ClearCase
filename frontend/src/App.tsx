@@ -139,7 +139,10 @@ function Gate() {
   if (state === "checking") return <div className="w-full px-3 sm:px-5 lg:px-8 2xl:px-12 py-6"><PageSkeleton /></div>;
   if (state === "login") return <Login onDone={() => setState("ok")} demo={demo} />;
   const signOut = () => {
-    api.logout().catch(() => {}).finally(() => { session.set(null); window.location.hash = "#/"; setState("login"); });
+    // leave the dashboard first, so nothing it loads afterwards goes out with the ending session
+    const token = session.get();
+    session.set(null); window.location.hash = "#/"; setState("login");
+    if (token) api.logout(token).catch(() => {});
   };
   return <Attorney onSignOut={gate ? signOut : undefined} />;
 }
