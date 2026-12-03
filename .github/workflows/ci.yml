@@ -87,14 +87,41 @@ jobs:
           "
       - name: The public status page reports this build, the sync stages and hybrid retrieval
         run: |
-          curl -fsS http://127.0.0.1:8000/api/health/details | python3 -c "
-          import json, sys
-          s = json.load(sys.stdin)
+          # the digest is readable before the last stages (X-Ray, chat index) finish: wait for the whole sync
+          for i in $(seq 1 60); do
+            curl -fsS http://127.0.0.1:8000/api/health/details -o status.json \
+              && python3 -c "import json, sys; sys.exit(0 if 'pipeline sync' in json.load(open('status.json'))['latency']['pipeline'] else 1)" \
+              && break
+            sleep 3
+          done
+          python3 -c "
+          import json
+          s = json.load(open('status.json'))
+          print(json.dumps({k: s[k] for k in ('commit', 'data', 'retrieval', 'memory')}, indent=1))
+          print(sorted(s['latency']['pipeline']))
           assert s['commit'] == '${{ github.sha }}'[:7], s['commit']
           assert s['retrieval'] == {'method': 'hybrid', 'embedding_model': 'BAAI/bge-small-en-v1.5'}, s['retrieval']
-          stages = s['latency']['pipeline']
-          assert {'pipeline sync', 'pipeline ingest', 'pipeline index'} <= set(stages), sorted(stages)
-          print('commit', s['commit'], '| memory', s['memory'], '| sync', stages['pipeline sync']['last_ms'], 'ms')
+          assert {'pipeline sync', 'pipeline ingest', 'pipeline index'} <= set(s['latency']['pipeline'])
+          "
+      - name: MCP over HTTP lists the read-only tools, returns cited results and refuses foreign hosts
+        run: |
+          mcp() { curl -fsS http://127.0.0.1:8000/mcp -H 'Content-Type: application/json' \
+            -H 'Accept: application/json, text/event-stream' -H 'MCP-Protocol-Version: 2025-06-18' "$@"; }
+          mcp -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}' -o tools.json
+          mcp -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"search_case","arguments":{"query":"settlement offer","limit":3}}}' -o search.json
+          code=$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/mcp -H 'Host: attacker.example' \
+            -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":3,"method":"tools/list"}')
+          test "$code" = 421
+          python3 -c "
+          import json
+          tools = json.load(open('tools.json'))['result']['tools']
+          assert {t['name'] for t in tools} == {'case_overview', 'search_case', 'ask_case', 'list_issues', 'case_timeline', 'read_source', 'settlement_waterfall'}
+          assert all(t['annotations']['readOnlyHint'] and not t['annotations']['destructiveHint'] for t in tools)
+          r = json.load(open('search.json'))['result']
+          assert not r.get('isError') and r['structuredContent']['method'] == 'hybrid', r
+          for hit in r['structuredContent']['results']:
+              assert hit['source']['source_id'] and hit['source']['quote'], hit
+              print(hit['source']['source_type'], hit['source']['source_id'], '|', hit['text'][:90])
           "
       - name: Logs on failure
         if: failure()
