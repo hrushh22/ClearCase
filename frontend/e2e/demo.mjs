@@ -30,6 +30,9 @@ page.on("console", (m) => {
 });
 page.on("response", (r) => { if (r.status() >= 400 && !r.url().includes("/api/")) problems.push(`${r.status()} ${r.url()}`); });
 
+// on GitHub Actions, failures also become annotations on the run page
+const annotate = (msg) => process.env.GITHUB_ACTIONS && console.log(`::error title=Browser check::${msg.replace(/%/g, "%25").replace(/\r?\n/g, " ")}`);
+
 async function step(name, fn) {
   const t = Date.now();
   try {
@@ -37,11 +40,19 @@ async function step(name, fn) {
     console.log(`ok    ${name} (${Date.now() - t} ms)`);
   } catch (e) {
     failed++;
-    console.log(`FAIL  ${name}: ${String(e.message).split("\n")[0]}`);
+    const why = String(e.message).split("\n")[0];
+    console.log(`FAIL  ${name}: ${why}`);
+    annotate(`${name}: ${why}`);
     await page.screenshot({ path: `${OUT}/fail-${name.replace(/\W+/g, "-")}.png` }).catch(() => {});
   }
 }
 const dialog = () => page.getByRole("dialog");
+
+/** Waits until `ok()` is true (slow CI machines), else fails with `what`. */
+async function until(ok, what, ms = 8000) {
+  for (const end = Date.now() + ms; Date.now() < end; await page.waitForTimeout(150)) if (await ok()) return;
+  throw new Error(what);
+}
 
 /** Speaks the --voice file into the assistant and waits for the transcript and the answer. */
 async function voiceQuestion(answer) {
@@ -86,18 +97,18 @@ if (VOICE) await step("a spoken question is transcribed in the browser and answe
 await step("the waterfall recomputes in the browser; saving needs the live server", async () => {
   await page.getByRole("tab", { name: /money/i }).click();
   const net = () => page.getByText("Client net").first().locator("xpath=..").innerText();
+  await until(async () => /\$\d/.test(await net()), "no client net shown");
   const before = await net();
   await page.locator('input[type="range"]').first().fill("150000");
-  await page.waitForTimeout(400);
-  if ((await net()) === before) throw new Error("client net did not change");
+  await until(async () => (await net()) !== before, "client net did not change");
   await page.getByRole("button", { name: "Save scenario" }).click();
   await page.getByText(/needs the live server/).waitFor({ timeout: 4000 });
 });
 await step("a scanned PDF opens at the cited page", async () => {
   await page.getByRole("button", { name: "Dig deep" }).click();
   await page.getByRole("button", { name: /Open source: Document/ }).first().click();
-  await page.locator("canvas").first().waitFor({ timeout: 10000 });
-  await page.getByText(/Highlighted on page \d+/).waitFor({ timeout: 10000 });
+  await page.locator("canvas").first().waitFor({ timeout: 20000 });
+  await page.getByText(/Highlighted on page \d+/).waitFor({ timeout: 20000 });
   await page.waitForTimeout(600);
   await page.screenshot({ path: `${OUT}/pdf.png` });
   await page.keyboard.press("Escape");
@@ -148,6 +159,6 @@ if (LIVE) {
 }
 
 await browser.close();
-for (const p of new Set(problems)) console.log(`ERROR ${p}`);
+for (const p of new Set(problems)) { console.log(`ERROR ${p}`); annotate(p); }
 console.log(failed || problems.length ? `${failed} failed step(s), ${problems.length} browser error(s)` : "all steps passed, no browser errors");
 process.exit(failed || problems.length ? 1 : 0);
