@@ -137,8 +137,8 @@ export default function Waterfall({ d }: { d: any }) {
       <div className="mt-4 overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="text-left text-xs uppercase tracking-wide text-slate-500">
-            <tr><th className="py-1">Order</th><th>Lien / bill</th><th className="text-right">Billed</th><th className="w-56">Negotiate down</th>
-              <th className="text-right">Pay</th><th>At this gross</th><th>Source</th></tr>
+            <tr><th className="py-1">Order</th><th>Lien / bill</th><th className="text-right">Billed</th><th className="w-56 px-2">Negotiate down</th>
+              <th className="text-right">Pay</th><th className="pl-3">At this gross</th><th>Source</th></tr>
           </thead>
           <tbody className="divide-y">
             {liens.map((l, i) => {

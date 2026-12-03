@@ -10,6 +10,8 @@
 **Try it:** [hrushh22.github.io/ClearCase](https://hrushh22.github.io/ClearCase/) opens a fictional case at once, at any hour,
 with no sign-up ([how](#the-always-on-demo)). Nothing in the demo is real.
 
+![ClearCase demo: the case digest, a cited scan opened at the highlighted quote, the settlement waterfall, the case assistant, Case X-Ray with time travel, and a provider link whose signatures are checked in the browser](docs/demo.gif)
+
 ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns about 200 records and 660 pages of documents (most of them scans) into one dashboard an attorney can absorb in about 90 seconds. Every number, date and sentence on screen opens the note, email, task or exact PDF page it came from, with the supporting text highlighted, including inside scans.
 
 ## What you see
@@ -60,14 +62,17 @@ ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns a
 
 ## How it works
 
-```
-Clio API (GET only) → INGEST → own SQLite DB (raw records, sources, documents, pages)
-   → DOCUMENT AGENT     PDF text layer, or local OCR (RapidOCR) with boxes for scans; cached by SHA-256
-   → EXTRACTION AGENT   structured Clio fields → facts in code; notes, emails, pages → facts via Mistral
-   → VERIFIER           quote must be in the cited source (code) + "does it support the claim?" (Groq)
-   → KPI · STAGE · TIMELINE · PRIORITY · INJURIES (LLM reads, code sums) · ATTENTION · CONTACT (code)
-   → DIGEST CACHE       keyed by a content hash of every Clio record and document
-   → SHARE-POLICY → attorney review → SIGNER → provider link
+```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 520}}}%%
+flowchart TD
+  clio["Clio API (GET only)"] --> ingest["Ingest into its own SQLite DB<br/>raw records, sources, documents, pages"]
+  ingest --> docs["Document agent<br/>PDF text layer, or local OCR (RapidOCR) with boxes for scans; cached by SHA-256"]
+  docs --> extract["Extraction agent<br/>structured Clio fields → facts in code; notes, emails, pages → facts via Mistral"]
+  extract --> verify["Verifier<br/>quote must be in the cited source (code) + does it support the claim? (Groq)"]
+  verify --> agents["KPI · stage · timeline · priority · injuries (LLM reads, code sums) · attention · contact (code)"]
+  agents --> cache["Digest cache<br/>keyed by a content hash of every Clio record and document"]
+  cache --> views["Dashboard · Case X-Ray · case assistant · MCP tools"]
+  cache --> share["Share-policy agent → attorney review → Ed25519 signer → provider link"]
 ```
 
 - **Read-only Clio, enforced twice.** All Clio traffic goes through [`ClioReadClient`](backend/app/clio_client.py), which only exposes `get()`. A transport hook also refuses any non-GET request, even one that bypasses the client. Both are covered by [tests](backend/tests/test_clio_readonly.py).
@@ -119,7 +124,7 @@ Or build the frontend once (`npm run build`) and open http://localhost:8000; the
 
 The first sync OCRs about 520 scanned pages locally (roughly 5 to 10 s per page on a laptop CPU). That happens once: results are cached by file hash. To pre-warm the cache: `python scripts/ocr_documents.py`.
 
-**Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio". The demo and judging run on `CLIO_SOURCE=live`.
+**Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio".
 
 **Fictional demo case.** `CLIO_SOURCE=fixture` reads a generated case from `backend/cases/<FIXTURE_CASE>/` (default `demo`)
 instead of Clio. Its PDFs are rendered on first use. The UI labels this "fictional demo case".
@@ -161,10 +166,15 @@ use reserved example domains. Details: [docs/SYNTHETIC_CASES.md](docs/SYNTHETIC_
 ## Evaluation
 
 The full pipeline is scored against the gold answers of the generated cases. Rules are tuned on `dev`; `holdout`
-was generated after the last change and scored once. Heuristic mode (no LLM), holdout, real OCR: 100% of the
-explicitly stated planted issues found (28/28), 0 unplanned findings, 94% of key facts extracted with an exact source
-quote, and stage, incident date and every money figure exact. The hardest planted issue (a denied prior injury that
-only an old faxed record contradicts) was found in 1 of 3 holdout cases, and 3 of 3 with perfect OCR.
+was generated after the last change and scored once.
+
+| Holdout, heuristic mode (no LLM), real OCR | Result |
+|---|---|
+| Explicitly stated planted issues found | 100% (28/28) |
+| Unplanned findings | 0 |
+| Key facts extracted with an exact source quote | 94% |
+| Stage, incident date, every money figure | exact |
+| Hardest issue: a denied prior injury that only an old faxed record contradicts | 1 of 3 cases (3 of 3 with perfect OCR) |
 
 What the evaluation changed: stage accuracy 67% → 100% and lien accuracy 67% → 100% on test (rule fixes), and OCR
 character error on office scans 2.2% → 0.1% (a misbehaving line-angle classifier turned off). CI re-runs the
@@ -281,7 +291,8 @@ So it has two halves:
   (`python -m app.prebuilt`, including the OCR) and installs it on first start, so a cold server serves it at once
   and never runs OCR. `PUBLIC_DEMO=1` (honoured only with `CLIO_SOURCE=fixture`) adds one-click sign-in as a shared
   demo attorney, opens the MCP endpoint, and turns off rebuilds and provider emails. The static demo pings it in the
-  background and offers **Go live** once it answers.
+  background and offers **Go live** once it answers. `render.yaml` deploys it with no settings required (add
+  `GROQ_API_KEY` for AI answers and server-side voice); then set the repository variable `CLEARCASE_API_BASE` to its URL.
 
 Every push runs the static demo in a fresh Chrome against a public-demo server (`frontend/e2e/demo.mjs`, including a
 spoken question through a fake microphone). `.github/workflows/health.yml` checks both halves every six hours from
@@ -293,6 +304,12 @@ outside (`scripts/check_deploy.py`), records how long the server took to wake, a
 - Fee %, lien reductions and payment order are not in the data, so they are adjustable assumptions. Provider bills may overlap with amounts already paid by no-fault or Medicaid; the waterfall lets the attorney untick lines.
 - OCR on low-quality scans can miss text. When the exact quote cannot be located, the viewer opens the right page without a box and says so.
 - See [NOTES_FOR_JUDGES.md](docs/hackathon/NOTES_FOR_JUDGES.md) and [DATA_NOTES.md](docs/hackathon/DATA_NOTES.md).
+
+## Roadmap
+
+- Range proofs ("coverage ≥ your bill") and Merkle inclusion proofs for provider claims, on top of today's signatures.
+- More than one matter per deployment (today one, chosen by `CLIO_MATTER_QUERY`).
+- Published evaluation rows for the hosted and local model configurations (the numbers above are heuristic mode).
 
 ## Where data lives
 
@@ -313,7 +330,8 @@ backend/tests/      read-only guard, waterfall, verifier, signing, chat, X-Ray, 
 frontend/src/       pages (Dashboard, ShareBuilder, ProviderPortal) and components (Snapshot, KpiCards,
                     Waterfall, Tracker, Timeline with time travel, Top10, Attention, ChangesFeed, Injuries,
                     Heatmap, DigDeep, SourceViewer with pdf.js highlight overlay, ProviderView)
-scripts/            sync.py, run_digest.py, ocr_documents.py
+frontend/e2e/       demo.mjs (the browser check CI runs on the demo)
+scripts/            sync.py, run_digest.py, ocr_documents.py, deploy_space.py, check_deploy.py (outside health check)
 ```
 
 ## License
