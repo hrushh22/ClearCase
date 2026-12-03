@@ -10,7 +10,7 @@ type Report = {
   llm: { providers: string[]; replay_only: boolean };
   retrieval: { method: string; embedding_model: string | null };
   rate_limits: { enabled: boolean; rules: Record<string, { max: number; per_s: number }[]>; blocked: Record<string, number> };
-  latency: Record<"http" | "pipeline" | "llm" | "other", Record<string, Stat>>;
+  latency: Record<"http" | "pipeline" | "llm" | "mcp" | "other", Record<string, Stat>>;
   memory: { rss_mb: number | null; peak_rss_mb: number | null };
   tracing: { exporter: string; window_per_span: number };
 };
@@ -30,6 +30,8 @@ function Tile({ label, value, note }: { label: string; value: string; note?: str
 // pipeline stages in the order they run; the whole sync last
 const STAGE_ORDER = ["fetch", "ingest", "extract", "verify", "digest", "share-refresh", "xray", "index", "backup", "sync"];
 const stageRank = (n: string) => { const i = STAGE_ORDER.indexOf(n.replace(/^pipeline /, "")); return i < 0 ? STAGE_ORDER.length - 1 : i; };
+// tool calls first, then protocol messages (initialize, tools/list...)
+const mcpRank = (n: string) => (n.startsWith("tools/call ") ? 0 : 1);
 
 function Timings({ title, rows, strip, empty, order }: {
   title: string; rows: Record<string, Stat>; strip?: string; empty: string; order?: (name: string) => number;
@@ -121,6 +123,8 @@ export default function StatusPage() {
             <Timings title="Pipeline stages" rows={r.latency.pipeline} strip="pipeline " order={stageRank} empty="No sync since the server started." />
             <Timings title="Language-model calls" rows={r.latency.llm} strip="llm " empty="No model calls since the server started." />
             <Timings title="Retrieval and OCR" rows={r.latency.other} empty="Nothing yet." />
+            <Timings title="MCP requests" rows={r.latency.mcp ?? {}} strip="tools/call " order={mcpRank}
+                     empty="No MCP requests since the server started." />
           </div>
 
           <div className="grid gap-4 lg:grid-cols-2">
