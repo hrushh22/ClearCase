@@ -160,6 +160,29 @@ character error on office scans 2.2% → 0.1% (a misbehaving line-angle classifi
 evaluation on all 19 cases on every push and fails below the thresholds in `backend/evals/gates.json`. Method, full
 table and known limits: [docs/EVAL.md](docs/EVAL.md).
 
+Chat retrieval: hybrid search (word overlap fused with bge-small embeddings) puts the answer in the chat's context for
+94% of paraphrased holdout questions, up from 88% with word overlap, while sending 26 items instead of 34. With no
+model connected, chat still answers with the 3 best-matching verified facts, cited. Provider leakage: 1,760
+adversarial prompts against 88 provider links, with a model that repeats everything it was shown, found no
+privileged text on any link the attorney didn't explicitly confirm.
+
+## Status page, tracing and rate limits
+
+- **`/#/status`** (public, no sign-in) shows whether the server is up, the build commit, the data source, the digest's
+  age, which models are connected, the retrieval method, p50/p95 latency per API route, pipeline stage and model
+  provider, rate-limit refusals and memory. Its JSON is `GET /api/health/details`. Nothing about the case is on it.
+- **OpenTelemetry traces**: one span per API request (named by route template, never the URL, since links and
+  tokens travel in paths), per pipeline stage, per OCR'd page, per model call (with token counts) and per retrieval.
+  Spans stay in memory for `/status`; `OTEL_TRACES_EXPORTER=otlp` and `OTEL_EXPORTER_OTLP_ENDPOINT=...` send them to
+  any OTLP collector (Jaeger, Grafana Tempo...), `=console` prints them.
+- **Rate limits** per client address, for the routes that spend model calls, CPU or password attempts: chat 10 per
+  minute and 200 per day, voice 5 per minute and 60 per day, sync 3 per 10 minutes, sign-in and sign-up 10 per 5
+  minutes. A refusal is HTTP 429 with `Retry-After`. Behind a proxy that appends the client address to
+  `X-Forwarded-For`, set `TRUST_PROXY=1`. `RATE_LIMITS=0` turns them off.
+
+Measured on the demo case (16 GB Apple M4, no model): a whole sync takes 1.1 s once OCR is cached; a chat question
+7.7 ms median and 10.9 ms p95; opening the dashboard 4 ms.
+
 ## Host it (GitHub Pages + Hugging Face Space)
 
 GitHub Pages serves only static files, so the frontend goes on Pages and the Python backend runs on a free
@@ -204,7 +227,9 @@ Clio is input only. Everything ClearCase stores lives in its own SQLite file (`c
 ```
 backend/app/        main.py (API), clio_client.py (GET-only), clio_auth.py, source.py (live + mirror),
                     ingest.py, documents.py (OCR + highlight locator), llm.py (routing, failover, cache),
-                    digest.py (pipeline + cache), waterfall.py, signing.py, sharing.py
+                    digest.py (pipeline + cache), chat.py + embed.py (retrieval), waterfall.py, signing.py,
+                    sharing.py, ratelimit.py, telemetry.py (OpenTelemetry), health.py (/status)
+backend/evals/      evaluation runner, verifier benchmark, retrieval benchmark, leakage suite (docs/EVAL.md)
 backend/app/agents/ extraction, verifier, kpi, stage, priority, timeline (+ injuries), share_policy, code_agents
 backend/app/xray/   Case X-Ray: common, contradictions, gaps, evidence_quality (+ injury map), graph, stress_test, service, routes
 backend/tests/      read-only guard, waterfall, verifier, signing
