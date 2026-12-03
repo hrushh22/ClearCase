@@ -7,7 +7,7 @@ from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, compute
 
 
 def ordered_liens(d: dict, settings: dict) -> list[Lien]:
-    base = {l["name"]: l for l in d["waterfall"]["liens"]}
+    base = {lien["name"]: lien for lien in d["waterfall"]["liens"]}
     order = [n for n in settings.get("order", []) if n in base] + [n for n in base if n not in settings.get("order", [])]
     per = settings.get("liens", {})
     return [Lien(name=n, amount=base[n]["amount"], kind=base[n]["kind"], reduction=float(per.get(n, {}).get("reduction", 0)),

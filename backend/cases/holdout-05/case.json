@@ -1,0 +1,2332 @@
+{
+ "case_id": "holdout-05",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-holdout-05",
+   "display_number": "84622-Ekwueme",
+   "description": "Luca Ekwueme v. Ardent Fitness Club - premises injury 2025-07-15",
+   "status": "Open",
+   "open_date": "2025-07-23",
+   "close_date": null,
+   "statute_of_limitations": "2027-07-15",
+   "stage": "Negotiation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Luca Ekwueme"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-07-15"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Ardent Fitness Club, 2175 Seaview Drive, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 300000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$1,000,000 per occurrence"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Harborline Mutual Insurance"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "HM-79-819837"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Verdant Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Premises liability: wet floor with no warning sign; store disputes notice"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 30632.19
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 3720.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Luca Ekwueme",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "luca.ekwueme@example.net",
+    "phone": "(555) 0104-8746",
+    "address": "4145 Wexford Road, Port Calder, CA 94390",
+    "date_of_birth": "1991-05-27",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Ardent Fitness Club",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0134-4146",
+    "address": "Ardent Fitness Club, 2175 Seaview Drive, Port Calder, CA",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (property owner)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Nikhil Castell",
+    "type": "Person",
+    "title": null,
+    "company": "Ardent Fitness Club",
+    "email": null,
+    "phone": "(555) 0102-9926",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Store manager",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Harborline Mutual Insurance",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@harborline.example.com",
+    "phone": "(555) 0108-8794",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Theo Yarborough",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Harborline Mutual Insurance",
+    "email": "tyarborough@harborline.example.com",
+    "phone": "(555) 0137-5785",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Brightmoor Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@brightmoor.example.org",
+    "phone": "(555) 0135-9138",
+    "address": "379 Linden Street, Port Calder, CA 94374",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Wrenfield Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0122-1136",
+    "address": "3454 Juniper Court, Port Calder, CA 94042",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Marcus Ishikawa",
+    "type": "Person",
+    "title": "MD",
+    "company": "Wrenfield Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Marlowe Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@marlowe.example.org",
+    "phone": "(555) 0130-9913",
+    "address": "2356 Harbor Avenue, Port Calder, CA 94432",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Copperline Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@copperline.example.org",
+    "phone": "(555) 0124-5093",
+    "address": "3882 Wexford Road, Port Calder, CA 94678",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Verdant Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@verdant.example.org",
+    "phone": "(555) 0105-8979",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Calder Freight Logistics",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0170-7078",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Luca Ekwueme",
+    "detail": "The incident happened on July 15, 2025 at about 6:55 pm at Ardent Fitness Club, 2175 Seaview Drive. Luca slipped on standing water near the produce aisle at Ardent Fitness Club and fell onto his right side. No warning sign was posted. He was seen at Brightmoor Medical Center the same day. Reported injuries: right ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation. Luca denies any prior injuries to his back. He works as a dispatcher at Calder Freight Logistics and has been out of work since the incident. Health coverage is through Verdant Health Plan. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-07-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Ishikawa recommended open reduction and internal fixation surgery of the right ankle at the first visit. Luca underwent the open reduction and internal fixation surgery of the right ankle on 7/22/2025; treatment notes report no complications.",
+    "date": "2025-07-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Brightmoor Medical Center emergency department treated Luca for right ankle bimalleolar fracture.",
+    "date": "2025-07-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Liability investigation",
+    "detail": "Photos from the client show standing water and no warning sign near the produce aisle at Ardent Fitness Club. Ardent Fitness Club provided its incident report and the names of two employees on shift.",
+    "date": "2025-08-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Luca returned to work at Calder Freight Logistics after 3 weeks out of work at $1,240 per week; lost wages total $3,720.00.",
+    "date": "2025-08-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Marlowe Imaging on 8/11/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Ishikawa reviewed the MRI and continued physical therapy.",
+    "date": "2025-08-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Luca continues physical therapy at Copperline Physical Therapy twice a week. He reports lifting at home is still limited.",
+    "date": "2025-08-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Luca continues physical therapy at Copperline Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2025-09-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Ishikawa recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2025-10-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Luca continues physical therapy at Copperline Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2025-10-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Procedure completed",
+    "detail": "Luca underwent the L4-L5 epidural steroid injection at Wrenfield Orthopedic Associates on 11/16/2025 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2025-11-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Luca finished physical therapy at Copperline Physical Therapy and keeps up a home program; he still sees Dr. Ishikawa for follow-up treatment. He reports sleep is still interrupted by pain.",
+    "date": "2025-11-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Luca finished physical therapy at Copperline Physical Therapy and keeps up a home program; he still sees Dr. Ishikawa for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2025-12-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Discharged from care",
+    "detail": "Dr. Ishikawa released Luca from active care with a home exercise program.",
+    "date": "2025-12-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 1/9/2026:\n- Brightmoor Medical Center, emergency care: $4,529.95\n- Wrenfield Orthopedic Associates, 7 visits: $19,725.06\n- Marlowe Imaging, MRI: $1,809.18\n- Copperline Physical Therapy, 25 sessions: $4,568.00",
+    "date": "2026-01-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Demand",
+    "detail": "Demand package served on Harborline Mutual Insurance demanding $480,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-08-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-17",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Luca; he authorized a counter at $408,000.",
+    "date": "2026-10-12",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Luca Ekwueme",
+    "body": "Please be advised this office represents Luca Ekwueme for injuries from the incident of July 15, 2025 involving your insured, Ardent Fitness Club. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-07-24",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Theo Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Luca Ekwueme",
+    "body": "We acknowledge your representation of Luca Ekwueme. This matter is set up under claim number HM-79-819837. Please send medical specials and records when available.",
+    "date": "2025-07-31",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Theo Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Luca Ekwueme",
+    "body": "Please send complete records and an itemized bill for Luca Ekwueme, date of birth 5/27/1991, for all dates of service beginning 7/19/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Wrenfield Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Luca Ekwueme",
+    "body": "Please send complete records and an itemized bill for Luca Ekwueme, date of birth 5/27/1991, for all dates of service beginning 7/15/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Brightmoor Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Luca Ekwueme",
+    "body": "Please send complete records and an itemized bill for Luca Ekwueme, date of birth 5/27/1991, for all dates of service beginning 8/11/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Marlowe Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim HM-79-819837",
+    "body": "Harborline Mutual Insurance confirmed in writing general liability limits of $1,000,000 per occurrence for Ardent Fitness Club. The declarations page is attached.",
+    "date": "2025-08-22",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Theo Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Records request - Luca Ekwueme",
+    "body": "Please send complete records and an itemized bill for Luca Ekwueme, date of birth 5/27/1991, for all dates of service beginning 8/10/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-23",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Copperline Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Luca Ekwueme",
+    "body": "Records for Luca Ekwueme are attached.",
+    "date": "2025-08-26",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Wrenfield Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Luca Ekwueme",
+    "body": "Records for Luca Ekwueme are attached.",
+    "date": "2025-08-31",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Brightmoor Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Luca Ekwueme",
+    "body": "Records for Luca Ekwueme are attached.",
+    "date": "2025-09-20",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Copperline Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Luca Ekwueme",
+    "body": "Records for Luca Ekwueme are attached.",
+    "date": "2025-09-21",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Marlowe Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Luca Ekwueme",
+    "body": "Verdant Health Plan lien asserted at $2,875.38 for claims paid through 9/26/2025. An itemization is attached.",
+    "date": "2025-10-01",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Verdant Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call from Luca",
+    "body": "Luca called with a new cell number; contact record updated.",
+    "date": "2025-10-24",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Luca Ekwueme",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Luca",
+    "body": "Luca sent a photo of his appointment card and asked us to keep it with the file.",
+    "date": "2026-02-07",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Luca Ekwueme",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Luca",
+    "body": "Called Luca to confirm his email address for document delivery.",
+    "date": "2026-05-18",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Luca Ekwueme",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Luca",
+    "body": "Luca asked whether he can post about the case online; advised his not to.",
+    "date": "2026-08-20",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Luca Ekwueme",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim HM-79-819837 - response to demand",
+    "body": "Harborline Mutual Insurance made an initial offer of $97,500 to resolve the claim.",
+    "date": "2026-10-03",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Theo Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim HM-79-819837 - revised offer",
+    "body": "Harborline Mutual Insurance increased its offer to $137,500.",
+    "date": "2026-10-30",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Theo Yarborough",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "EmailCommunication",
+    "subject": "Update for Luca",
+    "body": "Sent Luca a written update on the file and next steps.",
+    "date": "2026-11-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Luca Ekwueme",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-08-25",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-08-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Ekwueme v. Ardent Fitness Club",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-07-15",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Luca Ekwueme - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-07-30",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-07-30",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Brightmoor Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-18",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-18",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Wrenfield Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-03",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-03",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Marlowe Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-31",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-31",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Copperline Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-05",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-05",
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Ishikawa",
+    "description": "",
+    "start_at": "2025-07-19T10:00:00-08:00",
+    "end_at": "2025-07-19T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the right ankle",
+    "description": "",
+    "start_at": "2025-07-22T07:00:00-08:00",
+    "end_at": "2025-07-22T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Copperline Physical Therapy",
+    "description": "",
+    "start_at": "2025-08-10T14:00:00-08:00",
+    "end_at": "2025-08-10T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "L4-L5 epidural steroid injection - Dr. Ishikawa",
+    "description": "",
+    "start_at": "2025-11-16T07:00:00-08:00",
+    "end_at": "2025-11-16T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-5",
+    "summary": "Mediation with Harborline Mutual Insurance",
+    "description": "",
+    "start_at": "2026-12-18T09:00:00-08:00",
+    "end_at": "2026-12-18T10:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-3",
+    "date": "2025-07-31",
+    "total": 635.43,
+    "note": "Wrenfield Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-08-02",
+    "total": 1133.3,
+    "note": "Brightmoor Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-08-09",
+    "total": 3396.65,
+    "note": "Brightmoor Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-08-12",
+    "total": 15740.73,
+    "note": "Wrenfield Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-08-24",
+    "total": 1809.18,
+    "note": "Marlowe Imaging treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-08-30",
+    "total": 32.9,
+    "note": "Records copy fee - Marlowe Imaging"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-09-06",
+    "total": 328.75,
+    "note": "Wrenfield Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-09-16",
+    "total": 1461.76,
+    "note": "Copperline Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-17",
+    "date": "2025-09-20",
+    "total": 59.28,
+    "note": "Records copy fee - Copperline Physical Therapy"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-09-22",
+    "total": 27.26,
+    "note": "Records copy fee - Brightmoor Medical Center"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-09-29",
+    "total": 63.16,
+    "note": "Records copy fee - Wrenfield Orthopedic Associates"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-10-11",
+    "total": 363.45,
+    "note": "Wrenfield Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-10-22",
+    "total": 1461.76,
+    "note": "Copperline Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-7",
+    "date": "2025-10-29",
+    "total": 314.43,
+    "note": "Wrenfield Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-11-27",
+    "total": 1644.48,
+    "note": "Copperline Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-12-08",
+    "total": 1994.04,
+    "note": "Wrenfield Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-01-08",
+    "total": 348.23,
+    "note": "Wrenfield Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Luca Ekwueme",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 5/27/1991",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Calder Freight Logistics",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: dispatcher",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Verdant Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: July 15, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Ardent Fitness Club, 2175 Seaview Drive",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Luca slipped on standing water near the produce aisle at Ardent Fitness Club and fell onto his right side. No",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "warning sign was posted.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? right ankle; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Luca Ekwueme retains Ellery Whitlock Injury Law to pursue claims arising from the incident of July 15,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Brightmoor Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-12T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightmoor Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8671 Mill Pond Road, Port Calder, CA 94215  |  Phone (555) 0144-2806  |  Fax (555) 0135-1492",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 7/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a fall today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Brightmoor Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8671 Mill Pond Road, Port Calder, CA 94215  |  Phone (555) 0144-2806  |  Fax (555) 0135-1492",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 7/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: right ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Brightmoor Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-08-22T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Brightmoor Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7707 Seaview Drive, Port Calder, CA 94938  |  Phone (555) 0135-3202  |  Fax (555) 0164-4426",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    Account: 8179856",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "7/15/2025   emergency department visit   $3,396.65",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "7/15/2025   x-ray imaging   $1,133.30",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "Total charges: $4,529.95",
+       "s": "body",
+       "x": 60.0,
+       "y": 167.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Wrenfield Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-01-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 7/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 130/77, pulse 73, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 7/15/2025. Luca slipped on standing water near the produce aisle at Ardent Fitness Club",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "and fell onto his right side.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 8/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/74, pulse 69, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 9/27/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 123/75, pulse 71, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 10/12/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 116/72, pulse 76, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7846 Quarry Lane, Port Calder, CA 94736  |  Phone (555) 0159-4538  |  Fax (555) 0198-5241",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 12/26/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 130/81, pulse 81, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Wrenfield Orthopedic Associates - Operative Report 7-22-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3133 Calder Boulevard, Port Calder, CA 94636  |  Phone (555) 0125-4678  |  Fax (555) 0198-5570",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 7/22/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the right ankle.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Wrenfield Orthopedic Associates - Operative Report 11-16-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-11-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6533 Wexford Road, Port Calder, CA 94260  |  Phone (555) 0148-4604  |  Fax (555) 0183-7188",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 11/16/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Marcus Ishikawa",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Marlowe Imaging - MRI Report Lumbar Spine.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Marlowe Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4667 Seaview Drive, Port Calder, CA 94903  |  Phone (555) 0111-3770  |  Fax (555) 0110-9945",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI lumbar spine without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 8/11/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 7/15/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Copperline Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-01-03T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1504 Granary Street, Port Calder, CA 94334  |  Phone (555) 0132-9983  |  Fax (555) 0154-4894",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 8/10/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 12 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Copperline Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1504 Granary Street, Port Calder, CA 94334  |  Phone (555) 0132-9983  |  Fax (555) 0154-4894",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Luca Ekwueme    DOB: 5/27/1991    Date of service: 9/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 12 of 25. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Verdant Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-10-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Verdant Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Luca Ekwueme    Date of injury: 7/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,875.38",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Harborline Mutual Insurance - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-08-22T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harborline Mutual Insurance",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim HM-79-819837    Our insured: Ardent Fitness Club",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms general liability limits of $1,000,000 per occurrence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Theo Yarborough, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Calder Freight Logistics - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-08-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Calder Freight Logistics",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Luca Ekwueme is employed as a dispatcher at $1,240 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 3 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Demand Letter - Harborline Mutual Insurance.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-08-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Luca Ekwueme    Claim HM-79-819837    Date of loss 7/15/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $480,000 to settle all claims of Luca Ekwueme.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $30,632.19; lost wages total $3,720.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

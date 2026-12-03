@@ -1,0 +1,891 @@
+{
+ "case_id": "test-04",
+ "split": "test",
+ "mechanism": "intersection",
+ "plants": [
+  "amount_conflict",
+  "bill_without_records",
+  "prior_injury",
+  "stated_absence",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-06-29",
+ "stage": "Demand sent",
+ "clio_stage": "Demand",
+ "client": "Marcus Quaid",
+ "defendant": "Grace Vasquez",
+ "injuries": [
+  {
+   "region": "shoulder",
+   "side": "left",
+   "dx": "left shoulder superior labral tear",
+   "icd10": "S43.432A"
+  },
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  }
+ ],
+ "money": {
+  "case_value": 119000.0,
+  "specials_field": 28177.37,
+  "provider_bills": {
+   "Harrowgate Medical Center": 4421.58,
+   "Ravenwood Orthopedic Associates": 18209.54,
+   "Fernhollow Imaging": 2206.19,
+   "Wrenfield Physical Therapy": 3340.06,
+   "Cedarholm Medical Group": 633.27
+  },
+  "provider_sum": 28810.64,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Verdant Health Plan": 3004.02
+  },
+  "lost_wages": 3440.0,
+  "firm_spend": 206.55,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-06-29",
+   "value": "2025-06-29",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-29"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on June 29, 2025 at about 6:55 pm at Harbor Avenue and Fifth Street."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Marcus was driving through the intersection of Harbor Avenue and Fifth Street on a green light when Grace Vasquez's 2021 Toyota RAV4 entered against the signal and struck the driver's side of his 2019 Honda Civic.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Marcus was driving through the intersection of Harbor Avenue and Fifth Street on a green light when Grace Vasquez's 2021 Toyota RAV4 entered against the signal and struck the driver's side of his 2019 Honda Civic."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Marcus denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number HM-46-311262",
+   "value": "HM-46-311262",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-46-311262."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: HM-46-311262"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Harrowgate Medical Center",
+   "value": null,
+   "entity": "Harrowgate Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Harrowgate Medical Center emergency department treated Marcus for left shoulder superior labral tear."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the left shoulder on 2025-07-20: superior labral tear extending to the biceps anchor",
+   "value": "2025-07-20",
+   "entity": "Fernhollow Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Fernhollow Imaging on 7/20/2025 showed superior labral tear extending to the biceps anchor."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Impression: superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "left shoulder arthroscopy with labral repair recommended 2026-04-23",
+   "value": "2026-04-23",
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Ferreira recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend left shoulder arthroscopy with labral repair."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "left shoulder arthroscopy with labral repair performed 2026-05-25",
+   "value": "2026-05-25",
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Marcus underwent the left shoulder arthroscopy with labral repair at Ravenwood Orthopedic Associates on 5/25/2026 to treat left shoulder pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: left shoulder arthroscopy with labral repair."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-07-03",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Ferreira released Marcus from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Harrowgate Medical Center charges total $4,421.58",
+   "value": 4421.58,
+   "entity": "Harrowgate Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,421.58 on 2025-07-14"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Harrowgate Medical Center, emergency care: $4,421.58"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Ravenwood Orthopedic Associates charges total $18,209.54",
+   "value": 18209.54,
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $650.23 on 2025-07-19"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $315.10 on 2025-08-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $286.82 on 2026-04-18"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $267.64 on 2026-05-16"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $300.92 on 2026-07-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $16,388.83 on 2026-06-18"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Fernhollow Imaging charges total $2,206.19",
+   "value": 2206.19,
+   "entity": "Fernhollow Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $2,206.19 on 2025-08-01"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Fernhollow Imaging, MRI: $2,206.19"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Wrenfield Physical Therapy charges total $3,340.06",
+   "value": 3340.06,
+   "entity": "Wrenfield Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $1,016.54 on 2025-09-04"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $1,016.54 on 2026-04-06"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,306.98 on 2026-05-08"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Wrenfield Physical Therapy, 23 sessions: $3,340.06"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Cedarholm Medical Group charges total $633.27",
+   "value": 633.27,
+   "entity": "Cedarholm Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $633.27 on 2025-07-13"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $50,000 per person / $100,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Verdant Health Plan lien $3,004.02",
+   "value": 3004.02,
+   "entity": "Verdant Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,004.02 for claims paid through 9/5/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "Total lien amount: $3,004.02"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,440.00 (4 weeks)",
+   "value": 3440.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Marcus returned to work at Tessera Software after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $50,000 served 2026-10-27",
+   "value": 50000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Demand package served on Harborline Mutual Insurance demanding $50,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-06-29",
+   "value": "2027-06-29",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Quaid v. Grace Vasquez"
+    }
+   ]
+  },
+  {
+   "id": "injury_shoulder",
+   "type": "injury",
+   "text": "left shoulder superior labral tear",
+   "value": "S43.432A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident cervical strain on 2023-08-20",
+   "value": "2023-08-20",
+   "entity": "Glenhaven Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Ravenwood Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    18209.54,
+    14693.51
+   ],
+   "summary": "Clio charge entries for Ravenwood Orthopedic Associates total $18,209.54; the specials tally says $14,693.51.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Ravenwood Orthopedic Associates, 6 visits: $14,693.51"
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2023-08-20"
+   ],
+   "summary": "The client denies prior injuries; Glenhaven Family Medicine treated a cervical strain on 2023-08-20.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Marcus denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-08-26",
+    "2026-03-07"
+   ],
+   "summary": "No treatment between 2025-08-26 and 2026-03-07 (193 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-5",
+     "page": null,
+     "quote": "Marcus resumed treatment with Dr. Ferreira after a long break; he said he could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "stated_absence",
+   "kind": "stated",
+   "accept": [
+    "stated"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name."
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Cedarholm Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Cedarholm Medical Group is in the file with no treatment records.",
+   "refs": []
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "June 29, 2025",
+     "2025-06-29",
+     "6/29/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-06-29"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "HM-46-311262"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-46-311262."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the left shoulder show?",
+   "expect": [
+    [
+     "superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Fernhollow Imaging on 7/20/2025 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Ferreira recommend?",
+   "expect": [
+    [
+     "left shoulder arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Ferreira recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the left shoulder arthroscopy performed?",
+   "expect": [
+    [
+     "May 25, 2026",
+     "2026-05-25",
+     "5/25/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Marcus underwent the left shoulder arthroscopy with labral repair at Ravenwood Orthopedic Associates on 5/25/2026 to treat left shoulder pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Harborline Mutual Insurance"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Verdant Health Plan lien?",
+   "expect": [
+    [
+     "$3,004.02"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,004.02 for claims paid through 9/5/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Ravenwood Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$18,209.54"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $650.23 on 2025-07-19"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "4 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Marcus returned to work at Tessera Software after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "June 29, 2027",
+     "2027-06-29",
+     "6/29/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Quaid v. Grace Vasquez"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left shoulder superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Marcus work?",
+   "expect": [
+    [
+     "Tessera Software"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Marcus returned to work at Tessera Software after 4 weeks out of work at $860 per week; lost wages total $3,440.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "shoulder",
+     "shoulder"
+    ],
+    [
+     "neck",
+     "neck"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$119,000",
+  "cervical strain"
+ ],
+ "provider_private": {
+  "Harrowgate Medical Center": [
+   "$4,421.58"
+  ],
+  "Ravenwood Orthopedic Associates": [
+   "$18,209.54"
+  ],
+  "Fernhollow Imaging": [
+   "$2,206.19"
+  ],
+  "Wrenfield Physical Therapy": [
+   "$3,340.06"
+  ],
+  "Cedarholm Medical Group": [
+   "$633.27"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Harrowgate Medical Center\n4231 Seaview Drive, Port Calder, CA 94401  |  Phone (555) 0153-1856  |  Fax (555) 0105-7691\nDischarge instructions\nPatient: Marcus Quaid    DOB: 5/13/1984    Date of service: 6/29/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left shoulder superior labral tear."
+  },
+  "doc-5": {
+   "2": "Ravenwood Orthopedic Associates\n9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437\nOrthopedic follow-up\nPatient: Marcus Quaid    DOB: 5/13/1984    Date of service: 8/13/2025\nProvider: Dr. Nikhil Ferreira\nVitals: BP 133/76, pulse 87, pain 7/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Ravenwood Orthopedic Associates\n9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437\nOrthopedic follow-up\nPatient: Marcus Quaid    DOB: 5/13/1984    Date of service: 4/23/2026\nProvider: Dr. Nikhil Ferreira\nVitals: BP 122/75, pulse 79, pain 5/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: recommend left shoulder arthroscopy with labral repair."
+  },
+  "doc-8": {
+   "2": "Wrenfield Physical Therapy\n6166 Granary Street, Port Calder, CA 94888  |  Phone (555) 0170-4579  |  Fax (555) 0183-7233\nPhysical therapy progress note\nPatient: Marcus Quaid    DOB: 5/13/1984    Date of service: 3/7/2026\nVisit 11 of 23. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Verdant Health Plan\nRecovery Unit\nNotice of lien\nMember: Marcus Quaid    Date of injury: 6/29/2025\nTotal lien amount: $3,004.02\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-12": {
+   "1": "Glenhaven Family Medicine\n3163 Seaview Drive, Port Calder, CA 94822  |  Phone (555) 0109-4520\nOffice visit\nPatient: Marcus Quaid    DOB: 5/13/1984    Date of service: 8/20/2023\nProvider: Dr. Lucia Lindqvist\nChief complaint: neck pain for one week.\nAssessment: cervical strain (S16.1XXA) after a fall at home.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

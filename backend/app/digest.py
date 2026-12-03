@@ -9,11 +9,12 @@ Opening the dashboard only reads the cached digest; it never runs an LLM.
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import traceback
 from typing import Any
 
-from . import db
+from . import db, telemetry
 from .agents import code_agents, kpi, priority, stage, timeline
 from .agents.extraction import run_extraction
 from .agents.verifier import VISIBLE, run_verifier
@@ -22,6 +23,8 @@ from .ingest import ingest
 from .llm import available_providers, usage_report
 from .source import fetch_bundle
 from .waterfall import DEFAULT_FEE_PCT
+
+log = logging.getLogger("clearcase.digest")
 
 _status: dict[str, Any] = {"running": False, "step": "idle", "error": None, "started_at": None, "finished_at": None}
 _run_lock = threading.Lock()
@@ -57,6 +60,11 @@ def build_digest(content_hash: str) -> dict:
     bundle = db.get_setting("bundle", {})
     sources = _load_sources()
     facts = _visible_facts()
+    senders = {s["source_id"]: [p.get("name") or "" for p in s["meta"].get("senders") or []]
+               for s in sources if s["source_type"] == "communication"}
+    for f in facts:
+        if f["source_type"] == "communication":
+            f["senders"] = senders.get(f["source_id"], [])
     m = bundle["matter"]
     docs = db.query("SELECT id,name,folder,doc_type,page_count,scanned_pages,local_path,received_at FROM documents")
 
@@ -77,7 +85,6 @@ def build_digest(content_hash: str) -> dict:
     _progress("Looking for the client's photo")
     photo = code_agents.client_photo(docs)
 
-    cf = {f["name"]: f["value"] for f in bundle.get("custom_fields", [])}
     incident = next((f for f in facts if f["source_type"] == "custom_field" and f["type"] == "client_event" and f.get("date")), None)
     snapshot = {
         "matter_id": m["id"], "display_number": m.get("display_number"), "title": m.get("description"), "status": m.get("status"),
@@ -159,47 +166,18 @@ def emit_changes(prev: dict | None, cur: dict) -> None:
 
 
 
+def _stage(name: str):
+    return telemetry.span(f"pipeline {name}")
+
+
 def run_pipeline(force: bool = False) -> dict:
     """Sync from Clio and (re)build the digest if the content hash changed."""
     if not _run_lock.acquire(blocking=False):
         return {"status": "already running"}
     _status.update(running=True, error=None, started_at=db.now_iso(), finished_at=None)
     try:
-        _progress("Reading the matter from Clio (GET only)")
-        bundle = fetch_bundle()
-        res = ingest(bundle, progress=_progress)
-        h = res["content_hash"]
-        prev = load_digest()
-        if not force and db.one("SELECT 1 FROM digests WHERE content_hash=?", (h,)):
-            db.set_setting("current_digest", h)
-            _progress("No changes in Clio; cached digest reused")
-            return {"status": "cached", "content_hash": h}
-        _cleanup_orphans()
-        stats = run_extraction(progress=_progress)
-        vstats = run_verifier(progress=_progress)
-        d = build_digest(h)
-        d["pipeline_stats"] = {"extraction": stats, "verifier": vstats}
-        save_digest(d)
-        emit_changes(prev, d)
-        _progress("Updating shared provider links")
-        try:  # every live provider link picks up changed, new or withdrawn items
-            from . import sharing
-            sharing.refresh_links(d)
-        except Exception:
-            traceback.print_exc()
-        _progress("Building Case X-Ray")
-        try:  # X-Ray is additive: a failure here never blocks the digest
-            from .xray import service as xray_service
-            xray_service.build(d)
-        except Exception:
-            traceback.print_exc()
-        _progress("Digest ready")
-        try:
-            from . import persist
-            persist.backup()
-        except Exception:
-            traceback.print_exc()
-        return {"status": "built", "content_hash": h, "extraction": stats, "verifier": vstats}
+        with telemetry.span("pipeline sync", {"pipeline.force": force}) as root:
+            return _run(force, root)
     except Exception as e:  # surfaced in the UI
         _status["error"] = f"{type(e).__name__}: {e}"
         traceback.print_exc()
@@ -207,6 +185,64 @@ def run_pipeline(force: bool = False) -> dict:
     finally:
         _status.update(running=False, finished_at=db.now_iso())
         _run_lock.release()
+
+
+def _run(force: bool, root) -> dict:
+    _progress("Reading the matter from Clio (GET only)")
+    with _stage("fetch"):
+        bundle = fetch_bundle()
+    with _stage("ingest") as sp:
+        res = ingest(bundle, progress=_progress)
+        sp.set_attribute("pipeline.documents", len(bundle.get("documents") or []))
+    h = res["content_hash"]
+    prev = load_digest()
+    if not force and db.one("SELECT 1 FROM digests WHERE content_hash=?", (h,)):
+        db.set_setting("current_digest", h)
+        _progress("No changes in Clio; cached digest reused")
+        root.set_attribute("pipeline.result", "cached")
+        return {"status": "cached", "content_hash": h}
+    _cleanup_orphans()
+    with _stage("extract") as sp:
+        stats = run_extraction(progress=_progress)
+        sp.set_attributes({f"pipeline.extraction.{k}": v for k, v in stats.items() if isinstance(v, int)})
+    with _stage("verify") as sp:
+        vstats = run_verifier(progress=_progress)
+        sp.set_attributes({f"pipeline.verifier.{k}": v for k, v in vstats.items() if isinstance(v, int)})
+    with _stage("digest"):
+        d = build_digest(h)
+        d["pipeline_stats"] = {"extraction": stats, "verifier": vstats}
+        save_digest(d)
+        emit_changes(prev, d)
+    _progress("Updating shared provider links")
+    try:  # every live provider link picks up changed, new or withdrawn items
+        from . import sharing
+        with _stage("share-refresh"):
+            sharing.refresh_links(d)
+    except Exception:
+        traceback.print_exc()
+    _progress("Building Case X-Ray")
+    try:  # X-Ray is additive: a failure here never blocks the digest
+        from .xray import service as xray_service
+        with _stage("xray"):
+            xray_service.build(d)
+    except Exception:
+        traceback.print_exc()
+    try:
+        from .chat import warm_index
+        _progress("Indexing facts for chat")
+        with _stage("index"):
+            warm_index()
+    except Exception:
+        log.exception("chat index warm-up failed; retrieval will embed on first question")
+    _progress("Digest ready")
+    try:
+        from . import persist
+        with _stage("backup"):
+            persist.backup()
+    except Exception:
+        traceback.print_exc()
+    root.set_attribute("pipeline.result", "built")
+    return {"status": "built", "content_hash": h, "extraction": stats, "verifier": vstats}
 
 
 def run_in_background(force: bool = False) -> None:

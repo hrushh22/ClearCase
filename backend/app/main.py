@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Optional
 
@@ -11,25 +12,42 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import clio_auth, db, digest, sharing
+from . import clio_auth, db, digest, health as health_report, mcp_server, sharing, telemetry
 from .agents import code_agents
-from .agents.share_policy import mentions, propose, provider_contacts
-from .config import ROOT, ConfigError, clio_source, env, firm_name
+from .agents.share_policy import propose, provider_contacts
+from .config import DEMO_LOCKED, ROOT, ConfigError, clio_source, env, firm_name, public_demo
 from .documents import find_page_for_quote
 from .llm import available_providers, usage_report
 from .signing import public_key_b64
+from .version import VERSION
 from .scenario import ordered_liens as _ordered_liens, provider_waterfall
 from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, compute
 
-app = FastAPI(title="ClearCase", version="1.0")
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    _startup()
+    async with mcp_server.http_lifespan():
+        yield
+    telemetry.flush()
+
+
+# FastAPI's own tracing records the raw path and query string, where provider links and session tokens
+# travel; telemetry.middleware names request spans by route template instead.
+app = FastAPI(title="ClearCase", version=VERSION, lifespan=_lifespan,
+              telemetry={"tracing": False, "operation_spans": False, "metrics": False, "logs": False})
 from . import auth  # noqa: E402  (attorney accounts; off when ACCOUNTS=0)
 
 app.middleware("http")(auth.middleware)
 from .xray.routes import router as xray_router  # noqa: E402  (attorney-only Case X-Ray)
 
 app.include_router(xray_router)
+from . import ratelimit  # noqa: E402
+
+app.middleware("http")(ratelimit.middleware)  # outside the auth check, so password attempts are limited too
 # CORS is added after the auth middleware so it wraps it: a 401 still carries CORS headers for the Pages frontend
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
+app.middleware("http")(telemetry.middleware)  # outermost: request spans include auth, rate limits and CORS
+app.router.routes.extend(mcp_server.http_routes())  # POST /mcp: read-only MCP tools, same sign-in as the API
 
 
 class CredentialsIn(BaseModel):
@@ -43,7 +61,7 @@ def _account(fn, inp: CredentialsIn):
     try:
         return {**fn(inp.email, inp.password), "gate": True}
     except auth.AuthError as e:
-        raise HTTPException(e.status, e.detail)
+        raise HTTPException(e.status, e.detail) from e
 
 
 @app.post("/api/signup")
@@ -54,6 +72,16 @@ def signup(inp: CredentialsIn):
 @app.post("/api/login")
 def login(inp: CredentialsIn):
     return _account(auth.login, inp)
+
+
+@app.post("/api/demo/login")
+def demo_login():
+    """One click into the public demo, as the shared demo attorney (PUBLIC_DEMO=1 on the fictional case only)."""
+    if not public_demo():
+        raise HTTPException(404, "Not found")
+    if not auth.enabled():
+        return {"token": None, "email": None, "gate": False}
+    return {**auth.demo_login(), "gate": True}
 
 
 @app.post("/api/logout")
@@ -68,9 +96,9 @@ def me(request: Request):
     return {"email": u["email"] if u else None}
 
 
-@app.on_event("startup")
 def _startup():
-    from . import persist
+    from . import persist, prebuilt
+    print("prebuilt:", prebuilt.install())
     print("persist:", persist.restore())
     persist.start_background()
     if env("AUTO_SYNC_ON_START") == "1" and not digest.load_digest():
@@ -79,7 +107,14 @@ def _startup():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "gate": auth.enabled()}
+    # voice: the server can transcribe speech; without it the browser runs its own model (frontend/src/lib/speech.ts)
+    return {"ok": True, "gate": auth.enabled(), "demo": public_demo(), "voice": bool(env("GROQ_API_KEY"))}
+
+
+@app.get("/api/health/details")
+def health_details():
+    """Public: build, uptime, configuration and latency percentiles. Nothing about the case."""
+    return health_report.report()
 
 
 @app.exception_handler(ConfigError)
@@ -101,11 +136,14 @@ def status():
     d = db.get_setting("current_digest")
     row = db.one("SELECT created_at, record_count FROM digests WHERE content_hash=?", (d,)) if d else None
     return {"pipeline": digest.status(), "last_sync": db.get_setting("last_sync"), "clio": {**clio_auth.status(), "source": clio_source()},
-            "llm_providers": available_providers(), "digest": {"content_hash": d, **(row or {})}, "firm_name": firm_name()}
+            "llm_providers": available_providers(), "digest": {"content_hash": d, **(row or {})}, "firm_name": firm_name(),
+            "public_demo": public_demo()}
 
 
 @app.post("/api/sync")
 def sync(force: bool = False):
+    if force and public_demo():
+        raise HTTPException(403, DEMO_LOCKED)
     digest.run_in_background(force)
     return {"started": True}
 
@@ -165,6 +203,14 @@ def document_file(doc_id: str):
     doc = db.one("SELECT name, local_path, clio_id FROM documents WHERE id=?", (doc_id,))
     if not doc:
         raise HTTPException(404, "Document not found")
+    if not Path(doc["local_path"]).exists() and clio_source() == "fixture":
+        # a database restored on another machine: render the fictional case's PDFs here
+        from .source import fixture_documents
+        local = next((d["local_path"] for d in fixture_documents() if d["id"] == doc_id), None)
+        if local:
+            with db.tx() as c:
+                c.execute("UPDATE documents SET local_path=? WHERE id=?", (local, doc_id))
+            doc["local_path"] = local
     if not Path(doc["local_path"]).exists() and clio_source() == "live" and str(doc["clio_id"]).isdigit():
         # hosted after a restart (or a database built on another machine): read the PDF from Clio again (GET only)
         from .clio_client import ClioReadClient
@@ -241,7 +287,7 @@ def waterfall_settings():
     d = _digest_or_404()
     s = db.get_setting("waterfall", {}) or {}
     return {"fee_pct": s.get("fee_pct", DEFAULT_FEE_PCT), "gross": s.get("gross", d["waterfall"]["suggested_gross"]),
-            "liens": [l.__dict__ for l in _ordered_liens(d, s)]}
+            "liens": [lien.__dict__ for lien in _ordered_liens(d, s)]}
 
 
 @app.post("/api/waterfall")
@@ -249,11 +295,11 @@ def waterfall(inp: WaterfallIn):
     d = _digest_or_404()
     expenses = inp.expenses if inp.expenses is not None else [e["amount"] for e in d["waterfall"]["expenses"]]
     res = compute(WaterfallInput(gross=inp.gross, fee_pct=inp.fee_pct, expenses=expenses,
-                                 liens=[Lien(**l.model_dump()) for l in inp.liens]))
+                                 liens=[Lien(**lien.model_dump()) for lien in inp.liens]))
     res["breakeven_gross"] = breakeven_gross(res["fee_pct"], res["costs"], res["lien_total"])
     if inp.save:
-        db.set_setting("waterfall", {"fee_pct": inp.fee_pct, "gross": inp.gross, "order": [l.name for l in inp.liens],
-                                     "liens": {l.name: {"reduction": l.reduction, "include": l.include} for l in inp.liens}})
+        db.set_setting("waterfall", {"fee_pct": inp.fee_pct, "gross": inp.gross, "order": [lien.name for lien in inp.liens],
+                                     "liens": {lien.name: {"reduction": lien.reduction, "include": lien.include} for lien in inp.liens}})
         res["links_updated"] = len(sharing.refresh_links(d))  # a new scenario can move a provider's place in line
     return res
 
@@ -293,6 +339,7 @@ class LinkIn(BaseModel):
     provider_id: str
     approved_ids: list[str]
     days: int = 30
+    allow_privileged: bool = False  # the attorney confirmed sharing strategy or other providers' items
 
 
 @app.post("/api/share/links")
@@ -301,7 +348,10 @@ def create_link(inp: LinkIn):
     p = {x["id"]: x for x in provider_contacts(db.get_setting("bundle", {}))}.get(inp.provider_id)
     if not p:
         raise HTTPException(404, "Unknown provider")
-    return sharing.create_link(d, inp.provider_id, inp.approved_ids, inp.days, provider_waterfall(d, p))
+    try:
+        return sharing.create_link(d, inp.provider_id, inp.approved_ids, inp.days, provider_waterfall(d, p), inp.allow_privileged)
+    except sharing.PrivilegedShare as e:
+        raise HTTPException(409, str(e)) from e
 
 
 @app.get("/api/share/links")
@@ -335,6 +385,8 @@ class SubIn(BaseModel):
 
 @app.post("/api/provider/{token}/subscribe")
 def subscribe(token: str, inp: SubIn):
+    if public_demo():  # a visitor's address would be stored on a server every visitor shares
+        raise HTTPException(403, "Email updates are off on the public demo, so no visitor's address is stored.")
     return sharing.subscribe(token, inp.email)
 
 
@@ -367,12 +419,12 @@ async def _transcribe(request: Request) -> dict:
     audio = await request.body()
     try:
         return chat.transcribe(audio, request.headers.get("content-type", "audio/webm"))
-    except OverflowError:
-        raise HTTPException(413, "Recording too long (about 3 minutes max)")
+    except OverflowError as e:
+        raise HTTPException(413, "Recording too long (about 3 minutes max)") from e
     except LookupError as e:
-        raise HTTPException(503, str(e))
+        raise HTTPException(503, str(e)) from e
     except (ValueError, RuntimeError) as e:
-        raise HTTPException(400, str(e))
+        raise HTTPException(400, str(e)) from e
 
 
 @app.post("/api/chat/transcribe")
@@ -414,6 +466,8 @@ if _dist.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        if path.startswith(("api/", "auth/", ".well-known/")):  # unknown API paths are 404s, never the app shell
+        if path == "mcp":  # the MCP endpoint takes POST only: no standing stream (see mcp_server.http_routes)
+            raise HTTPException(405, "Method Not Allowed", headers={"Allow": "POST, DELETE"})
+        if path.startswith(("api/", "auth/", ".well-known/", "mcp/")):  # unknown API paths are 404s, never the app shell
             raise HTTPException(404, "Not found")
         return FileResponse(_dist / "index.html")

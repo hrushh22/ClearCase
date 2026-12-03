@@ -1,0 +1,984 @@
+{
+ "case_id": "dev-03",
+ "split": "dev",
+ "mechanism": "premises",
+ "plants": [
+  "date_conflict",
+  "flagged_accounts",
+  "imaging_missing",
+  "missing_records",
+  "stated_absence",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-04-02",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Imani Alvarado",
+ "defendant": "Hollis Home Supply",
+ "injuries": [
+  {
+   "region": "leg_foot",
+   "side": "right",
+   "dx": "right ankle bimalleolar fracture",
+   "icd10": "S82.841A"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 199000.0,
+  "specials_field": 39014.58,
+  "provider_bills": {
+   "Ambervale Medical Center": 6809.32,
+   "Thornbury Orthopedic Associates": 27033.09,
+   "Stonemere Physical Therapy": 3564.48,
+   "Bayfront Chiropractic": 1607.69
+  },
+  "provider_sum": 39014.58,
+  "coverage_per_person": 500000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Bluehaven Health Plan": 3134.5
+  },
+  "lost_wages": 6200.0,
+  "firm_spend": 130.32,
+  "offers": [
+   {
+    "date": "2026-09-19",
+    "amount": 86000.0
+   },
+   {
+    "date": "2026-10-26",
+    "amount": 149000.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-04-02",
+   "value": "2025-04-02",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-04-02"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The incident happened on April 2, 2025 at about 5:40 pm at Hollis Home Supply, 912 Calder Boulevard."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Imani slipped on standing water near the produce aisle at Hollis Home Supply and fell onto her right side. No warning sign was posted.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Imani slipped on standing water near the produce aisle at Hollis Home Supply and fell onto her right side. No warning sign was posted."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Imani denies any prior injuries to her back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number HM-25-148391",
+   "value": "HM-25-148391",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-25-148391."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: HM-25-148391"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Ambervale Medical Center",
+   "value": null,
+   "entity": "Ambervale Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Ambervale Medical Center emergency department treated Imani for right ankle bimalleolar fracture."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the right ankle performed 2025-04-06",
+   "value": "2025-04-06",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Imani underwent the open reduction and internal fixation surgery of the right ankle on 4/6/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the right ankle."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-04-30: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-04-30",
+   "entity": "Ambervale Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Ambervale Medical Center on 4/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-01-21",
+   "value": "2026-01-21",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-02-26",
+   "value": "2026-02-26",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Imani underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 2/26/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-03-29",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Adeyemi released Imani from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Ambervale Medical Center charges total $6,809.32",
+   "value": 6809.32,
+   "entity": "Ambervale Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,116.55 on 2025-04-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $943.24 on 2025-04-16"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $2,749.53 on 2025-05-13"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Ambervale Medical Center, emergency care: $6,809.32"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Thornbury Orthopedic Associates charges total $27,033.09",
+   "value": 27033.09,
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $594.86 on 2025-04-18"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $22,514.53 on 2025-04-30"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $320.55 on 2025-06-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $317.74 on 2026-01-02"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $338.23 on 2026-02-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $324.84 on 2026-04-19"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $2,622.34 on 2026-03-10"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates, 7 visits: $27,033.09"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Stonemere Physical Therapy charges total $3,564.48",
+   "value": 3564.48,
+   "entity": "Stonemere Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,188.16 on 2025-06-07"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $1,188.16 on 2026-01-10"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $1,188.16 on 2026-02-03"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Stonemere Physical Therapy, 24 sessions: $3,564.48"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Bayfront Chiropractic charges total $1,607.69",
+   "value": 1607.69,
+   "entity": "Bayfront Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-14",
+     "page": null,
+     "quote": "Expense $756.56 on 2025-05-25"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-15",
+     "page": null,
+     "quote": "Expense $851.13 on 2025-06-24"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Bayfront Chiropractic, 17 visits: $1,607.69"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $500,000 per occurrence",
+   "value": 500000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $500,000 per occurrence for Hollis Home Supply."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $500,000 per occurrence"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms general liability limits of $500,000 per occurrence."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Bluehaven Health Plan lien $3,134.50",
+   "value": 3134.5,
+   "entity": "Bluehaven Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Bluehaven Health Plan lien asserted at $3,134.50 for claims paid through 6/5/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "Total lien amount: $3,134.50"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $6,200.00 (5 weeks)",
+   "value": 6200.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Imani returned to work at Tessera Software after 5 weeks out of work at $1,240 per week; lost wages total $6,200.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $318,000 served 2026-08-16",
+   "value": 318000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Harborline Mutual Insurance demanding $318,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $149,000 on 2026-10-26",
+   "value": 149000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Harborline Mutual Insurance increased its offer to $149,000."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $86,000 on 2026-09-19",
+   "value": 86000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Harborline Mutual Insurance made an initial offer of $86,000 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-04-02",
+   "value": "2027-04-02",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Alvarado v. Hollis Home Supply"
+    }
+   ]
+  },
+  {
+   "id": "injury_leg_foot",
+   "type": "injury",
+   "text": "right ankle bimalleolar fracture",
+   "value": "S82.841A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right ankle bimalleolar fracture (S82.841A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-04-02",
+    "2025-03-31"
+   ],
+   "summary": "The incident field says 2025-04-02; the adjuster's email says 2025-03-31.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-04-02"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per the store's policy claim file, the incident occurred on 3/31/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Imani has given different accounts of where she fell, near the produce aisle at intake and by the entrance mats in her recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Liability risk: Imani has given different accounts of where she fell, near the produce aisle at intake and by the entrance mats in her recorded statement."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-06-07",
+    "2025-12-21"
+   ],
+   "summary": "No treatment between 2025-06-07 and 2025-12-21 (197 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-6",
+     "page": null,
+     "quote": "Imani resumed treatment with Dr. Adeyemi after a long break; she said she could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "stated_absence",
+   "kind": "stated",
+   "accept": [
+    "stated"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: the store's incident report has not been produced despite two requests to Hollis Home Supply.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: the store's incident report has not been produced despite two requests to Hollis Home Supply."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Bayfront Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Bayfront Chiropractic treated and billed the client; no records from Bayfront Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Bayfront Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Bayfront Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Bayfront Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Bayfront Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the lumbar spine is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Ambervale Medical Center on 4/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "April 2, 2025",
+     "2025-04-02",
+     "4/2/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-04-02"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "HM-25-148391"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number HM-25-148391."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Ambervale Medical Center on 4/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Adeyemi recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "February 26, 2026",
+     "2026-02-26",
+     "2/26/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Imani underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 2/26/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$500,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $500,000 per occurrence for Hollis Home Supply."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Harborline Mutual Insurance"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Harborline Mutual Insurance confirmed in writing general liability limits of $500,000 per occurrence for Hollis Home Supply."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Bluehaven Health Plan lien?",
+   "expect": [
+    [
+     "$3,134.50"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Bluehaven Health Plan lien asserted at $3,134.50 for claims paid through 6/5/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Thornbury Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$27,033.09"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $594.86 on 2025-04-18"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "5 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Imani returned to work at Tessera Software after 5 weeks out of work at $1,240 per week; lost wages total $6,200.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$149,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Harborline Mutual Insurance increased its offer to $149,000."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "April 2, 2027",
+     "2027-04-02",
+     "4/2/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Alvarado v. Hollis Home Supply"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "right ankle bimalleolar fracture"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: right ankle bimalleolar fracture (S82.841A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Imani work?",
+   "expect": [
+    [
+     "Tessera Software"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Imani returned to work at Tessera Software after 5 weeks out of work at $1,240 per week; lost wages total $6,200.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "ankle",
+     "leg foot"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: right ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$149,000",
+  "$199,000",
+  "$240,500",
+  "$318,000",
+  "$86,000",
+  "different accounts"
+ ],
+ "provider_private": {
+  "Ambervale Medical Center": [
+   "$6,809.32"
+  ],
+  "Thornbury Orthopedic Associates": [
+   "$27,033.09"
+  ],
+  "Stonemere Physical Therapy": [
+   "$3,564.48"
+  ],
+  "Bayfront Chiropractic": [
+   "$1,607.69"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Ambervale Medical Center\n6590 Oriole Way, Port Calder, CA 94676  |  Phone (555) 0196-9269  |  Fax (555) 0115-5413\nDischarge instructions\nPatient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/2/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: right ankle bimalleolar fracture."
+  },
+  "doc-5": {
+   "2": "Thornbury Orthopedic Associates\n8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518\nOrthopedic follow-up\nPatient: Imani Alvarado    DOB: 4/21/1980    Date of service: 5/9/2025\nProvider: Dr. Kofi Adeyemi\nVitals: BP 125/85, pulse 64, pain 5/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: right ankle bimalleolar fracture (S82.841A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Thornbury Orthopedic Associates\n8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518\nOrthopedic follow-up\nPatient: Imani Alvarado    DOB: 4/21/1980    Date of service: 1/21/2026\nProvider: Dr. Kofi Adeyemi\nVitals: BP 114/73, pulse 73, pain 6/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: right ankle bimalleolar fracture (S82.841A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-8": {
+   "2": "Stonemere Physical Therapy\n3998 Seaview Drive, Port Calder, CA 94856  |  Phone (555) 0173-6518  |  Fax (555) 0179-6082\nPhysical therapy progress note\nPatient: Imani Alvarado    DOB: 4/21/1980    Date of service: 6/4/2025\nVisit 12 of 24. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-9": {
+   "1": "Bluehaven Health Plan\nRecovery Unit\nNotice of lien\nMember: Imani Alvarado    Date of injury: 4/2/2025\nTotal lien amount: $3,134.50\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

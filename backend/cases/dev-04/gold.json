@@ -1,0 +1,1067 @@
+{
+ "case_id": "dev-04",
+ "split": "dev",
+ "mechanism": "left_turn",
+ "plants": [
+  "bill_without_records",
+  "limit_conflict",
+  "missing_records",
+  "overdue_request",
+  "prior_injury",
+  "procedure_pending"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-03-28",
+ "stage": "Litigation",
+ "clio_stage": "Litigation",
+ "client": "Theo Coulter",
+ "defendant": "Felix Dorsey",
+ "injuries": [
+  {
+   "region": "knee",
+   "side": "right",
+   "dx": "right knee medial meniscus tear",
+   "icd10": "S83.241A"
+  },
+  {
+   "region": "arm",
+   "side": "left",
+   "dx": "left wrist distal radius fracture",
+   "icd10": "S52.502A"
+  }
+ ],
+ "money": {
+  "case_value": 57000.0,
+  "specials_field": 28932.52,
+  "provider_bills": {
+   "Northwind Medical Center": 4443.91,
+   "Thornbury Orthopedic Associates": 18144.89,
+   "Pinecrest Imaging": 2780.08,
+   "Bayfront Physical Therapy": 2685.84,
+   "Ambervale Chiropractic": 877.8,
+   "Ivybrook Medical Group": 521.64
+  },
+  "provider_sum": 29454.16,
+  "coverage_per_person": 25000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Verdant Health Plan": 3787.44
+  },
+  "lost_wages": 7560.0,
+  "firm_spend": 760.39,
+  "offers": [
+   {
+    "date": "2026-06-04",
+    "amount": 7000.0
+   },
+   {
+    "date": "2026-07-14",
+    "amount": 13500.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-03-28",
+   "value": "2025-03-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-28"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on March 28, 2025 at about 8:40 am at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Theo was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Felix Dorsey turned left across his path in a 2020 Ford F-150.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Theo was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Felix Dorsey turned left across his path in a 2020 Ford F-150."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Theo denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number IC-20-840149",
+   "value": "IC-20-840149",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-20-840149."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: IC-20-840149"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Northwind Medical Center",
+   "value": null,
+   "entity": "Northwind Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Northwind Medical Center emergency department treated Theo for right knee medial meniscus tear."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the left wrist performed 2025-04-03",
+   "value": "2025-04-03",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Theo underwent the open reduction and internal fixation surgery of the left wrist on 4/3/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the left wrist."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the right knee on 2025-04-26: complex tear of the posterior horn of the medial meniscus",
+   "value": "2025-04-26",
+   "entity": "Pinecrest Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the right knee at Pinecrest Imaging on 4/26/2025 showed complex tear of the posterior horn of the medial meniscus."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "right knee arthroscopy with partial meniscectomy recommended 2025-06-24",
+   "value": "2025-06-24",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Okafor recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend right knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2025-08-02",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Okafor released Theo from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Northwind Medical Center charges total $4,443.91",
+   "value": 4443.91,
+   "entity": "Northwind Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,382.86 on 2025-04-19"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,061.05 on 2025-04-21"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Northwind Medical Center, emergency care: $4,443.91"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Thornbury Orthopedic Associates charges total $18,144.89",
+   "value": 18144.89,
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $545.76 on 2025-04-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $16,264.50 on 2025-04-21"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $376.97 on 2025-05-25"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $259.55 on 2025-06-22"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $319.06 on 2025-07-09"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $379.05 on 2025-08-22"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates, 6 visits: $18,144.89"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Pinecrest Imaging charges total $2,780.08",
+   "value": 2780.08,
+   "entity": "Pinecrest Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $2,780.08 on 2025-05-10"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Pinecrest Imaging, MRI: $2,780.08"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Bayfront Physical Therapy charges total $2,685.84",
+   "value": 2685.84,
+   "entity": "Bayfront Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $848.16 on 2025-06-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $848.16 on 2025-06-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $989.52 on 2025-07-11"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Bayfront Physical Therapy, 19 sessions: $2,685.84"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Ambervale Chiropractic charges total $877.80",
+   "value": 877.8,
+   "entity": "Ambervale Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $438.90 on 2025-05-08"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-14",
+     "page": null,
+     "quote": "Expense $438.90 on 2025-05-25"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Ambervale Chiropractic, 10 visits: $877.80"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Ivybrook Medical Group charges total $521.64",
+   "value": 521.64,
+   "entity": "Ivybrook Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-15",
+     "page": null,
+     "quote": "Expense $521.64 on 2025-04-19"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $25,000 per person / $50,000 per accident",
+   "value": 25000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Felix Dorsey's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $25,000 per person and $50,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Verdant Health Plan lien $3,787.44",
+   "value": 3787.44,
+   "entity": "Verdant Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,787.44 for claims paid through 6/8/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Total lien amount: $3,787.44"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $7,560.00 (8 weeks)",
+   "value": 7560.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Theo returned to work at Quayside Hardware after 8 weeks out of work at $945 per week; lost wages total $7,560.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $25,000 served 2026-04-22",
+   "value": 25000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Demand package served on Ironwood Casualty Company demanding $25,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $13,500 on 2026-07-14",
+   "value": 13500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $13,500."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $7,000 on 2026-06-04",
+   "value": 7000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Ironwood Casualty Company made an initial offer of $7,000 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "suit_filed",
+   "type": "filing",
+   "text": "Suit filed 2026-09-08, case no. CV-2026-4668",
+   "value": "2026-09-08",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-4668."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-03-28",
+   "value": "2027-03-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Felix Dorsey"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 3/28/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_knee",
+   "type": "injury",
+   "text": "right knee medial meniscus tear",
+   "value": "S83.241A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right knee medial meniscus tear (S83.241A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_arm",
+   "type": "injury",
+   "text": "left wrist distal radius fracture",
+   "value": "S52.502A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left wrist distal radius fracture (S52.502A)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident cervical strain on 2023-05-11",
+   "value": "2023-05-11",
+   "entity": "Wrenfield Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    50000,
+    25000
+   ],
+   "summary": "The policy-limit field says $50,000; the insurer confirmed $25,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $50,000 per person / $100,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Felix Dorsey's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $25,000 per person and $50,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2023-05-11"
+   ],
+   "summary": "The client denies prior injuries; Wrenfield Family Medicine treated a cervical strain on 2023-05-11.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Theo denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "knee",
+   "side": "right",
+   "summary": "right knee arthroscopy with partial meniscectomy was recommended on 2025-06-24; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Okafor recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Ambervale Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Ambervale Chiropractic treated and billed the client; no records from Ambervale Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Ambervale Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Ambervale Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Ambervale Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Ambervale Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Ivybrook Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Ivybrook Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Thornbury Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Thornbury Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-9",
+     "page": null,
+     "quote": "By medical provider: Thornbury Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 28, 2025",
+     "2025-03-28",
+     "3/28/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-28"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "IC-20-840149"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-20-840149."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the right knee show?",
+   "expect": [
+    [
+     "complex tear of the posterior horn of the medial meniscus"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the right knee at Pinecrest Imaging on 4/26/2025 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Okafor recommend?",
+   "expect": [
+    [
+     "right knee arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Okafor recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$25,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Felix Dorsey's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Ironwood Casualty Company"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Felix Dorsey's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Verdant Health Plan lien?",
+   "expect": [
+    [
+     "$3,787.44"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Verdant Health Plan lien asserted at $3,787.44 for claims paid through 6/8/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Thornbury Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$18,144.89"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $545.76 on 2025-04-11"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "8 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Theo returned to work at Quayside Hardware after 8 weeks out of work at $945 per week; lost wages total $7,560.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$13,500"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $13,500."
+    }
+   ]
+  },
+  {
+   "q": "What is the court case number?",
+   "expect": [
+    [
+     "CV-2026-4668"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-4668."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 28, 2027",
+     "2027-03-28",
+     "3/28/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Felix Dorsey"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "right knee medial meniscus tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right knee medial meniscus tear (S83.241A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Theo work?",
+   "expect": [
+    [
+     "Quayside Hardware"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Theo returned to work at Quayside Hardware after 8 weeks out of work at $945 per week; lost wages total $7,560.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "knee",
+     "knee"
+    ],
+    [
+     "wrist",
+     "arm"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: right knee medial meniscus tear, left wrist distal radius fracture."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$13,500",
+  "$20,000",
+  "$57,000",
+  "$7,000",
+  "cervical strain"
+ ],
+ "provider_private": {
+  "Northwind Medical Center": [
+   "$4,443.91"
+  ],
+  "Thornbury Orthopedic Associates": [
+   "$18,144.89"
+  ],
+  "Pinecrest Imaging": [
+   "$2,780.08"
+  ],
+  "Bayfront Physical Therapy": [
+   "$2,685.84"
+  ],
+  "Ambervale Chiropractic": [
+   "$877.80"
+  ],
+  "Ivybrook Medical Group": [
+   "$521.64"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-58455\nDate of collision: 3/28/2025\nTime: 8:40 am\nLocation: Calder Boulevard and Mill Pond Road\nParty 1\nFelix Dorsey, driver of 2020 Ford F-150. Insurer: Ironwood Casualty Company.\nParty 2\nTheo Coulter, bicyclist.\nNarrative\nParty 2 was riding his bicycle straight through Calder Boulevard and Mill Pond Road when Felix Dorsey turned\nleft across his path in a 2020 Ford F-150.\nWitness Imani Castell gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Northwind Medical Center\n1227 Granary Street, Port Calder, CA 94131  |  Phone (555) 0111-8562  |  Fax (555) 0148-8845\nDischarge instructions\nPatient: Theo Coulter    DOB: 5/25/1991    Date of service: 3/28/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: right knee medial meniscus tear."
+  },
+  "doc-6": {
+   "2": "Thornbury Orthopedic Associates\n7337 Wexford Road, Port Calder, CA 94343  |  Phone (555) 0125-9219  |  Fax (555) 0188-7498\nOrthopedic follow-up\nPatient: Theo Coulter    DOB: 5/25/1991    Date of service: 5/6/2025\nProvider: Dr. Maya Okafor\nVitals: BP 126/79, pulse 82, pain 7/10.\nExam: tenderness over the right knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: right knee medial meniscus tear (S83.241A)\nAssessment: left wrist distal radius fracture (S52.502A)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Thornbury Orthopedic Associates\n7337 Wexford Road, Port Calder, CA 94343  |  Phone (555) 0125-9219  |  Fax (555) 0188-7498\nOrthopedic follow-up\nPatient: Theo Coulter    DOB: 5/25/1991    Date of service: 6/24/2025\nProvider: Dr. Maya Okafor\nVitals: BP 134/78, pulse 76, pain 5/10.\nExam: tenderness over the right knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: right knee medial meniscus tear (S83.241A)\nAssessment: left wrist distal radius fracture (S52.502A)\nPlan: recommend right knee arthroscopy with partial meniscectomy."
+  },
+  "doc-9": {
+   "2": "Bayfront Physical Therapy\n3526 Seaview Drive, Port Calder, CA 94819  |  Phone (555) 0158-3750  |  Fax (555) 0160-5565\nPhysical therapy progress note\nPatient: Theo Coulter    DOB: 5/25/1991    Date of service: 5/28/2025\nVisit 9 of 19. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-11": {
+   "1": "Verdant Health Plan\nRecovery Unit\nNotice of lien\nMember: Theo Coulter    Date of injury: 3/28/2025\nTotal lien amount: $3,787.44\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-13": {
+   "1": "Wrenfield Family Medicine\n7987 Granary Street, Port Calder, CA 94221  |  Phone (555) 0169-7267\nOffice visit\nPatient: Theo Coulter    DOB: 5/25/1991    Date of service: 5/11/2023\nProvider: Dr. Freya Castellano\nChief complaint: neck pain for one week.\nAssessment: cervical strain (S16.1XXA) after a fall at home.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

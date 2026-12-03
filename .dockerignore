@@ -3,6 +3,8 @@ secrets
 *.db
 *.db-*
 backend/data
+backend/prebuilt
+frontend/public/demo
 **/__pycache__
 **/node_modules
 frontend/dist

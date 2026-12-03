@@ -13,11 +13,12 @@ import hashlib
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date as Date
 from typing import Any, Literal, Optional
 
 from pydantic import BaseModel, Field
 
-from .. import db
+from .. import db, telemetry
 from ..llm import LLMUnavailable, available_providers, bulk_capacity, complete_json, probe
 
 WORKERS = 5
@@ -109,7 +110,7 @@ def structured_facts(sources: list[dict], contact_names: list[str] | None = None
                               entity=entity, source_type=st, source_id=sid, quote=" ".join(name.split()[:25]), confidence=1.0))
         elif st == "calendar":
             name = s["title"] or ""
-            ftype = "treatment" if re.search(r"treatment|surgery|arthroscopy|consult|IME|therapy|chiropractic", name, re.I) else "client_event"
+            ftype = "treatment" if re.search(r"treatment|surgery|arthroscopy|consult|(?-i:\bIME\b)|therapy|chiropractic", name, re.I) else "client_event"
             facts.append(Fact(type=ftype, text=name, date=_date(meta.get("start_at")), source_type=st, source_id=sid,
                               quote=" ".join(name.split()[:25]), confidence=1.0))
         elif st == "expense":
@@ -229,9 +230,10 @@ KEYWORDS = [
     (r"\blien\b", "lien"), (r"self-insured|policy|coverage|UM/UIM|no-fault|limits?\b", "coverage"),
     (r"\bdemand\b", "demand"), (r"\boffer\b", "offer"), (r"surgery|arthroscopy|therapy|chiropractic|treat|MRI|imaging|EMG", "treatment"),
     (r"injur|tear|fracture|sprain|radiculopathy|concussion|impingement|diagnos", "injury"),
-    (r"complaint|summons|discovery|deposition|conference|subpoena|bill of particulars|IME", "filing"),
+    (r"(?<!chief )complaint|summons|discovery|deposition|conference|subpoena|bill of particulars|(?-i:\bIME\b)", "filing"),
     (r"contradict|discrepan|denies|three different|not investigated|problem|risk", "risk"),
     (r"worth|valuation|value", "valuation"), (r"out of work|wage|commission", "client_event"),
+    (r"collision|crash|rear-ended|\bstruck\b|slipped|tripped|\bfell\b", "client_event"),  # how the incident happened
 ]
 
 
@@ -269,19 +271,75 @@ def heuristic_facts(sources: list[dict]) -> list[Fact]:
     return facts
 
 
+# tolerant of OCR on faxes, which drops spaces and misreads letters ("Date olsevice:5/11/2023")
+DOS_RX = re.compile(r"(?:dat[ec]\s*o[fl1t]?\s*s[a-z]{2,6}ce|date\s*of\s*visit|visit\s*date|\bDOS\b)\s*[:;#.]?\s*"
+                    r"(\d{4}-\d{2}-\d{2}|\d{1,4}[/.:,]?\d{1,6}[/.:,]?\d{0,4})(?!\d)", re.I)
+
+
+def _valid(y: int, mo: int, d: int) -> str | None:
+    if not 1900 <= y <= 2100:
+        return None
+    try:
+        return Date(y, mo, d).isoformat()
+    except ValueError:
+        return None
+
+
+def _read_us_date(v: str) -> str | None:
+    """An M/D/YYYY date as fax OCR returns it: the separators may be read as . : , or dropped ("531/2024",
+    "11/292022", "8/20.2023"). Accepted only when exactly one reading is a real date ("112/2024" could be 1/12
+    or 11/2, so it is rejected)."""
+    digits = re.sub(r"\D", "", v)
+    seps = [i for i, ch in enumerate(v) if not ch.isdigit()]
+    if len(digits) < 6 or len(digits) > 8 or len(seps) > 2:
+        return None
+    # digit positions where the text itself shows a separator
+    cuts, n = [], 0
+    for ch in v:
+        if ch.isdigit():
+            n += 1
+        elif n not in cuts:
+            cuts.append(n)
+    y = int(digits[-4:])
+    md = digits[:-4]
+    found = set()
+    for k in range(1, len(md)):
+        if len(md[:k]) > 2 or len(md[k:]) > 2:
+            continue
+        # a separator the OCR did keep must sit where this reading puts one
+        if any(c not in (k, len(md)) for c in cuts):
+            continue
+        hit = _valid(y, int(md[:k]), int(md[k:]))
+        if hit:
+            found.add(hit)
+    return found.pop() if len(found) == 1 else None
+
+
+def _date_of_service(text: str) -> Optional[str]:
+    """The page's own date of service, if it states one (so a pre-incident record is dated as such)."""
+    m = DOS_RX.search(text or "")
+    if not m:
+        return None
+    v = m.group(1)
+    if "-" in v:
+        return v
+    return _read_us_date(v)
+
+
 def heuristic_doc_facts(doc: dict, pages: list[dict]) -> list[Fact]:
-    """Diagnosis / impression lines from medical and expert documents."""
+    """Diagnosis / impression lines from medical and expert documents, dated by the page's date of service."""
     facts, seen = [], set()
     if doc["doc_type"] not in ("medical_record", "bill", "expert_report"):
         return facts
     for p in pages:
+        dos = _date_of_service(p["text"])
         for line in p["text"].split("\n"):
             if re.search(r"impression|diagnos|ICD.?10|assessment", line, re.I) and 20 < len(line) < 200:
                 key = re.sub(r"\W", "", line.lower())[:60]
                 if key in seen:
                     continue
                 seen.add(key)
-                f = Fact(type="injury", text=line.strip()[:200], source_type="document", source_id=doc["id"], page=p["page"],
+                f = Fact(type="injury", text=line.strip()[:200], date=dos, source_type="document", source_id=doc["id"], page=p["page"],
                          quote=" ".join(line.split()[:25]), confidence=0.4)
                 f.fact_id = fact_id("document", doc["id"], p["page"], f.quote)
                 facts.append(f)
@@ -326,7 +384,7 @@ def run_extraction(progress=None) -> dict[str, int]:
     structured_types = ("custom_field", "task", "calendar", "expense", "matter")
     st_sources = [s for s in sources if s["source_type"] in structured_types]
     with db.tx() as c:
-        c.execute(f"DELETE FROM facts WHERE extractor='structured'")
+        c.execute("DELETE FROM facts WHERE extractor='structured'")
     names = [s["title"] for s in sources if s["source_type"] == "contact"]
     _save(structured_facts(st_sources, names), "structured", [])
     stats["structured"] = len(st_sources)
@@ -350,7 +408,7 @@ def run_extraction(progress=None) -> dict[str, int]:
                 progress(f"Extracting facts from notes and emails ({done[0]}/{len(batches)})")
 
         with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-            list(pool.map(one, batches))
+            list(pool.map(telemetry.carry(one), batches))
         stats["records"] += len(todo)
     elif todo:
         _save(heuristic_facts(todo), "heuristic", [(s["source_type"], s["source_id"], "all", s["sha256"]) for s in todo])
@@ -359,6 +417,7 @@ def run_extraction(progress=None) -> dict[str, int]:
     # documents, page chunks
     limited = use_llm and bulk_capacity() == "limited"
     stats["sampled_docs"] = 0
+    plan = []  # (doc, pages, extractor) for every document whose content changed
     for doc in db.query("SELECT * FROM documents ORDER BY received_at"):
         pages = db.query("SELECT page, text FROM doc_pages WHERE doc_id=? ORDER BY page", (doc["id"],))
         sample = limited and doc["doc_type"] != "bill" and len(pages) > 2 * SAMPLE_EDGE
@@ -370,30 +429,34 @@ def run_extraction(progress=None) -> dict[str, int]:
         if sample:  # Groq-only free tier: read the first and last pages (history, diagnoses, summaries); rest stays searchable
             pages = pages[:SAMPLE_EDGE] + pages[-SAMPLE_EDGE:]
             stats["sampled_docs"] += 1
-        facts: list[Fact] = []
-        used = expected
-        if use_llm:
-            chunks = _doc_page_chunks(doc, pages)
-            done = [0]
+        plan.append((doc, pages, expected))
 
-            def one(chunk):
-                try:
-                    out = (llm_extract_pages(doc, chunk, client), "llm")
-                except LLMUnavailable:
-                    out = (heuristic_doc_facts(doc, chunk), "heuristic")
-                done[0] += 1
-                if progress:
-                    progress(f"Reading {doc['name']} ({done[0]}/{len(chunks)} parts)")
-                return out
+    results: dict[str, tuple[list[Fact], str]] = {doc["id"]: ([], expected) for doc, _, expected in plan}
+    if use_llm:
+        # all chunks of all documents share one pool, so a local server's parallel slots stay busy;
+        # hosted calls are still paced by the rate limiters in llm.py
+        jobs = [(doc, chunk) for doc, pages, _ in plan for chunk in _doc_page_chunks(doc, pages)]
+        done = [0]
 
-            with ThreadPoolExecutor(max_workers=WORKERS) as pool:  # rate limiters in llm.py pace the calls
-                for chunk_facts, how in pool.map(one, chunks):
-                    facts += chunk_facts
-                    used = "heuristic" if how == "heuristic" else used
-            stats["doc_pages_read"] = stats.get("doc_pages_read", 0) + len(pages)
-            stats["doc_chunks"] += len(chunks)
-        else:
-            facts = heuristic_doc_facts(doc, pages)
+        def one(job):
+            doc, chunk = job
+            try:
+                out = (llm_extract_pages(doc, chunk, client), "llm")
+            except LLMUnavailable:
+                out = (heuristic_doc_facts(doc, chunk), "heuristic")
+            done[0] += 1
+            if progress:
+                progress(f"Reading documents ({done[0]}/{len(jobs)} parts)")
+            return out
+
+        with ThreadPoolExecutor(max_workers=WORKERS) as pool:
+            for (doc, _), (chunk_facts, how) in zip(jobs, pool.map(telemetry.carry(one), jobs), strict=True):
+                facts, used = results[doc["id"]]
+                results[doc["id"]] = (facts + chunk_facts, "heuristic" if how == "heuristic" else used)
+        stats["doc_pages_read"] = sum(len(pages) for _, pages, _ in plan)
+        stats["doc_chunks"] += len(jobs)
+    for doc, pages, _ in plan:
+        facts, used = results[doc["id"]] if use_llm else (heuristic_doc_facts(doc, pages), results[doc["id"]][1])
         with db.tx() as c:
             c.execute("DELETE FROM facts WHERE source_type='document' AND source_id=?", (doc["id"],))
         _save(facts, used, [("document", doc["id"], "all", doc["sha256"])])

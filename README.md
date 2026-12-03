@@ -1,6 +1,14 @@
 # ClearCase
 
+[![CI](https://github.com/hrushh22/ClearCase/actions/workflows/ci.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/ci.yml)
+[![Pages](https://github.com/hrushh22/ClearCase/actions/workflows/pages.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/pages.yml)
+[![Health](https://github.com/hrushh22/ClearCase/actions/workflows/health.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/health.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **A visual case digest for personal-injury firms, and a status page for the medical providers treating their clients on a lien.**
+
+**Try it:** [hrushh22.github.io/ClearCase](https://hrushh22.github.io/ClearCase/) opens a fictional case at once, at any hour,
+with no sign-up ([how](#the-always-on-demo)). Nothing in the demo is real.
 
 ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns about 200 records and 660 pages of documents (most of them scans) into one dashboard an attorney can absorb in about 90 seconds. Every number, date and sentence on screen opens the note, email, task or exact PDF page it came from, with the supporting text highlighted, including inside scans.
 
@@ -44,8 +52,11 @@ ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns a
 - **Provider assistant** (on each provider link): answers only from the claims the attorney approved and signed for
   that link. Nothing else is put in the prompt, so it cannot leak strategy, valuation or other providers' data. Anything
   else gets "I can't share that here. Please contact the firm."
-- **Voice**: tap the mic, speak, tap again. The recording is transcribed by Groq Whisper (`whisper-large-v3-turbo`, same
-  `GROQ_API_KEY`) and answered. The speaker toggle reads answers aloud using the browser's own voice. Audio is not stored.
+- **Voice**: tap the mic, speak, tap again. With a `GROQ_API_KEY` the server transcribes it with Groq Whisper
+  (`whisper-large-v3-turbo`). Without one, and always in the static demo, Whisper runs in the browser instead
+  (`whisper-tiny.en` through Transformers.js, about 41 MB downloaded from the Hugging Face Hub on first use, then
+  cached), so the audio never leaves the device. The speaker toggle reads answers aloud with the browser's own voice.
+  Audio is not stored either way.
 
 ## How it works
 
@@ -71,20 +82,30 @@ Clio API (GET only) → INGEST → own SQLite DB (raw records, sources, document
 | Bulk extraction, timeline milestones, KPI/injury reading | Mistral `mistral-small-latest` |
 | Verifier, Top-10 ranking, stage, share policy | Groq `openai/gpt-oss-120b` |
 | Vision / page understanding (failover) | Google Gemini, newest Flash model the key lists |
+| Any text job, no key (optional, tried last) | An open model on your machine via `LOCAL_LLM_URL`, e.g. llama.cpp + Qwen3.5-4B ([setup](docs/EVAL.md#llm-configurations)) |
 
-Failover on 429 or error: Gemini → Mistral → Groq. Per-provider rate limiters keep the run inside free-tier limits. Every call's tokens are logged (`GET /api/usage`). On free tiers, one Sapini run costs **$0**. At paid list prices, a full first run is estimated at a few cents to tens of cents (see `/api/usage` after a run). Re-opening costs nothing.
+Failover on 429 or error: Gemini → Mistral → Groq → local. Per-provider rate limiters keep the run inside free-tier limits. Every call's tokens are logged (`GET /api/usage`). On free tiers, one Sapini run costs **$0**. At paid list prices, a full first run is estimated at a few cents to tens of cents (see `/api/usage` after a run). Re-opening costs nothing.
 
 If no LLM key is set, ClearCase still runs end to end in a clearly labeled **heuristic mode** (rule-based extraction and ranking), so the UI never pretends AI ran when it didn't.
 
 ## Run it
 
-Requirements: Python 3.11+, Node 20+.
+**With Docker** (one command, http://localhost:8000):
 
 ```bash
-# 1. keys: paste values into .env (already created with every variable blank)
-# 2. backend
+docker compose up --build
+```
+
+With no `.env`, this loads a fictional demo case (see [Synthetic case files](#synthetic-case-files)) and runs in
+heuristic mode, so it works with no Clio account and no API keys. Set `CLIO_SOURCE=live` in `.env` to read Clio instead.
+
+**Without Docker.** Requirements: Python 3.12, Node 24.
+
+```bash
+# 1. keys (optional): cp .env.example .env and fill in what you have
+# 2. backend (exact, hash-locked versions; direct dependencies live in requirements.in)
 cd backend
-pip install -r requirements.txt
+pip install --require-hashes -r requirements.txt
 python -m uvicorn app.main:app --port 8000
 # 3. frontend (dev)
 cd ../frontend
@@ -100,9 +121,123 @@ The first sync OCRs about 520 scanned pages locally (roughly 5 to 10 s per page 
 
 **Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio". The demo and judging run on `CLIO_SOURCE=live`.
 
+**Fictional demo case.** `CLIO_SOURCE=fixture` reads a generated case from `backend/cases/<FIXTURE_CASE>/` (default `demo`)
+instead of Clio. Its PDFs are rendered on first use. The UI labels this "fictional demo case".
+
 Scripts: `python scripts/sync.py [--force]` (sync and build from the CLI), `python scripts/run_digest.py` (print the cached digest).
 
-Tests: `cd backend && python -m pytest -q`. They cover the read-only guard, waterfall math, the verifier (including OCR spacing noise) and signing.
+Tests and lint (the same checks CI runs on every push):
+
+```bash
+pip install --require-hashes -r backend/requirements-dev.txt
+ruff check backend scripts
+(cd backend && python -m pytest -q)        # read-only guard, waterfall math, verifier, signing, auth, X-Ray, case generator
+(cd frontend && npm test && npm run typecheck)   # includes checking the server's signatures in browser code
+```
+
+## Synthetic case files
+
+Real case files are confidential, so ClearCase is demonstrated and evaluated on generated ones. `backend/casegen`
+writes 19 fictional personal-injury cases: one showcase case (`demo`) and three evaluation splits (`dev-01..06` for
+tuning, `test-01..06` for reporting, `holdout-01..06` generated after the last rule change and scored once). Each case
+is a Clio-shaped bundle (custom fields, contacts, notes, emails, calls, tasks, calendar, expenses) plus 10 to 16 PDFs. About a third of the pages are image-only scans or faxes that have to be OCR'd.
+
+Each case deliberately contains some of 14 kinds of problems. Examples: a different date of loss in an adjuster's
+email, a stale provider total, a lien with transposed digits, a denied prior injury that the old records contradict,
+a provider who billed but sent no records, a recommended surgery that never happened, and a 6-month treatment gap.
+`gold.json` records the right answer for every case: key facts with exact source quotes, money, the planted issues,
+the stage, Q&A pairs and OCR ground truth. The app never reads it.
+
+```bash
+cd backend
+python -m casegen build     # regenerate backend/cases/*/case.json and gold.json (deterministic)
+python -m casegen render    # render the PDFs into backend/data/fixtures/
+python -m casegen check     # validate, then run the no-LLM pipeline against the gold
+```
+
+All people, companies, places and amounts are invented. Phone numbers use the 555-01xx fiction range and emails
+use reserved example domains. Details: [docs/SYNTHETIC_CASES.md](docs/SYNTHETIC_CASES.md).
+
+## Evaluation
+
+The full pipeline is scored against the gold answers of the generated cases. Rules are tuned on `dev`; `holdout`
+was generated after the last change and scored once. Heuristic mode (no LLM), holdout, real OCR: 100% of the
+explicitly stated planted issues found (28/28), 0 unplanned findings, 94% of key facts extracted with an exact source
+quote, and stage, incident date and every money figure exact. The hardest planted issue (a denied prior injury that
+only an old faxed record contradicts) was found in 1 of 3 holdout cases, and 3 of 3 with perfect OCR.
+
+What the evaluation changed: stage accuracy 67% → 100% and lien accuracy 67% → 100% on test (rule fixes), and OCR
+character error on office scans 2.2% → 0.1% (a misbehaving line-angle classifier turned off). CI re-runs the
+evaluation on all 19 cases on every push and fails below the thresholds in `backend/evals/gates.json`. Method, full
+table and known limits: [docs/EVAL.md](docs/EVAL.md).
+
+Chat retrieval: hybrid search (word overlap fused with bge-small embeddings) puts the answer in the chat's context for
+94% of paraphrased holdout questions, up from 88% with word overlap, while sending 26 items instead of 34. With no
+model connected, chat still answers with the 3 best-matching verified facts, cited. Provider leakage: 1,760
+adversarial prompts against 88 provider links, with a model that repeats everything it was shown, found no
+privileged text on any link the attorney didn't explicitly confirm.
+
+## Use it from an AI assistant (MCP)
+
+ClearCase is also a [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI assistant (Cursor, the MCP Inspector or
+any other MCP client) can work on the case with the same verified, cited data as the dashboard. All seven
+tools are read-only (annotated `readOnlyHint`); none syncs, saves, shares or signs anything.
+
+| Tool | Returns |
+|---|---|
+| `case_overview` | matter, stage with its evidence, incident date, SOL, case value, coverage, specials, each provider's balance |
+| `search_case` | the verified facts and X-Ray issues that best match a question (hybrid retrieval), each with its source |
+| `ask_case` | a direct answer with numbered citations (the cited best-matching facts when no model is connected) |
+| `list_issues` | contradictions, amount mismatches, missing evidence and timeline gaps, with the evidence for each |
+| `case_timeline` | dated events in order, optionally between two dates |
+| `read_source` | the text of a cited note, email or task, or one page of a document, to check a quote in context |
+| `settlement_waterfall` | fee, costs, each lien in the saved payment order and the client's net for a gross amount |
+
+Every result carries `source_type`, `source_id`, `page` and the exact `quote`. The tests read every citation the tools
+return on the demo case back through `read_source` and check that the quoted words are there.
+
+**Desktop clients** (stdio): add this to the client's MCP config (the `mcpServers` format most clients use, e.g.
+Cursor's `.cursor/mcp.json`), then restart it:
+
+```json
+{
+  "mcpServers": {
+    "clearcase": {
+      "command": "/absolute/path/to/your/venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "env": { "PYTHONPATH": "/absolute/path/to/ClearCase/backend" }
+    }
+  }
+}
+```
+
+It reads the same `.env` and database as the app, so run a sync first (or set `CLIO_SOURCE=fixture` for the demo case).
+
+**Over HTTP**: the running app serves `POST /mcp` (Streamable HTTP, stateless JSON). It needs the same sign-in as the
+API (`Authorization: Bearer <session token>`); `MCP_PUBLIC=1` opens it without sign-in, and only takes effect while
+the app serves the fictional demo case. Requests must name this server in `Host`, and in `Origin` when a browser
+sends one (DNS-rebinding protection; add hostnames in `MCP_ALLOWED_HOSTS`). Each client gets 60 calls per minute. Try it with
+`npx @modelcontextprotocol/inspector` and the URL `http://localhost:8000/mcp`. Tool calls appear on `/status` with
+their latency.
+
+## Status page, tracing and rate limits
+
+- **`/#/status`** (public, no sign-in) shows whether the server is up, the build commit, the data source, the digest's
+  age, which models are connected, the retrieval method, p50/p95 latency per API route, pipeline stage and model
+  provider, rate-limit refusals and memory. Its JSON is `GET /api/health/details`. Nothing about the case is on it.
+- **OpenTelemetry traces**: one span per API request (named by route template, never the URL, since links and
+  tokens travel in paths), per pipeline stage, per OCR'd page, per model call (with token counts), per retrieval
+  and per MCP tool call.
+  Spans stay in memory for `/status`; `OTEL_TRACES_EXPORTER=otlp` and `OTEL_EXPORTER_OTLP_ENDPOINT=...` send them to
+  any OTLP collector (Jaeger, Grafana Tempo...), `=console` prints them.
+- **Rate limits** per client address, for the routes that spend model calls, CPU or password attempts: chat 10 per
+  minute and 200 per day, voice 5 per minute and 60 per day, sync 3 per 10 minutes, sign-in and sign-up 10 per 5
+  minutes, MCP 60 per minute and 2,000 per day. A refusal is HTTP 429 with `Retry-After`. Behind a proxy that appends the client address to
+  `X-Forwarded-For`, set `TRUST_PROXY=1` (on by default on Render, so visitors don't share the proxy's limits).
+  `RATE_LIMITS=0` turns them off.
+
+Measured on the demo case (16 GB Apple M4, no model): a whole sync takes 1.1 s once OCR is cached; a chat question
+7.7 ms median and 10.9 ms p95; opening the dashboard 4 ms.
 
 ## Host it (GitHub Pages + Hugging Face Space)
 
@@ -132,12 +267,32 @@ link is refreshed: changed items are re-signed, items that no longer apply are w
 for categories the attorney already shared (status, what the firm needs, visits, the office's own bill). The provider
 page checks for updates every 30 seconds and shows each change in its "Case movement" feed.
 
+### The always-on demo
+
+The public demo runs on free hosting, where the server sleeps after 15 idle minutes and takes about 30 seconds to wake.
+So it has two halves:
+
+- **Static demo (GitHub Pages).** `.github/workflows/pages.yml` builds the app with `VITE_STATIC_DEMO=1` and records
+  every API answer it needs from the fictional case (`backend/app/static_demo.py`) into the site. It opens in a fraction
+  of a second at any hour. Time travel, PDF highlights, the settlement waterfall, chat (word-overlap ranking over the
+  verified facts, the same as the server's) and voice all work in the browser; saving and sharing say they need the live
+  server. The site is re-recorded weekly so "days ago" stays true.
+- **Live demo (the Docker image, e.g. a free Render web service).** The image builds the fictional case at build time
+  (`python -m app.prebuilt`, including the OCR) and installs it on first start, so a cold server serves it at once
+  and never runs OCR. `PUBLIC_DEMO=1` (honoured only with `CLIO_SOURCE=fixture`) adds one-click sign-in as a shared
+  demo attorney, opens the MCP endpoint, and turns off rebuilds and provider emails. The static demo pings it in the
+  background and offers **Go live** once it answers.
+
+Every push runs the static demo in a fresh Chrome against a public-demo server (`frontend/e2e/demo.mjs`, including a
+spoken question through a fake microphone). `.github/workflows/health.yml` checks both halves every six hours from
+outside (`scripts/check_deploy.py`), records how long the server took to wake, and opens an issue if either is down.
+
 ## Honest limits
 
 - **This is signed selective disclosure, not zero-knowledge.** A provider can verify that each shared claim came from the firm unaltered (Ed25519) and was cut from a specific source (`source_hash`, so the firm can later reveal the source and anyone can check it). That gives the practical benefit of ZK sharing: verify a claim without seeing the file. It is not a ZK-SNARK. Range proofs (for example "coverage ≥ your bill") and Merkle inclusion proofs are on the roadmap.
 - Fee %, lien reductions and payment order are not in the data, so they are adjustable assumptions. Provider bills may overlap with amounts already paid by no-fault or Medicaid; the waterfall lets the attorney untick lines.
 - OCR on low-quality scans can miss text. When the exact quote cannot be located, the viewer opens the right page without a box and says so.
-- See [NOTES_FOR_JUDGES.md](NOTES_FOR_JUDGES.md) and [DATA_NOTES.md](DATA_NOTES.md).
+- See [NOTES_FOR_JUDGES.md](docs/hackathon/NOTES_FOR_JUDGES.md) and [DATA_NOTES.md](docs/hackathon/DATA_NOTES.md).
 
 ## Where data lives
 
@@ -148,12 +303,19 @@ Clio is input only. Everything ClearCase stores lives in its own SQLite file (`c
 ```
 backend/app/        main.py (API), clio_client.py (GET-only), clio_auth.py, source.py (live + mirror),
                     ingest.py, documents.py (OCR + highlight locator), llm.py (routing, failover, cache),
-                    digest.py (pipeline + cache), waterfall.py, signing.py, sharing.py
+                    digest.py (pipeline + cache), chat.py + embed.py (retrieval), waterfall.py, signing.py,
+                    sharing.py, ratelimit.py, telemetry.py (OpenTelemetry), health.py (/status),
+                    mcp_server.py (MCP tools, stdio + HTTP)
+backend/evals/      evaluation runner, verifier benchmark, retrieval benchmark, leakage suite (docs/EVAL.md)
 backend/app/agents/ extraction, verifier, kpi, stage, priority, timeline (+ injuries), share_policy, code_agents
 backend/app/xray/   Case X-Ray: common, contradictions, gaps, evidence_quality (+ injury map), graph, stress_test, service, routes
-backend/tests/      read-only guard, waterfall, verifier, signing
+backend/tests/      read-only guard, waterfall, verifier, signing, chat, X-Ray, accounts, tracing, MCP
 frontend/src/       pages (Dashboard, ShareBuilder, ProviderPortal) and components (Snapshot, KpiCards,
                     Waterfall, Tracker, Timeline with time travel, Top10, Attention, ChangesFeed, Injuries,
                     Heatmap, DigDeep, SourceViewer with pdf.js highlight overlay, ProviderView)
 scripts/            sync.py, run_digest.py, ocr_documents.py
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

@@ -27,6 +27,15 @@ from .scenario import provider_waterfall, waterfall_text
 from .signing import public_key_b64, sign_claim
 
 AUTO_CATEGORIES = {"status", "needs", "treatment", "bills"}  # new items in these flow to an approved link automatically
+# case strategy (value, offers, risk notes) and other providers' money: shared only when the attorney confirms it
+PRIVILEGED_CATEGORIES = {"strategy", "other_providers"}
+
+
+class PrivilegedShare(ValueError):
+    def __init__(self, texts: list[str]):
+        self.texts = texts
+        super().__init__("These items are case strategy or another provider's money: " + "; ".join(t[:80] for t in texts)
+                         + ". Confirm with allow_privileged=true to share them anyway.")
 
 
 def _now() -> datetime:
@@ -62,7 +71,8 @@ def _event(c, token: str, summary: str, kind: str = "provider_update") -> None:
               (db.now_iso(), kind, summary, None, token))
 
 
-def create_link(digest: dict, provider_id: str, approved_ids: list[str], days: int = 30, waterfall: dict | None = None) -> dict:
+def create_link(digest: dict, provider_id: str, approved_ids: list[str], days: int = 30, waterfall: dict | None = None,
+                allow_privileged: bool = False) -> dict:
     providers = {p["id"]: p for p in provider_contacts(db.get_setting("bundle", {}))}
     provider = providers.get(provider_id)
     if not provider:
@@ -70,6 +80,9 @@ def create_link(digest: dict, provider_id: str, approved_ids: list[str], days: i
     # re-derive items server-side; the client only sends ids, never claim text
     items = _items(digest, provider)
     approved = {k: items[k] for k in approved_ids if k in items}
+    privileged = [v["text"] for v in approved.values() if v["category"] in PRIVILEGED_CATEGORIES]
+    if privileged and not allow_privileged:
+        raise PrivilegedShare(privileged)  # one mis-click must not send the case value to a provider
     token = secrets.token_urlsafe(18)
     expires = (_now() + timedelta(days=days)).isoformat()
     categories = sorted({v["category"] for v in approved.values()})

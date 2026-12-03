@@ -1,0 +1,2238 @@
+{
+ "case_id": "holdout-01",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-holdout-01",
+   "display_number": "24376-Vasquez",
+   "description": "Owen Vasquez v. Freshway Grocers - premises injury 2025-06-19",
+   "status": "Open",
+   "open_date": "2025-06-24",
+   "close_date": null,
+   "statute_of_limitations": "2027-06-19",
+   "stage": "Demand",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Owen Vasquez"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-06-19"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Freshway Grocers, 2464 Wexford Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 270000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$500,000 per occurrence"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Ironwood Casualty Company"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "IC-33-486881"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Verdant Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Premises liability: wet floor with no warning sign; store disputes notice"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 34644.85
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 3780.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Owen Vasquez",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "owen.vasquez@example.net",
+    "phone": "(555) 0109-7534",
+    "address": "3776 Juniper Court, Port Calder, CA 94379",
+    "date_of_birth": "1977-06-06",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Freshway Grocers",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0170-3919",
+    "address": "Freshway Grocers, 2464 Wexford Road, Port Calder, CA",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (property owner)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Hana Whitcombe",
+    "type": "Person",
+    "title": null,
+    "company": "Freshway Grocers",
+    "email": null,
+    "phone": "(555) 0117-7495",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Store manager",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Ironwood Casualty Company",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@ironwood.example.com",
+    "phone": "(555) 0124-6089",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Daniel Dorsey",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Ironwood Casualty Company",
+    "email": "ddorsey@ironwood.example.com",
+    "phone": "(555) 0160-9299",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Pinecrest Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@pinecrest.example.org",
+    "phone": "(555) 0108-7449",
+    "address": "9373 Granary Street, Port Calder, CA 94039",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Copperline Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@copperline.example.org",
+    "phone": "(555) 0185-3948",
+    "address": "7275 Granary Street, Port Calder, CA 94559",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Lucia Adeyemi",
+    "type": "Person",
+    "title": "MD",
+    "company": "Copperline Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Northwind Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@northwind.example.org",
+    "phone": "(555) 0187-1815",
+    "address": "9036 Linden Street, Port Calder, CA 94306",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Harrowgate Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0175-9915",
+    "address": "6274 Fennel Avenue, Port Calder, CA 94045",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Verdant Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@verdant.example.org",
+    "phone": "(555) 0127-7983",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Maple and Rye Bakery",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0130-2164",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Owen Vasquez",
+    "detail": "The incident happened on June 19, 2025 at about 6:55 pm at Freshway Grocers, 2464 Wexford Road. Owen slipped on standing water near the produce aisle at Freshway Grocers and fell onto his left side. No warning sign was posted. He was seen at Pinecrest Medical Center the same day. Reported injuries: left ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation. Owen denies any prior injuries to his back. He works as a shift supervisor at Maple and Rye Bakery and has been out of work since the incident. Health coverage is through Verdant Health Plan. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-06-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Pinecrest Medical Center emergency department treated Owen for left ankle bimalleolar fracture.",
+    "date": "2025-06-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Adeyemi recommended open reduction and internal fixation surgery of the left ankle at the first visit. Owen underwent the open reduction and internal fixation surgery of the left ankle on 6/27/2025; treatment notes report no complications.",
+    "date": "2025-06-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Liability investigation",
+    "detail": "Photos from the client show standing water and no warning sign near the produce aisle at Freshway Grocers. Freshway Grocers provided its incident report and the names of two employees on shift.",
+    "date": "2025-07-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Owen returned to work at Maple and Rye Bakery after 4 weeks out of work at $945 per week; lost wages total $3,780.00.",
+    "date": "2025-07-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Pinecrest Medical Center on 7/18/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Adeyemi reviewed the MRI and continued physical therapy.",
+    "date": "2025-07-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Owen continues physical therapy at Northwind Physical Therapy twice a week. He reports lifting at home is still limited.",
+    "date": "2025-07-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Owen continues physical therapy at Northwind Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2025-08-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment resumed",
+    "detail": "Owen resumed treatment with Dr. Adeyemi after a long break; he said he could not take time off work.",
+    "date": "2026-03-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2026-04-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Owen finished physical therapy at Northwind Physical Therapy and keeps up a home program; he still sees Dr. Adeyemi for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2026-04-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Procedure completed",
+    "detail": "Owen underwent the L4-L5 epidural steroid injection at Copperline Orthopedic Associates on 5/14/2026 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-05-17",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Owen finished physical therapy at Northwind Physical Therapy and keeps up a home program; he still sees Dr. Adeyemi for follow-up treatment. He reports sleep is still interrupted by pain.",
+    "date": "2026-05-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Discharged from care",
+    "detail": "Dr. Adeyemi released Owen from active care with a home exercise program.",
+    "date": "2026-06-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 7/3/2026:\n- Pinecrest Medical Center, emergency care: $6,257.27\n- Copperline Orthopedic Associates, 7 visits: $28,387.58",
+    "date": "2026-07-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Demand",
+    "detail": "Demand package served on Ironwood Casualty Company demanding $432,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-10-26",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Owen Vasquez",
+    "body": "Please be advised this office represents Owen Vasquez for injuries from the incident of June 19, 2025 involving your insured, Freshway Grocers. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-06-25",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Owen Vasquez",
+    "body": "We acknowledge your representation of Owen Vasquez. This matter is set up under claim number IC-33-486881. Please send medical specials and records when available.",
+    "date": "2025-07-01",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Owen Vasquez",
+    "body": "Please send complete records and an itemized bill for Owen Vasquez, date of birth 6/6/1977, for all dates of service beginning 6/23/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Copperline Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Records request - Owen Vasquez",
+    "body": "Please send complete records and an itemized bill for Owen Vasquez, date of birth 6/6/1977, for all dates of service beginning 6/19/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-05",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Pinecrest Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-33-486881 - date of loss",
+    "body": "Per the store's policy claim file, the incident occurred on 6/24/2025; please confirm the date of loss with your client.",
+    "date": "2025-07-11",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim IC-33-486881",
+    "body": "Ironwood Casualty Company confirmed in writing general liability limits of $500,000 per occurrence for Freshway Grocers. The declarations page is attached.",
+    "date": "2025-07-28",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Owen Vasquez",
+    "body": "Please send complete records and an itemized bill for Owen Vasquez, date of birth 6/6/1977, for all dates of service beginning 7/14/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-28",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Northwind Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Owen Vasquez",
+    "body": "Records for Owen Vasquez are attached.",
+    "date": "2025-07-31",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Pinecrest Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Owen Vasquez",
+    "body": "Records for Owen Vasquez are attached.",
+    "date": "2025-08-07",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Copperline Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Owen Vasquez",
+    "body": "Records for Owen Vasquez are attached.",
+    "date": "2025-08-27",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Northwind Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Owen Vasquez",
+    "body": "Verdant Health Plan lien asserted at $2,657.14 for claims paid through 9/1/2025. An itemization is attached.",
+    "date": "2025-09-06",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Verdant Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "PhoneCommunication",
+    "subject": "Call with Owen",
+    "body": "Owen called with a new cell number; contact record updated.",
+    "date": "2025-10-01",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Owen Vasquez",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "PhoneCommunication",
+    "subject": "Call with Owen",
+    "body": "Owen asked whether he can post about the case online; advised his not to.",
+    "date": "2026-01-13",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Owen Vasquez",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call from Owen",
+    "body": "Owen asked whether his employer can see the file; explained confidentiality.",
+    "date": "2026-05-05",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Owen Vasquez",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call from Owen",
+    "body": "Owen confirmed he received the copies of his signed authorizations.",
+    "date": "2026-08-11",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Owen Vasquez",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "EmailCommunication",
+    "subject": "Update for Owen",
+    "body": "Sent Owen a written update on the file and next steps.",
+    "date": "2026-11-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Owen Vasquez",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-10-26",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-10-26",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Vasquez v. Freshway Grocers",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-06-19",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Owen Vasquez - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-07-01",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-07-01",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Pinecrest Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-02",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-02",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Copperline Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-07",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-07",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Northwind Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-03",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-03",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Copperline Orthopedic Associates - Send updated itemized billing ledger (second request)",
+    "description": "First request went out with the records request.",
+    "due_at": "2026-11-03",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2025-06-23T10:00:00-08:00",
+    "end_at": "2025-06-23T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the left ankle",
+    "description": "",
+    "start_at": "2025-06-27T07:00:00-08:00",
+    "end_at": "2025-06-27T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Northwind Physical Therapy",
+    "description": "",
+    "start_at": "2025-07-14T14:00:00-08:00",
+    "end_at": "2025-07-14T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "L4-L5 epidural steroid injection - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2026-05-14T07:00:00-08:00",
+    "end_at": "2026-05-14T08:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-4",
+    "date": "2025-07-05",
+    "total": 647.4,
+    "note": "Copperline Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-07-08",
+    "total": 1660.87,
+    "note": "Pinecrest Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-07-09",
+    "total": 2915.65,
+    "note": "Pinecrest Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-07-17",
+    "total": 23930.06,
+    "note": "Copperline Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-08-05",
+    "total": 1680.75,
+    "note": "Pinecrest Medical Center treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-08-08",
+    "total": 44.5,
+    "note": "Records copy fee - Northwind Physical Therapy"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-08-19",
+    "total": 330.35,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-08-30",
+    "total": 35.73,
+    "note": "Records copy fee - Copperline Orthopedic Associates"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-09-01",
+    "total": 54.83,
+    "note": "Records copy fee - Pinecrest Medical Center"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-03-29",
+    "total": 248.04,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-04-22",
+    "total": 332.95,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-05-29",
+    "total": 2655.34,
+    "note": "Copperline Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-06-30",
+    "total": 243.44,
+    "note": "Copperline Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-06-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Owen Vasquez",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 6/6/1977",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Maple and Rye Bakery",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: shift supervisor",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Verdant Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: June 19, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Freshway Grocers, 2464 Wexford Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Owen slipped on standing water near the produce aisle at Freshway Grocers and fell onto his left side. No",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "warning sign was posted.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? left ankle; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-06-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Owen Vasquez retains Ellery Whitlock Injury Law to pursue claims arising from the incident of June 19,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Pinecrest Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-07-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8942 Mill Pond Road, Port Calder, CA 94924  |  Phone (555) 0157-5021  |  Fax (555) 0126-3328",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a fall today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8942 Mill Pond Road, Port Calder, CA 94924  |  Phone (555) 0157-5021  |  Fax (555) 0126-3328",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Pinecrest Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-07-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Pinecrest Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1475 Fennel Avenue, Port Calder, CA 94307  |  Phone (555) 0199-1072  |  Fax (555) 0126-2694",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    Account: 3503587",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "6/19/2025   emergency department visit   $2,915.65",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "6/19/2025   x-ray imaging   $1,660.87",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "7/18/2025   MRI lumbar spine   $1,680.75",
+       "s": "mono",
+       "x": 60.0,
+       "y": 162.4
+      },
+      {
+       "t": "Total charges: $6,257.27",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Copperline Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-06-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 136/85, pulse 71, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 6/19/2025. Owen slipped on standing water near the produce aisle at Freshway Grocers",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "and fell onto his left side.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 7/28/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 123/79, pulse 81, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 3/15/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 123/83, pulse 74, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 4/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 124/85, pulse 77, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6645 Fennel Avenue, Port Calder, CA 94996  |  Phone (555) 0198-3585  |  Fax (555) 0140-3362",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/18/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 129/86, pulse 72, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Copperline Orthopedic Associates - Operative Report 6-27-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-07-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2133 Quarry Lane, Port Calder, CA 94294  |  Phone (555) 0111-1018  |  Fax (555) 0187-9911",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 6/27/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the left ankle.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Copperline Orthopedic Associates - Operative Report 5-14-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-05-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Copperline Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3942 Wexford Road, Port Calder, CA 94998  |  Phone (555) 0102-8760  |  Fax (555) 0184-4325",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 5/14/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Lucia Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Northwind Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-06-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northwind Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9839 Juniper Court, Port Calder, CA 94751  |  Phone (555) 0140-3054  |  Fax (555) 0132-9490",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 7/14/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 9 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Northwind Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9839 Juniper Court, Port Calder, CA 94751  |  Phone (555) 0140-3054  |  Fax (555) 0132-9490",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 8/14/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 9 of 18. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Verdant Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-09-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Verdant Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Owen Vasquez    Date of injury: 6/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,657.14",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Ironwood Casualty Company - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-07-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ironwood Casualty Company",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim IC-33-486881    Our insured: Freshway Grocers",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms general liability limits of $500,000 per occurrence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Daniel Dorsey, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Harrowgate Family Medicine - Records 2024.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-13T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Harrowgate Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "118 Linden Street, Port Calder, CA 94940  |  Phone (555) 0178-9795",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Owen Vasquez    DOB: 6/6/1977    Date of service: 4/16/2024",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Celeste Okafor",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: low back pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: lumbar strain (S39.012A) after lifting boxes at work.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Maple and Rye Bakery - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-08-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Maple and Rye Bakery",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Owen Vasquez is employed as a shift supervisor at $945 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 4 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Demand Letter - Ironwood Casualty Company.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-10-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Owen Vasquez    Claim IC-33-486881    Date of loss 6/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $432,000 to settle all claims of Owen Vasquez.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $34,644.85; lost wages total $3,780.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

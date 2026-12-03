@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Cite } from "./SourceViewer";
 import { api } from "../lib/api";
+import { speechToText } from "../lib/speech";
+import SUGGESTIONS from "../lib/suggestions.json";
 
 type Msg = { role: "user" | "assistant"; text: string; citations?: any[]; offline?: boolean };
 
-const SUGGEST = {
-  attorney: ["What changed recently?", "When did we last talk to the client?", "What's the Medicaid lien?", "Why is liability a problem?"],
-  provider: ["Is the case still active?", "What does the firm need from my office?", "What is my balance on file?", "When is the next visit?"],
-};
+// shared with the static demo export, which answers these ahead of time (backend/app/static_demo.py)
+const SUGGEST: { attorney: string[]; provider: string[] } = SUGGESTIONS;
 
 /** Floating assistant, bottom-right. mode "attorney" = verified case facts with citations; "provider" = this link's shared items only. */
 export default function ChatWidget({ mode, token, firm }: { mode: "attorney" | "provider"; token?: string; firm?: string }) {
@@ -20,6 +20,7 @@ export default function ChatWidget({ mode, token, firm }: { mode: "attorney" | "
   const [secs, setSecs] = useState(0);
   const [speak, setSpeak] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [note, setNote] = useState("");
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<any>(null);
@@ -67,11 +68,11 @@ export default function ChatWidget({ mode, token, firm }: { mode: "attorney" | "
         clearInterval(timer.current);
         const blob = new Blob(chunks.current, { type: mr.mimeType || "audio/webm" });
         if (blob.size < 1200) { setRec("idle"); setErr("Didn't catch that. Hold the mic a little longer."); return; }
-        setRec("transcribing");
+        setRec("transcribing"); setNote("Transcribing…");
         try {
-          const r = await api.transcribe(blob, mode === "provider" ? token : undefined);
+          const text = await speechToText(blob, mode === "provider" ? token : undefined, setNote);
           setRec("idle");
-          if (r.text) ask(r.text); else setErr("Didn't catch any words. Try again?");
+          if (text) ask(text); else setErr("Didn't catch any words. Try again?");
         } catch (e: any) { setRec("idle"); setErr(`Voice failed: ${e.message}`); }
       };
       recorder.current = mr;
@@ -153,7 +154,7 @@ export default function ChatWidget({ mode, token, firm }: { mode: "attorney" | "
                   : <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="9" y="2" width="6" height="12" rx="3" /><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3" /></svg>}
               </button>
             )}
-            <input value={rec === "recording" ? `Listening… ${secs}s (tap ■ to send)` : rec === "transcribing" ? "Transcribing…" : input}
+            <input value={rec === "recording" ? `Listening… ${secs}s (tap ■ to send)` : rec === "transcribing" ? note : input}
               onChange={(e) => setInput(e.target.value)} disabled={rec !== "idle"} placeholder="Ask about this case…"
               className="min-w-0 flex-1 rounded-full border px-4 py-2 text-sm outline-none focus:border-rose-400 disabled:bg-slate-50" />
             <button disabled={!input.trim() || busy || rec !== "idle"} className="grad-bg flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white shadow transition hover:scale-105 disabled:opacity-40" aria-label="Send">

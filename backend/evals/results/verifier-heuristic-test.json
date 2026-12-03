@@ -1,0 +1,76 @@
+{
+ "config": "heuristic",
+ "split": "test",
+ "commit": "d830fac-dirty",
+ "pairs": 270,
+ "true": 120,
+ "models": [],
+ "true_accepted": {
+  "code": 1.0
+ },
+ "false_caught": {
+  "amount": {
+   "n": 49,
+   "code": 1.0
+  },
+  "date": {
+   "n": 42,
+   "code": 0.4524
+  },
+  "side": {
+   "n": 20,
+   "code": 1.0
+  },
+  "provider": {
+   "n": 33,
+   "code": 1.0
+  },
+  "meaning": {
+   "n": 6,
+   "code": 0.0
+  }
+ },
+ "examples_missed_by_code": [
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Daniel denies any prior injuries to his neck or back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "left knee arthroscopy with partial meniscectomy recommended 2025-12-10",
+   "quote": "Dr. Varga recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy.",
+   "change": "date"
+  },
+  {
+   "claim": "Released from care around 2026-01-14",
+   "quote": "Dr. Varga released Daniel from active care with a home exercise program.",
+   "change": "date"
+  },
+  {
+   "claim": "Demand of $50,000 served 2026-10-14",
+   "quote": "Demand package served on Lanternfield Mutual demanding $50,000 to settle all claims.",
+   "change": "date"
+  },
+  {
+   "claim": "Latest offer $20,500 on 2026-12-27",
+   "quote": "Lanternfield Mutual increased its offer to $20,500.",
+   "change": "date"
+  },
+  {
+   "claim": "Initial offer $11,000 on 2026-11-22",
+   "quote": "Lanternfield Mutual made an initial offer of $11,000 to resolve the claim.",
+   "change": "date"
+  },
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Andre denies any prior injuries to his back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "L4-L5 epidural steroid injection recommended 2026-10-06",
+   "quote": "Dr. Moravec recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+   "change": "date"
+  }
+ ],
+ "true_rejected_by_code": []
+}

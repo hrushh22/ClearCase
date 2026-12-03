@@ -1,0 +1,2098 @@
+{
+ "case_id": "holdout-04",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-holdout-04",
+   "display_number": "90194-Navarro",
+   "description": "Nikhil Navarro v. Ines Tremaine - motor vehicle injury 2026-02-25",
+   "status": "Open",
+   "open_date": "2026-02-27",
+   "close_date": null,
+   "statute_of_limitations": "2028-02-25",
+   "stage": "Treatment",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Nikhil Navarro"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2026-02-25"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Calder Boulevard and Mill Pond Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 82000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$50,000 per person / $100,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Silverkey Indemnity"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "SI-35-704164"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Bluehaven Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Disputed signal: defendant says the light was yellow"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Active treatment"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 9602.93
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 7740.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Nikhil Navarro",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "nikhil.navarro@example.net",
+    "phone": "(555) 0152-4381",
+    "address": "1601 Juniper Court, Port Calder, CA 94474",
+    "date_of_birth": "1964-03-28",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Ines Tremaine",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "8167 Fennel Avenue, Port Calder, CA 94291",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Felix Hartigan",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0137-3521",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Silverkey Indemnity",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@silverkey.example.com",
+    "phone": "(555) 0106-2109",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Rosa Alvarado",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Silverkey Indemnity",
+    "email": "ralvarado@silverkey.example.com",
+    "phone": "(555) 0110-2125",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Valemont Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@valemont.example.org",
+    "phone": "(555) 0146-5134",
+    "address": "4067 Harbor Avenue, Port Calder, CA 94531",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Northwind Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@northwind.example.org",
+    "phone": "(555) 0170-5569",
+    "address": "9029 Fennel Avenue, Port Calder, CA 94201",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Kofi Moravec",
+    "type": "Person",
+    "title": "MD",
+    "company": "Northwind Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Dunmore Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@dunmore.example.org",
+    "phone": "(555) 0156-2662",
+    "address": "5541 Mill Pond Road, Port Calder, CA 94090",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Cedarholm Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@cedarholm.example.org",
+    "phone": "(555) 0100-6849",
+    "address": "3871 Juniper Court, Port Calder, CA 94076",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Brightmoor Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@brightmoor.example.org",
+    "phone": "(555) 0106-2162",
+    "address": "6456 Seaview Drive, Port Calder, CA 94966",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Bluehaven Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@bluehaven.example.org",
+    "phone": "(555) 0168-9972",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Northbank Credit Union",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0154-7237",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Nikhil Navarro",
+    "detail": "The collision happened on February 25, 2026 at about 6:55 pm at Calder Boulevard and Mill Pond Road. Nikhil was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Ines Tremaine's 2020 Subaru Outback entered against the signal and struck the driver's side of his 2021 Toyota RAV4. He was seen at Valemont Medical Center the same day. Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion. Nikhil denies any prior injuries to his neck or back. He works as a member services representative at Northbank Credit Union and has been out of work since the collision. Health coverage is through Bluehaven Health Plan. Client's own auto policy with Lanternfield Mutual includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2026-02-27",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Valemont Medical Center emergency department treated Nikhil for left shoulder superior labral tear.",
+    "date": "2026-03-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Felix Hartigan, who confirmed Ines Tremaine entered the intersection against the signal. Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+    "date": "2026-03-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the left shoulder at Dunmore Imaging on 3/19/2026 showed superior labral tear extending to the biceps anchor. Dr. Moravec reviewed the MRI and continued physical therapy.",
+    "date": "2026-03-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Nikhil continues physical therapy at Cedarholm Physical Therapy twice a week. He is also treating at Brightmoor Chiropractic for his neck and back. He reports pain is a 6 out of 10.",
+    "date": "2026-04-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Return to work",
+    "detail": "Nikhil returned to work at Northbank Credit Union after 9 weeks out of work at $860 per week; lost wages total $7,740.00.",
+    "date": "2026-05-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Nikhil continues physical therapy at Cedarholm Physical Therapy twice a week. He reports sleep is still interrupted by pain.",
+    "date": "2026-05-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Moravec recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy.",
+    "date": "2026-06-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Nikhil finished physical therapy at Cedarholm Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2026-06-13",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Nikhil finished physical therapy at Cedarholm Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2026-07-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Nikhil finished physical therapy at Cedarholm Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports range of motion is improving slowly.",
+    "date": "2026-08-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Nikhil finished physical therapy at Cedarholm Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports pain is a 6 out of 10.",
+    "date": "2026-09-27",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Treatment update",
+    "detail": "Nikhil finished physical therapy at Cedarholm Physical Therapy and keeps up a home program; he still sees Dr. Moravec for follow-up treatment. He reports range of motion is improving slowly.",
+    "date": "2026-10-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 11/22/2026:\n- Valemont Medical Center, emergency care: $4,162.17\n- Northwind Orthopedic Associates, 5 visits: $1,190.83\n- Dunmore Imaging, MRI: $2,536.97\n- Brightmoor Chiropractic, 11 visits: $1,059.41",
+    "date": "2026-11-22",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Nikhil Navarro",
+    "body": "Please be advised this office represents Nikhil Navarro for injuries from the collision of February 25, 2026 involving your insured, Ines Tremaine. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2026-02-28",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Rosa Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Nikhil Navarro",
+    "body": "We acknowledge your representation of Nikhil Navarro. This matter is set up under claim number SI-35-704164. Please send medical specials and records when available.",
+    "date": "2026-03-08",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Rosa Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Records request - Nikhil Navarro",
+    "body": "Please send complete records and an itemized bill for Nikhil Navarro, date of birth 3/28/1964, for all dates of service beginning 2/25/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-08",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Valemont Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Nikhil Navarro",
+    "body": "Please send complete records and an itemized bill for Nikhil Navarro, date of birth 3/28/1964, for all dates of service beginning 3/8/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Northwind Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Records request - Nikhil Navarro",
+    "body": "Please send complete records and an itemized bill for Nikhil Navarro, date of birth 3/28/1964, for all dates of service beginning 3/2/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Brightmoor Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim SI-35-704164 - date of loss",
+    "body": "Per our insured's policy file, the collision occurred on 2/22/2026; please confirm the date of loss with your client.",
+    "date": "2026-03-20",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Rosa Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Nikhil Navarro",
+    "body": "Please send complete records and an itemized bill for Nikhil Navarro, date of birth 3/28/1964, for all dates of service beginning 3/16/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-24",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Cedarholm Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim SI-35-704164",
+    "body": "Silverkey Indemnity confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Tremaine's policy. The declarations page is attached.",
+    "date": "2026-03-28",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Rosa Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Nikhil Navarro",
+    "body": "Please send complete records and an itemized bill for Nikhil Navarro, date of birth 3/28/1964, for all dates of service beginning 3/19/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-04-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Dunmore Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Nikhil Navarro",
+    "body": "Records for Nikhil Navarro are attached.",
+    "date": "2026-04-05",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Northwind Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Nikhil Navarro",
+    "body": "Records for Nikhil Navarro are attached.",
+    "date": "2026-04-09",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Valemont Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Nikhil Navarro",
+    "body": "Records for Nikhil Navarro are attached.",
+    "date": "2026-04-26",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Cedarholm Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call from Nikhil",
+    "body": "Nikhil called to say his car repairs are finished and the rental is returned.",
+    "date": "2026-04-27",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Nikhil Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Nikhil Navarro",
+    "body": "Bluehaven Health Plan lien asserted at $2,786.36 for claims paid through 5/3/2026. An itemization is attached.",
+    "date": "2026-05-08",
+    "senders": [
+     {
+      "id": "contact-12",
+      "name": "Bluehaven Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Nikhil Navarro",
+    "body": "Records for Nikhil Navarro are attached.",
+    "date": "2026-05-08",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Dunmore Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Nikhil",
+    "body": "Nikhil confirmed he received the copies of his signed authorizations.",
+    "date": "2026-06-13",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Nikhil Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Nikhil",
+    "body": "Called Nikhil to confirm his email address for document delivery.",
+    "date": "2026-08-03",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Nikhil Navarro",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Nikhil",
+    "body": "Returned Nikhil's call about the claim process and expected next steps.",
+    "date": "2026-10-02",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Nikhil Navarro",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "EmailCommunication",
+    "subject": "Update for Nikhil",
+    "body": "Sent Nikhil a written update on the file and next steps.",
+    "date": "2026-11-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Nikhil Navarro",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Statute of limitations - Navarro v. Ines Tremaine",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2028-02-25",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "By client: Nikhil Navarro - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2026-03-06",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-03-06",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By medical provider: Valemont Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-03-30",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-03-30",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Northwind Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-05",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-05",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Dunmore Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-21",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-21",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Cedarholm Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-25",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Brightmoor Chiropractic - Send complete treatment records",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-12-12",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "Order updated records after the next ortho visit",
+    "description": "Before preparing the claim package.",
+    "due_at": "2026-12-21",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Moravec",
+    "description": "",
+    "start_at": "2026-03-08T10:00:00-08:00",
+    "end_at": "2026-03-08T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Cedarholm Physical Therapy",
+    "description": "",
+    "start_at": "2026-03-16T14:00:00-08:00",
+    "end_at": "2026-03-16T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Follow-up visit - Dr. Moravec",
+    "description": "",
+    "start_at": "2026-12-08T11:00:00-08:00",
+    "end_at": "2026-12-08T12:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2026-03-09",
+    "total": 4162.17,
+    "note": "Valemont Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2026-03-20",
+    "total": 622.59,
+    "note": "Northwind Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-04-02",
+    "total": 481.55,
+    "note": "Brightmoor Chiropractic treatment charges - 5 chiropractic visits"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-04-03",
+    "total": 2536.97,
+    "note": "Dunmore Imaging treatment charges - MRI left shoulder"
+   },
+   {
+    "id": "exp-13",
+    "date": "2026-04-04",
+    "total": 58.34,
+    "note": "Records copy fee - Cedarholm Physical Therapy"
+   },
+   {
+    "id": "exp-12",
+    "date": "2026-04-06",
+    "total": 49.75,
+    "note": "Records copy fee - Dunmore Imaging"
+   },
+   {
+    "id": "exp-11",
+    "date": "2026-04-08",
+    "total": 64.16,
+    "note": "Records copy fee - Northwind Orthopedic Associates"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-04-11",
+    "total": 31.33,
+    "note": "Records copy fee - Valemont Medical Center"
+   },
+   {
+    "id": "exp-3",
+    "date": "2026-04-23",
+    "total": 297.75,
+    "note": "Northwind Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-04-26",
+    "total": 577.86,
+    "note": "Brightmoor Chiropractic treatment charges - 6 chiropractic visits"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-06-05",
+    "total": 365.84,
+    "note": "Northwind Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-06-27",
+    "total": 252.29,
+    "note": "Northwind Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-07-22",
+    "total": 305.91,
+    "note": "Northwind Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2026-02-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Nikhil Navarro",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 3/28/1964",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Northbank Credit Union",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: member services representative",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Bluehaven Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: February 25, 2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Nikhil was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Ines",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Tremaine's 2020 Subaru Outback entered against the signal and struck the driver's side of his 2021 Toyota",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "RAV4.",
+       "s": "body",
+       "x": 60.0,
+       "y": 273.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 295.8
+      },
+      {
+       "t": "Where are you hurt? left shoulder; neck.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 324.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 348.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2026-02-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Nikhil Navarro retains Ellery Whitlock Injury Law to pursue claims arising from the incident of February",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "25, 2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Valemont Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Valemont Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6027 Linden Street, Port Calder, CA 94425  |  Phone (555) 0135-7300  |  Fax (555) 0182-5351",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 2/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Valemont Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6027 Linden Street, Port Calder, CA 94425  |  Phone (555) 0135-7300  |  Fax (555) 0182-5351",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 2/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Valemont Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-03-29T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Valemont Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2990 Juniper Court, Port Calder, CA 94161  |  Phone (555) 0175-6212  |  Fax (555) 0198-6780",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    Account: 1446823",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "2/25/2026   emergency department visit   $4,162.17",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,162.17",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Northwind Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northwind Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 3/8/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 137/73, pulse 79, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 2/25/2026. Nikhil was driving through the intersection of Calder Boulevard and Mill Pond",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Road on a green light when Ines Tremaine's 2020 Subaru Outback entered against the signal and struck the",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "driver's side of his 2021 Toyota RAV4.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 250.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Northwind Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 4/12/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 123/79, pulse 78, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northwind Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 5/17/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/79, pulse 78, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Northwind Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 6/8/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/77, pulse 75, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend left shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northwind Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6992 Quarry Lane, Port Calder, CA 94342  |  Phone (555) 0111-2395  |  Fax (555) 0125-8946",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 7/12/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 114/72, pulse 76, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Dunmore Imaging - MRI Report Left Shoulder.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Dunmore Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9025 Linden Street, Port Calder, CA 94436  |  Phone (555) 0153-2476  |  Fax (555) 0149-1896",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI left shoulder without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 3/19/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 2/25/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Cedarholm Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5972 Seaview Drive, Port Calder, CA 94006  |  Phone (555) 0145-1212  |  Fax (555) 0183-1024",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 3/16/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 10 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Cedarholm Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5972 Seaview Drive, Port Calder, CA 94006  |  Phone (555) 0145-1212  |  Fax (555) 0183-1024",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Nikhil Navarro    DOB: 3/28/1964    Date of service: 4/20/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 10 of 20. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Bluehaven Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2026-05-08T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Bluehaven Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Nikhil Navarro    Date of injury: 2/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,786.36",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Silverkey Indemnity - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2026-03-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Silverkey Indemnity",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim SI-35-704164    Our insured: Ines Tremaine",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Rosa Alvarado, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Northbank Credit Union - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-05-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Northbank Credit Union",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Nikhil Navarro is employed as a member services representative at $860 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 9 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

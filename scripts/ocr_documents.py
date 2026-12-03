@@ -19,7 +19,7 @@ def main() -> None:
     for p in pdfs:
         t = time.time()
         pages = extract_pages(p, sha256_file(p),
-                              progress=lambda i, n: print(f"  {p.name}: {i}/{n}", flush=True) if i % 25 == 0 else None)
+                              progress=lambda i, n, name=p.name: print(f"  {name}: {i}/{n}", flush=True) if i % 25 == 0 else None)
         ocr = sum(1 for pg in pages if pg["method"] == "ocr")
         print(f"{p.name}: {len(pages)} pages ({ocr} OCR) in {time.time() - t:.0f}s", flush=True)
 

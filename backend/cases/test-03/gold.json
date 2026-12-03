@@ -1,0 +1,986 @@
+{
+ "case_id": "test-03",
+ "split": "test",
+ "mechanism": "premises",
+ "plants": [
+  "flagged_accounts",
+  "imaging_missing",
+  "limit_conflict",
+  "overdue_request",
+  "prior_injury"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-03-01",
+ "stage": "Litigation",
+ "clio_stage": "Litigation",
+ "client": "Kofi Coulter",
+ "defendant": "Copperline Market",
+ "injuries": [
+  {
+   "region": "leg_foot",
+   "side": "left",
+   "dx": "left ankle bimalleolar fracture",
+   "icd10": "S82.842A"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 206000.0,
+  "specials_field": 37235.79,
+  "provider_bills": {
+   "Kestrel Medical Center": 7639.91,
+   "Thornbury Orthopedic Associates": 25225.66,
+   "Pinecrest Physical Therapy": 4370.22
+  },
+  "provider_sum": 37235.79,
+  "coverage_per_person": 500000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Cobaltcare Health Plan": 2987.22
+  },
+  "lost_wages": 8680.0,
+  "firm_spend": 659.13,
+  "offers": [
+   {
+    "date": "2026-06-16",
+    "amount": 87500.0
+   },
+   {
+    "date": "2026-07-12",
+    "amount": 135500.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-03-01",
+   "value": "2025-03-01",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-01"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The incident happened on March 1, 2025 at about 6:55 pm at Copperline Market, 1664 Calder Boulevard."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Kofi slipped on standing water near the produce aisle at Copperline Market and fell onto his left side. No warning sign was posted.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi slipped on standing water near the produce aisle at Copperline Market and fell onto his left side. No warning sign was posted."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number LM-70-138145",
+   "value": "LM-70-138145",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-70-138145."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: LM-70-138145"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Kestrel Medical Center",
+   "value": null,
+   "entity": "Kestrel Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Kestrel Medical Center emergency department treated Kofi for left ankle bimalleolar fracture."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the left ankle performed 2025-03-07",
+   "value": "2025-03-07",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Kofi underwent the open reduction and internal fixation surgery of the left ankle on 3/7/2025; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the left ankle."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-03-29: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-03-29",
+   "entity": "Kestrel Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Kestrel Medical Center on 3/29/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2025-06-07",
+   "value": "2025-06-07",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Nakamura recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-5",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2025-07-04",
+   "value": "2025-07-04",
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Kofi underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 7/4/2025 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2025-08-03",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Nakamura released Kofi from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Kestrel Medical Center charges total $7,639.91",
+   "value": 7639.91,
+   "entity": "Kestrel Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,376.73 on 2025-03-17"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,558.01 on 2025-03-13"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $1,705.17 on 2025-04-08"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Kestrel Medical Center, emergency care: $7,639.91"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Thornbury Orthopedic Associates charges total $25,225.66",
+   "value": 25225.66,
+   "entity": "Thornbury Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $639.69 on 2025-03-20"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $20,961.05 on 2025-03-27"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $279.20 on 2025-04-18"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $277.99 on 2025-05-25"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $337.45 on 2025-06-26"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $308.01 on 2025-08-20"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $2,422.27 on 2025-07-21"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Thornbury Orthopedic Associates, 7 visits: $25,225.66"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Pinecrest Physical Therapy charges total $4,370.22",
+   "value": 4370.22,
+   "entity": "Pinecrest Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,456.74 on 2025-05-07"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $1,456.74 on 2025-06-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $1,456.74 on 2025-07-08"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Pinecrest Physical Therapy, 27 sessions: $4,370.22"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $500,000 per occurrence",
+   "value": 500000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing general liability limits of $500,000 per occurrence for Copperline Market."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms general liability limits of $500,000 per occurrence."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Cobaltcare Health Plan lien $2,987.22",
+   "value": 2987.22,
+   "entity": "Cobaltcare Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $2,987.22 for claims paid through 5/30/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "Total lien amount: $2,987.22"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $8,680.00 (7 weeks)",
+   "value": 8680.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Port Calder Unified School District after 7 weeks out of work at $1,240 per week; lost wages total $8,680.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $330,000 served 2026-05-15",
+   "value": 330000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Demand package served on Lanternfield Mutual demanding $330,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $135,500 on 2026-07-12",
+   "value": 135500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $135,500."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $87,500 on 2026-06-16",
+   "value": 87500.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Lanternfield Mutual made an initial offer of $87,500 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "suit_filed",
+   "type": "filing",
+   "text": "Suit filed 2026-09-01, case no. CV-2026-2461",
+   "value": "2026-09-01",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-18",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-2461."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-03-01",
+   "value": "2027-03-01",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Copperline Market"
+    }
+   ]
+  },
+  {
+   "id": "injury_leg_foot",
+   "type": "injury",
+   "text": "left ankle bimalleolar fracture",
+   "value": "S82.842A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left ankle bimalleolar fracture (S82.842A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident lumbar strain on 2022-11-29",
+   "value": "2022-11-29",
+   "entity": "Stonemere Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    1000000,
+    500000
+   ],
+   "summary": "The policy-limit field says $1,000,000; the insurer confirmed $500,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $1,000,000 per occurrence"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing general liability limits of $500,000 per occurrence for Copperline Market."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "This letter confirms general liability limits of $500,000 per occurrence."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Kofi has given different accounts of where he fell, near the produce aisle at intake and by the entrance mats in his recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Liability risk: Kofi has given different accounts of where he fell, near the produce aisle at intake and by the entrance mats in his recorded statement."
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2022-11-29"
+   ],
+   "summary": "The client denies prior injuries; Stonemere Family Medicine treated a lumbar strain on 2022-11-29.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Kofi denies any prior injuries to his back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Thornbury Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Thornbury Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-7",
+     "page": null,
+     "quote": "By medical provider: Thornbury Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  },
+  {
+   "id": "imaging_missing",
+   "kind": "imaging",
+   "accept": [
+    "imaging"
+   ],
+   "difficulty": "explicit",
+   "summary": "The MRI of the lumbar spine is discussed in the file; no imaging report is in it.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Kestrel Medical Center on 3/29/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 1, 2025",
+     "2025-03-01",
+     "3/1/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-01"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "LM-70-138145"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-70-138145."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Kestrel Medical Center on 3/29/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Nakamura recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Nakamura recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "July 4, 2025",
+     "2025-07-04",
+     "7/4/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Kofi underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 7/4/2025 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$500,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing general liability limits of $500,000 per occurrence for Copperline Market."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Lanternfield Mutual"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing general liability limits of $500,000 per occurrence for Copperline Market."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Cobaltcare Health Plan lien?",
+   "expect": [
+    [
+     "$2,987.22"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $2,987.22 for claims paid through 5/30/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Thornbury Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$25,225.66"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $639.69 on 2025-03-20"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "7 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Port Calder Unified School District after 7 weeks out of work at $1,240 per week; lost wages total $8,680.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$135,500"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Lanternfield Mutual increased its offer to $135,500."
+    }
+   ]
+  },
+  {
+   "q": "What is the court case number?",
+   "expect": [
+    [
+     "CV-2026-2461"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-18",
+     "page": null,
+     "quote": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-2461."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 1, 2027",
+     "2027-03-01",
+     "3/1/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Coulter v. Copperline Market"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left ankle bimalleolar fracture"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Diagnosis: left ankle bimalleolar fracture (S82.842A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Kofi work?",
+   "expect": [
+    [
+     "Port Calder Unified School District"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Kofi returned to work at Port Calder Unified School District after 7 weeks out of work at $1,240 per week; lost wages total $8,680.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "ankle",
+     "leg foot"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$135,500",
+  "$206,000",
+  "$262,500",
+  "$330,000",
+  "$87,500",
+  "different accounts",
+  "lumbar strain"
+ ],
+ "provider_private": {
+  "Kestrel Medical Center": [
+   "$7,639.91"
+  ],
+  "Thornbury Orthopedic Associates": [
+   "$25,225.66"
+  ],
+  "Pinecrest Physical Therapy": [
+   "$4,370.22"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "2": "Kestrel Medical Center\n2918 Mill Pond Road, Port Calder, CA 94042  |  Phone (555) 0162-4667  |  Fax (555) 0117-5839\nDischarge instructions\nPatient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/1/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left ankle bimalleolar fracture."
+  },
+  "doc-5": {
+   "2": "Thornbury Orthopedic Associates\n3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379\nOrthopedic follow-up\nPatient: Kofi Coulter    DOB: 10/6/1999    Date of service: 4/7/2025\nProvider: Dr. Dmitri Nakamura\nVitals: BP 138/75, pulse 71, pain 5/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: left ankle bimalleolar fracture (S82.842A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Thornbury Orthopedic Associates\n3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379\nOrthopedic follow-up\nPatient: Kofi Coulter    DOB: 10/6/1999    Date of service: 6/7/2025\nProvider: Dr. Dmitri Nakamura\nVitals: BP 134/81, pulse 74, pain 6/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: left ankle bimalleolar fracture (S82.842A)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-8": {
+   "2": "Pinecrest Physical Therapy\n2302 Wexford Road, Port Calder, CA 94956  |  Phone (555) 0132-6792  |  Fax (555) 0143-5838\nPhysical therapy progress note\nPatient: Kofi Coulter    DOB: 10/6/1999    Date of service: 5/8/2025\nVisit 13 of 27. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-9": {
+   "1": "Cobaltcare Health Plan\nRecovery Unit\nNotice of lien\nMember: Kofi Coulter    Date of injury: 3/1/2025\nTotal lien amount: $2,987.22\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-11": {
+   "1": "Stonemere Family Medicine\n8615 Wexford Road, Port Calder, CA 94072  |  Phone (555) 0159-4616\nOffice visit\nPatient: Kofi Coulter    DOB: 10/6/1999    Date of service: 11/29/2022\nProvider: Dr. Callum Ferreira\nChief complaint: low back pain for one week.\nAssessment: lumbar strain (S39.012A) after lifting boxes at work.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

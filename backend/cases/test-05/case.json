@@ -1,0 +1,2316 @@
+{
+ "case_id": "test-05",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-test-05",
+   "display_number": "42265-Pemberton",
+   "description": "Elias Pemberton v. Samir Sandoval - motor vehicle injury 2026-03-28",
+   "status": "Open",
+   "open_date": "2026-04-05",
+   "close_date": null,
+   "statute_of_limitations": "2028-03-28",
+   "stage": "Treatment",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Elias Pemberton"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2026-03-28"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Seaview Drive and Granary Street, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 170000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$100,000 per person / $200,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Graystone Casualty"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "GC-67-151627"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Cobaltcare Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Active treatment"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 51177.38
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 10350.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Elias Pemberton",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "elias.pemberton@example.net",
+    "phone": "(555) 0105-9235",
+    "address": "5286 Fennel Avenue, Port Calder, CA 94330",
+    "date_of_birth": "1997-11-19",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Samir Sandoval",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "6853 Fennel Avenue, Port Calder, CA 94492",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Leila Delgado",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0134-3162",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Graystone Casualty",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@graystone.example.com",
+    "phone": "(555) 0183-5713",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Marcus Dorsey",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Graystone Casualty",
+    "email": "mdorsey@graystone.example.com",
+    "phone": "(555) 0105-5031",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Dunmore Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@dunmore.example.org",
+    "phone": "(555) 0195-5478",
+    "address": "5806 Granary Street, Port Calder, CA 94100",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Fernhollow Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@fernhollow.example.org",
+    "phone": "(555) 0108-5963",
+    "address": "3913 Seaview Drive, Port Calder, CA 94811",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Freya Petrakis",
+    "type": "Person",
+    "title": "MD",
+    "company": "Fernhollow Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Yarrowby Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@yarrowby.example.org",
+    "phone": "(555) 0105-5730",
+    "address": "2861 Linden Street, Port Calder, CA 94734",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Valemont Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@valemont.example.org",
+    "phone": "(555) 0198-2241",
+    "address": "3069 Calder Boulevard, Port Calder, CA 94072",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Cobaltcare Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@cobaltcare.example.org",
+    "phone": "(555) 0106-6896",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Quayside Hardware",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0105-3693",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Elias Pemberton",
+    "detail": "The collision happened on March 28, 2026 at about 12:20 pm at Seaview Drive and Granary Street. Elias was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned left across his path in a 2023 Kia Sportage. He was seen at Dunmore Medical Center the same day. Reported injuries: left knee medial meniscus tear, right wrist distal radius fracture. Elias denies any prior injuries to his neck or back. He works as a warehouse associate at Quayside Hardware and has been out of work since the collision. Health coverage is through Cobaltcare Health Plan. Client's own auto policy with Harborline Mutual Insurance includes UM/UIM coverage of $100,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2026-04-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Petrakis recommended open reduction and internal fixation surgery of the right wrist at the first visit. Elias underwent the open reduction and internal fixation surgery of the right wrist on 4/4/2026; treatment notes report no complications.",
+    "date": "2026-04-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Dunmore Medical Center emergency department treated Elias for left knee medial meniscus tear.",
+    "date": "2026-04-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Leila Delgado, who saw Samir Sandoval's vehicle strike the client. Police report obtained from the Port Calder Police Department.",
+    "date": "2026-04-11",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the left knee at Yarrowby Imaging on 4/24/2026 showed complex tear of the posterior horn of the medial meniscus. Dr. Petrakis reviewed the MRI and continued physical therapy.",
+    "date": "2026-04-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Elias continues physical therapy at Valemont Physical Therapy twice a week. He reports range of motion is improving slowly.",
+    "date": "2026-05-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Return to work",
+    "detail": "Elias returned to work at Quayside Hardware after 9 weeks out of work at $1,150 per week; lost wages total $10,350.00.",
+    "date": "2026-06-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Elias continues physical therapy at Valemont Physical Therapy twice a week. He reports range of motion is improving slowly.",
+    "date": "2026-06-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Petrakis recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy.",
+    "date": "2026-06-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Elias finished physical therapy at Valemont Physical Therapy and keeps up a home program; he still sees Dr. Petrakis for follow-up treatment. He reports pain is a 5 out of 10.",
+    "date": "2026-07-11",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Procedure completed",
+    "detail": "Elias underwent the left knee arthroscopy with partial meniscectomy at Fernhollow Orthopedic Associates on 8/3/2026 to treat left knee pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-08-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Elias finished physical therapy at Valemont Physical Therapy and keeps up a home program; he still sees Dr. Petrakis for follow-up treatment. He reports lifting at home is still limited.",
+    "date": "2026-08-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Elias finished physical therapy at Valemont Physical Therapy and keeps up a home program; he still sees Dr. Petrakis for follow-up treatment. He reports pain is a 6 out of 10.",
+    "date": "2026-09-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Treatment update",
+    "detail": "Elias finished physical therapy at Valemont Physical Therapy and keeps up a home program; he still sees Dr. Petrakis for follow-up treatment. He reports range of motion is improving slowly.",
+    "date": "2026-10-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Treatment update",
+    "detail": "Elias finished physical therapy at Valemont Physical Therapy and keeps up a home program; he still sees Dr. Petrakis for follow-up treatment. He reports pain is a 6 out of 10.",
+    "date": "2026-11-14",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 11/22/2026:\n- Dunmore Medical Center, emergency care: $5,334.85\n- Fernhollow Orthopedic Associates, 7 visits: $40,175.96\n- Yarrowby Imaging, MRI: $2,561.39\n- Valemont Physical Therapy, 18 sessions: $3,105.18",
+    "date": "2026-11-22",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Elias Pemberton",
+    "body": "Please be advised this office represents Elias Pemberton for injuries from the collision of March 28, 2026 involving your insured, Samir Sandoval. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2026-04-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Marcus Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Elias Pemberton",
+    "body": "We acknowledge your representation of Elias Pemberton. This matter is set up under claim number GC-67-151627. Please send medical specials and records when available.",
+    "date": "2026-04-10",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Marcus Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Elias Pemberton",
+    "body": "Please send complete records and an itemized bill for Elias Pemberton, date of birth 11/19/1997, for all dates of service beginning 4/1/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-04-16",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Fernhollow Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Records request - Elias Pemberton",
+    "body": "Please send complete records and an itemized bill for Elias Pemberton, date of birth 11/19/1997, for all dates of service beginning 3/28/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-04-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Dunmore Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Elias Pemberton",
+    "body": "Records for Elias Pemberton are attached.",
+    "date": "2026-05-04",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Fernhollow Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Elias Pemberton",
+    "body": "Please send complete records and an itemized bill for Elias Pemberton, date of birth 11/19/1997, for all dates of service beginning 4/26/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-04",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Valemont Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim GC-67-151627",
+    "body": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Samir Sandoval's policy. The declarations page is attached.",
+    "date": "2026-05-06",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Marcus Dorsey",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Elias Pemberton",
+    "body": "Please send complete records and an itemized bill for Elias Pemberton, date of birth 11/19/1997, for all dates of service beginning 4/24/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-05-07",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Yarrowby Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "PhoneCommunication",
+    "subject": "Call with Elias",
+    "body": "Elias called with questions about a letter from his health plan; reviewed it together.",
+    "date": "2026-05-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Elias Pemberton",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Elias Pemberton",
+    "body": "Records for Elias Pemberton are attached.",
+    "date": "2026-05-19",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Dunmore Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Elias Pemberton",
+    "body": "Records for Elias Pemberton are attached.",
+    "date": "2026-05-22",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Valemont Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Elias Pemberton",
+    "body": "Records for Elias Pemberton are attached.",
+    "date": "2026-05-25",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Yarrowby Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Elias Pemberton",
+    "body": "Cobaltcare Health Plan lien asserted at $4,276.73 for claims paid through 6/16/2026. An itemization is attached.",
+    "date": "2026-06-21",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Cobaltcare Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call from Elias",
+    "body": "Elias asked about mileage reimbursement for medical appointments; told his to keep a log.",
+    "date": "2026-07-06",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Elias Pemberton",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call with Elias",
+    "body": "Called Elias to confirm his mailing address. No changes.",
+    "date": "2026-08-27",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Elias Pemberton",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Elias",
+    "body": "Elias confirmed he received the copies of his signed authorizations.",
+    "date": "2026-10-11",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Elias Pemberton",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "EmailCommunication",
+    "subject": "Update for Elias",
+    "body": "Sent Elias a written update on the file and next steps.",
+    "date": "2026-11-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Elias Pemberton",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Statute of limitations - Pemberton v. Samir Sandoval",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2028-03-28",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "By client: Elias Pemberton - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2026-04-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-12",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By medical provider: Dunmore Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-05-17",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-17",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Fernhollow Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-05-10",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-10",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Yarrowby Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-05-29",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-29",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Valemont Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-05-25",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "Order updated records after the next ortho visit",
+    "description": "Before preparing the claim package.",
+    "due_at": "2026-12-23",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Petrakis",
+    "description": "",
+    "start_at": "2026-04-01T10:00:00-08:00",
+    "end_at": "2026-04-01T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the right wrist",
+    "description": "",
+    "start_at": "2026-04-04T07:00:00-08:00",
+    "end_at": "2026-04-04T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Valemont Physical Therapy",
+    "description": "",
+    "start_at": "2026-04-26T14:00:00-08:00",
+    "end_at": "2026-04-26T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Left knee arthroscopy with partial meniscectomy - Dr. Petrakis",
+    "description": "",
+    "start_at": "2026-08-03T07:00:00-08:00",
+    "end_at": "2026-08-03T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-5",
+    "summary": "Follow-up visit - Dr. Petrakis",
+    "description": "",
+    "start_at": "2026-12-13T11:00:00-08:00",
+    "end_at": "2026-12-13T12:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-3",
+    "date": "2026-04-11",
+    "total": 637.96,
+    "note": "Fernhollow Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-14",
+    "date": "2026-04-15",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-2",
+    "date": "2026-04-17",
+    "total": 2022.23,
+    "note": "Dunmore Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-1",
+    "date": "2026-04-20",
+    "total": 3312.62,
+    "note": "Dunmore Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-04-23",
+    "total": 20417.69,
+    "note": "Fernhollow Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-15",
+    "date": "2026-05-11",
+    "total": 48.81,
+    "note": "Records copy fee - Dunmore Medical Center"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-05-13",
+    "total": 2561.39,
+    "note": "Yarrowby Imaging treatment charges - MRI left knee"
+   },
+   {
+    "id": "exp-17",
+    "date": "2026-05-20",
+    "total": 38.52,
+    "note": "Records copy fee - Yarrowby Imaging"
+   },
+   {
+    "id": "exp-11",
+    "date": "2026-05-24",
+    "total": 1035.06,
+    "note": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-05-29",
+    "total": 343.21,
+    "note": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-16",
+    "date": "2026-06-06",
+    "total": 55.86,
+    "note": "Records copy fee - Fernhollow Orthopedic Associates"
+   },
+   {
+    "id": "exp-18",
+    "date": "2026-06-10",
+    "total": 26.84,
+    "note": "Records copy fee - Valemont Physical Therapy"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-06-22",
+    "total": 311.5,
+    "note": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2026-06-22",
+    "total": 1035.06,
+    "note": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+   },
+   {
+    "id": "exp-13",
+    "date": "2026-07-07",
+    "total": 1035.06,
+    "note": "Valemont Physical Therapy treatment charges - 6 physical therapy sessions"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-07-10",
+    "total": 268.6,
+    "note": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-08-14",
+    "total": 17857.72,
+    "note": "Fernhollow Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-10-03",
+    "total": 339.28,
+    "note": "Fernhollow Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2026-04-05T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Elias Pemberton",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 11/19/1997",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Quayside Hardware",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: warehouse associate",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Cobaltcare Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: March 28, 2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Elias was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "left across his path in a 2023 Kia Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? left knee; right wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2026-04-05T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Elias Pemberton retains Ellery Whitlock Injury Law to pursue claims arising from the incident of March",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "28, 2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2026-04-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 26-99491",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 3/28/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 12:20 pm",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Samir Sandoval, driver of 2023 Kia Sportage. Insurer: Graystone Casualty.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Elias Pemberton, bicyclist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "left across his path in a 2023 Kia Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Witness Leila Delgado gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 300.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Dunmore Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Dunmore Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "196 Juniper Court, Port Calder, CA 94058  |  Phone (555) 0155-1184  |  Fax (555) 0170-2296",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 3/28/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Dunmore Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "196 Juniper Court, Port Calder, CA 94058  |  Phone (555) 0155-1184  |  Fax (555) 0170-2296",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 3/28/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left knee medial meniscus tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Dunmore Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-05-05T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Dunmore Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1363 Quarry Lane, Port Calder, CA 94303  |  Phone (555) 0179-2690  |  Fax (555) 0126-6678",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    Account: 3338420",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/28/2026   emergency department visit   $3,312.62",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "3/28/2026   x-ray imaging   $2,022.23",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "Total charges: $5,334.85",
+       "s": "body",
+       "x": 60.0,
+       "y": 167.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Fernhollow Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 4/1/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 132/81, pulse 74, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 3/28/2026. Elias was riding his bicycle straight through Seaview Drive and Granary Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "when Samir Sandoval turned left across his path in a 2023 Kia Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 5/6/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 133/71, pulse 83, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 6/10/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 118/88, pulse 68, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 6/27/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 130/88, pulse 62, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend left knee arthroscopy with partial meniscectomy.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 9/9/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/85, pulse 85, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left knee medial meniscus tear (S83.242A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right wrist distal radius fracture (S52.501A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Fernhollow Orthopedic Associates - Operative Report 4-4-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7818 Juniper Court, Port Calder, CA 94842  |  Phone (555) 0121-6272  |  Fax (555) 0166-5023",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 4/4/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the right wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Fernhollow Orthopedic Associates - Operative Report 8-3-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-08-13T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3265 Wexford Road, Port Calder, CA 94226  |  Phone (555) 0135-1075  |  Fax (555) 0168-8730",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 8/3/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Freya Petrakis",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: left knee arthroscopy with partial meniscectomy.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Yarrowby Imaging - MRI Report Left Knee.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Yarrowby Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6794 Seaview Drive, Port Calder, CA 94367  |  Phone (555) 0110-2307  |  Fax (555) 0131-5554",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI left knee without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 4/24/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 3/28/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Valemont Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Valemont Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5409 Harbor Avenue, Port Calder, CA 94276  |  Phone (555) 0137-8257  |  Fax (555) 0100-9054",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 4/26/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right wrist distal radius fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 9 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Valemont Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5409 Harbor Avenue, Port Calder, CA 94276  |  Phone (555) 0137-8257  |  Fax (555) 0100-9054",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Elias Pemberton    DOB: 11/19/1997    Date of service: 5/27/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 9 of 18. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Cobaltcare Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2026-06-21T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Cobaltcare Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Elias Pemberton    Date of injury: 3/28/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $4,276.73",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Graystone Casualty - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2026-05-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Graystone Casualty",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim GC-67-151627    Our insured: Samir Sandoval",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Marcus Dorsey, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Quayside Hardware - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-06-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Quayside Hardware",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Elias Pemberton is employed as a warehouse associate at $1,150 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 9 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -54,7 +54,8 @@ def provider_bills(facts: list[dict]) -> list[dict]:
     """One amount per provider (bills) and per lien holder (liens). Deterministic.
 
     Clio charge entries (structured) are authoritative and summed per provider. For payees only
-    mentioned in text, the largest stated amount is kept (a bill's total is at least any line item).
+    mentioned in text, an amount the payee itself stated (an email it sent) wins; otherwise the largest
+    stated amount is kept (a bill's total is at least any line item).
     """
     by_key: dict[str, dict] = {}
 
@@ -70,9 +71,10 @@ def provider_bills(facts: list[dict]) -> list[dict]:
                    f"{f['type']}:{n}")
         cur = by_key.get(key)
         structured = f["source_type"] == "expense"
+        own = any(n in norm(s) or norm(s) in n for s in f.get("senders") or [] if norm(s))
         if not cur:
             by_key[key] = {"name": f["entity"], "amount": float(f["amount"]), "kind": f["type"], "date": f.get("date"),
-                           "sources": [_src(f)], "structured": structured}
+                           "sources": [_src(f)], "structured": structured, "own": own}
             continue
         if cur["structured"]:
             if structured:
@@ -81,6 +83,13 @@ def provider_bills(facts: list[dict]) -> list[dict]:
             continue
         if len(f["entity"]) > len(cur["name"]):
             cur["name"] = f["entity"]
+        if own != cur["own"]:  # the payee's own statement wins over a note about it
+            if own:
+                cur["amount"], cur["date"], cur["own"] = float(f["amount"]), f.get("date"), True
+                cur["sources"].insert(0, _src(f))
+            else:
+                cur["sources"].append(_src(f))
+            continue
         if float(f["amount"]) > cur["amount"]:
             cur["amount"], cur["date"] = float(f["amount"]), f.get("date")
             cur["sources"].insert(0, _src(f))
@@ -88,7 +97,9 @@ def provider_bills(facts: list[dict]) -> list[dict]:
             cur["sources"].append(_src(f))
     out = []
     for v in by_key.values():
-        v["basis"] = "Clio charge entries" if v.pop("structured") else "Largest amount stated in the file"
+        own = v.pop("own")
+        v["basis"] = "Clio charge entries" if v.pop("structured") else \
+            "Amount stated by the payee" if own else "Largest amount stated in the file"
         v["amount"] = round(v["amount"], 2)
         out.append(v)
     return sorted(out, key=lambda x: (x["kind"] != "lien", -x["amount"]))

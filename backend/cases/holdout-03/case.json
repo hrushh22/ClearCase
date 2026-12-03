@@ -1,0 +1,2356 @@
+{
+ "case_id": "holdout-03",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-holdout-03",
+   "display_number": "87231-Coulter",
+   "description": "Ines Coulter v. Zara Quaid - motor vehicle injury 2025-07-21",
+   "status": "Open",
+   "open_date": "2025-07-28",
+   "close_date": null,
+   "statute_of_limitations": "2027-07-21",
+   "stage": "Negotiation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Ines Coulter"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-07-21"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Harbor Avenue and Fifth Street, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 81000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$50,000 per person / $100,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Ironwood Casualty Company"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "IC-84-402628"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 63182.7
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 9660.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Ines Coulter",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "ines.coulter@example.net",
+    "phone": "(555) 0199-7215",
+    "address": "4674 Bell Tower Road, Port Calder, CA 94697",
+    "date_of_birth": "1993-01-10",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Zara Quaid",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "7791 Bell Tower Road, Port Calder, CA 94420",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Ines Pemberton",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0158-7086",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Ironwood Casualty Company",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@ironwood.example.com",
+    "phone": "(555) 0194-9323",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Daniel Zielinski",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Ironwood Casualty Company",
+    "email": "dzielinski@ironwood.example.com",
+    "phone": "(555) 0167-1876",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Ivybrook Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ivybrook.example.org",
+    "phone": "(555) 0126-3793",
+    "address": "7965 Juniper Court, Port Calder, CA 94559",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Cedarholm Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@cedarholm.example.org",
+    "phone": "(555) 0161-7852",
+    "address": "1852 Calder Boulevard, Port Calder, CA 94002",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Mateo Moravec",
+    "type": "Person",
+    "title": "MD",
+    "company": "Cedarholm Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Marlowe Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@marlowe.example.org",
+    "phone": "(555) 0160-3013",
+    "address": "5260 Bell Tower Road, Port Calder, CA 94769",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Bayfront Medical Group",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@bayfront.example.org",
+    "phone": "(555) 0183-7061",
+    "address": "8933 Fennel Avenue, Port Calder, CA 94003",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating clinic (urgent care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Elderglen Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0105-7369",
+    "address": "1806 Linden Street, Port Calder, CA 94183",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0137-3337",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Tessera Software",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0138-3418",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Ines Coulter",
+    "detail": "The collision happened on July 21, 2025 at about 7:15 am at Harbor Avenue and Fifth Street. Ines was riding her bicycle straight through Harbor Avenue and Fifth Street when Zara Quaid turned left across her path in a 2019 Honda Civic. She was seen at Ivybrook Medical Center the same day. Reported injuries: right knee medial meniscus tear, left wrist distal radius fracture. Ines denies any prior injuries to her neck or back. She works as a QA analyst at Tessera Software and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Lanternfield Mutual includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-07-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Ivybrook Medical Center emergency department treated Ines for right knee medial meniscus tear.",
+    "date": "2025-07-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Moravec recommended open reduction and internal fixation surgery of the left wrist at the first visit. Ines underwent the open reduction and internal fixation surgery of the left wrist on 7/28/2025; treatment notes report no complications.",
+    "date": "2025-07-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Ines Pemberton, who saw Zara Quaid's vehicle strike the client. Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+    "date": "2025-08-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the right knee at Ivybrook Medical Center on 8/20/2025 showed complex tear of the posterior horn of the medial meniscus. Dr. Moravec reviewed the MRI and continued physical therapy.",
+    "date": "2025-08-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Ines continues physical therapy at Marlowe Physical Therapy twice a week. She reports pain is a 5 out of 10.",
+    "date": "2025-08-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Ines returned to work at Tessera Software after 7 weeks out of work at $1,380 per week; lost wages total $9,660.00.",
+    "date": "2025-09-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Ines continues physical therapy at Marlowe Physical Therapy twice a week. She reports sleep is still interrupted by pain.",
+    "date": "2025-09-27",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Moravec recommended a right knee arthroscopy with partial meniscectomy to treat persistent right knee pain after therapy.",
+    "date": "2025-10-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Ines continues physical therapy at Marlowe Physical Therapy twice a week. She reports sleep is still interrupted by pain.",
+    "date": "2025-10-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Procedure completed",
+    "detail": "Ines underwent the right knee arthroscopy with partial meniscectomy at Cedarholm Orthopedic Associates on 11/16/2025 to treat right knee pain. Post-procedure follow-up is set with the office.",
+    "date": "2025-11-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Lien log",
+    "detail": "Lien log update: Lumenshield Health lien of $3,960.44 noted from a phone call with the plan.",
+    "date": "2025-11-27",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Ines finished physical therapy at Marlowe Physical Therapy and keeps up a home program; she still sees Dr. Moravec for follow-up treatment. She reports pain is a 6 out of 10.",
+    "date": "2025-11-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Discharged from care",
+    "detail": "Dr. Moravec released Ines from active care with a home exercise program.",
+    "date": "2025-12-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 12/29/2025:\n- Ivybrook Medical Center, emergency care: $7,711.16\n- Cedarholm Orthopedic Associates, 7 visits: $52,041.04\n- Marlowe Physical Therapy, 25 sessions: $3,430.50",
+    "date": "2025-12-29",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Demand",
+    "detail": "Demand package served on Ironwood Casualty Company demanding $50,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-08-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-17",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Ines; she authorized a counter at $41,500.",
+    "date": "2026-10-05",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Ines Coulter",
+    "body": "Please be advised this office represents Ines Coulter for injuries from the collision of July 21, 2025 involving your insured, Zara Quaid. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-07-29",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Zielinski",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Ines Coulter",
+    "body": "We acknowledge your representation of Ines Coulter. This matter is set up under claim number IC-84-402628. Please send medical specials and records when available.",
+    "date": "2025-08-04",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Zielinski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Ines Coulter",
+    "body": "Please send complete records and an itemized bill for Ines Coulter, date of birth 1/10/1993, for all dates of service beginning 7/25/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Cedarholm Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Records request - Ines Coulter",
+    "body": "Please send complete records and an itemized bill for Ines Coulter, date of birth 1/10/1993, for all dates of service beginning 7/24/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-09",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Bayfront Medical Group",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Ines Coulter",
+    "body": "Please send complete records and an itemized bill for Ines Coulter, date of birth 1/10/1993, for all dates of service beginning 7/21/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Ivybrook Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Ines Coulter",
+    "body": "Please send complete records and an itemized bill for Ines Coulter, date of birth 1/10/1993, for all dates of service beginning 8/13/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-08-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Marlowe Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Ines Coulter",
+    "body": "Records for Ines Coulter are attached.",
+    "date": "2025-08-24",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Cedarholm Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim IC-84-402628",
+    "body": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Zara Quaid's policy. The declarations page is attached.",
+    "date": "2025-08-27",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Zielinski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Ines Coulter",
+    "body": "Records for Ines Coulter are attached.",
+    "date": "2025-09-06",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Ivybrook Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Ines Coulter",
+    "body": "Records for Ines Coulter are attached.",
+    "date": "2025-09-10",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Marlowe Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Ines Coulter",
+    "body": "Lumenshield Health lien asserted at $3,690.44 for claims paid through 10/20/2025. An itemization is attached.",
+    "date": "2025-10-25",
+    "senders": [
+     {
+      "id": "contact-12",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call with Ines",
+    "body": "Ines called with questions about a letter from her health plan; reviewed it together.",
+    "date": "2025-10-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Ines Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call from Ines",
+    "body": "Ines asked whether she can post about the case online; advised her not to.",
+    "date": "2026-02-10",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Ines Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Ines",
+    "body": "Called Ines to confirm her mailing address. No changes.",
+    "date": "2026-05-10",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Ines Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Ines",
+    "body": "Called Ines to confirm her email address for document delivery.",
+    "date": "2026-08-20",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Ines Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-84-402628 - response to demand",
+    "body": "Ironwood Casualty Company made an initial offer of $11,500 to resolve the claim.",
+    "date": "2026-09-30",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Zielinski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-84-402628 - revised offer",
+    "body": "Ironwood Casualty Company increased its offer to $21,000.",
+    "date": "2026-11-01",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Daniel Zielinski",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "EmailCommunication",
+    "subject": "Update for Ines",
+    "body": "Sent Ines a written update on the file and next steps.",
+    "date": "2026-11-15",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Ines Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-08-25",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-08-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Coulter v. Zara Quaid",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-07-21",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Ines Coulter - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-08-04",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-04",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Ivybrook Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-09",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-09",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Cedarholm Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-20",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-20",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Marlowe Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-09-15",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-09-15",
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Moravec",
+    "description": "",
+    "start_at": "2025-07-25T10:00:00-08:00",
+    "end_at": "2025-07-25T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the left wrist",
+    "description": "",
+    "start_at": "2025-07-28T07:00:00-08:00",
+    "end_at": "2025-07-28T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Marlowe Physical Therapy",
+    "description": "",
+    "start_at": "2025-08-13T14:00:00-08:00",
+    "end_at": "2025-08-13T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Right knee arthroscopy with partial meniscectomy - Dr. Moravec",
+    "description": "",
+    "start_at": "2025-11-16T07:00:00-08:00",
+    "end_at": "2025-11-16T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-5",
+    "summary": "Mediation with Ironwood Casualty Company",
+    "description": "",
+    "start_at": "2026-12-18T09:00:00-08:00",
+    "end_at": "2026-12-18T10:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-1",
+    "date": "2025-08-06",
+    "total": 4218.37,
+    "note": "Ivybrook Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-08-06",
+    "total": 1387.73,
+    "note": "Ivybrook Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-08-10",
+    "total": 531.98,
+    "note": "Bayfront Medical Group treatment charges - urgent care visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-08-11",
+    "total": 25625.55,
+    "note": "Cedarholm Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-08-16",
+    "total": 672.12,
+    "note": "Cedarholm Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-09-05",
+    "total": 30.6,
+    "note": "Records copy fee - Cedarholm Orthopedic Associates"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-09-12",
+    "total": 2105.06,
+    "note": "Ivybrook Medical Center treatment charges - MRI right knee"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-09-13",
+    "total": 333.54,
+    "note": "Cedarholm Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-09-14",
+    "total": 38.53,
+    "note": "Records copy fee - Ivybrook Medical Center"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-09-28",
+    "total": 1097.76,
+    "note": "Marlowe Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-17",
+    "date": "2025-09-29",
+    "total": 55.88,
+    "note": "Records copy fee - Marlowe Physical Therapy"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-10-23",
+    "total": 1097.76,
+    "note": "Marlowe Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-7",
+    "date": "2025-10-26",
+    "total": 319.94,
+    "note": "Cedarholm Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-11-03",
+    "total": 241.24,
+    "note": "Cedarholm Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-11-16",
+    "total": 1234.98,
+    "note": "Marlowe Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-11-29",
+    "total": 24572.41,
+    "note": "Cedarholm Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-01-10",
+    "total": 276.24,
+    "note": "Cedarholm Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Ines Coulter",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 1/10/1993",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Tessera Software",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: QA analyst",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: July 21, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Harbor Avenue and Fifth Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Ines was riding her bicycle straight through Harbor Avenue and Fifth Street when Zara Quaid turned left across",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "her path in a 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? right knee; left wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Ines Coulter retains Ellery Whitlock Injury Law to pursue claims arising from the incident of July 21,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Ivybrook Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6400 Granary Street, Port Calder, CA 94874  |  Phone (555) 0192-3863  |  Fax (555) 0112-2838",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 7/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6400 Granary Street, Port Calder, CA 94874  |  Phone (555) 0192-3863  |  Fax (555) 0112-2838",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 7/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: right knee medial meniscus tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Ivybrook Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-08-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4697 Mill Pond Road, Port Calder, CA 94515  |  Phone (555) 0135-2642  |  Fax (555) 0171-3193",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    Account: 6932310",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "7/21/2025   emergency department visit   $4,218.37",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "7/21/2025   x-ray imaging   $1,387.73",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "8/20/2025   MRI right knee   $2,105.06",
+       "s": "mono",
+       "x": 60.0,
+       "y": 162.4
+      },
+      {
+       "t": "Total charges: $7,711.16",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Cedarholm Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-12-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 7/25/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 112/78, pulse 62, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 7/21/2025. Ines was riding her bicycle straight through Harbor Avenue and Fifth Street when",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Zara Quaid turned left across her path in a 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the right knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 8/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 121/74, pulse 87, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 10/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 138/73, pulse 64, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 10/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 112/86, pulse 74, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend right knee arthroscopy with partial meniscectomy.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3179 Oriole Way, Port Calder, CA 94644  |  Phone (555) 0171-6997  |  Fax (555) 0114-9225",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 12/18/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 120/82, pulse 83, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the right knee; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the right knee shows complex tear of the posterior horn of the medial meniscus.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: right knee medial meniscus tear (S83.241A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left wrist distal radius fracture (S52.502A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Cedarholm Orthopedic Associates - Operative Report 7-28-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4231 Bell Tower Road, Port Calder, CA 94841  |  Phone (555) 0131-5583  |  Fax (555) 0115-3783",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 7/28/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the left wrist.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Cedarholm Orthopedic Associates - Operative Report 11-16-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-11-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6908 Wexford Road, Port Calder, CA 94766  |  Phone (555) 0197-7844  |  Fax (555) 0161-2922",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 11/16/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Mateo Moravec",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: right knee arthroscopy with partial meniscectomy.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Marlowe Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-12-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Marlowe Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "291 Calder Boulevard, Port Calder, CA 94468  |  Phone (555) 0169-5349  |  Fax (555) 0143-2195",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 8/13/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left wrist distal radius fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 12 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Marlowe Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "291 Calder Boulevard, Port Calder, CA 94468  |  Phone (555) 0169-5349  |  Fax (555) 0143-2195",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 9/24/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 12 of 25. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Bayfront Medical Group - Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-09-02T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Bayfront Medical Group",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "430 Harbor Avenue, Port Calder, CA 94510  |  Phone (555) 0107-1121  |  Fax (555) 0195-5422",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Patient statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    Date of service: 7/24/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "7/24/2025   urgent care visit   $531.98",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Balance due: $531.98",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-10-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Ines Coulter    Date of injury: 7/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,690.44",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Ironwood Casualty Company - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-08-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ironwood Casualty Company",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim IC-84-402628    Our insured: Zara Quaid",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Daniel Zielinski, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Elderglen Family Medicine - Records 2023.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-09-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Elderglen Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6029 Juniper Court, Port Calder, CA 94780  |  Phone (555) 0136-3372",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Ines Coulter    DOB: 1/10/1993    Date of service: 3/17/2023",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: neck pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: cervical strain (S16.1XXA) after a fall at home.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Tessera Software - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-09-28T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Tessera Software",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Ines Coulter is employed as a QA analyst at $1,380 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 7 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-14",
+   "name": "Demand Letter - Ironwood Casualty Company.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-08-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Ines Coulter    Claim IC-84-402628    Date of loss 7/21/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $50,000 to settle all claims of Ines Coulter.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $63,182.70; lost wages total $9,660.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

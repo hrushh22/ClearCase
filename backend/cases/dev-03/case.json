@@ -1,0 +1,2283 @@
+{
+ "case_id": "dev-03",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-dev-03",
+   "display_number": "89425-Alvarado",
+   "description": "Imani Alvarado v. Hollis Home Supply - premises injury 2025-04-02",
+   "status": "Open",
+   "open_date": "2025-04-10",
+   "close_date": null,
+   "statute_of_limitations": "2027-04-02",
+   "stage": "Negotiation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Imani Alvarado"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-04-02"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Hollis Home Supply, 912 Calder Boulevard, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 199000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$500,000 per occurrence"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Harborline Mutual Insurance"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "HM-25-148391"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Bluehaven Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Premises liability: wet floor with no warning sign; store disputes notice"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 39014.58
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 6200.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Imani Alvarado",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "imani.alvarado@example.net",
+    "phone": "(555) 0197-5578",
+    "address": "9431 Harbor Avenue, Port Calder, CA 94714",
+    "date_of_birth": "1980-04-21",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Hollis Home Supply",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0186-7493",
+    "address": "Hollis Home Supply, 912 Calder Boulevard, Port Calder, CA",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (property owner)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Tomas Hartigan",
+    "type": "Person",
+    "title": null,
+    "company": "Hollis Home Supply",
+    "email": null,
+    "phone": "(555) 0124-3220",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Store manager",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Harborline Mutual Insurance",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@harborline.example.com",
+    "phone": "(555) 0180-6419",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Owen Esposito",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Harborline Mutual Insurance",
+    "email": "oesposito@harborline.example.com",
+    "phone": "(555) 0187-8108",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Ambervale Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ambervale.example.org",
+    "phone": "(555) 0148-9203",
+    "address": "729 Fennel Avenue, Port Calder, CA 94403",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Thornbury Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@thornbury.example.org",
+    "phone": "(555) 0197-1492",
+    "address": "564 Oriole Way, Port Calder, CA 94898",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Kofi Adeyemi",
+    "type": "Person",
+    "title": "MD",
+    "company": "Thornbury Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Stonemere Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@stonemere.example.org",
+    "phone": "(555) 0129-6802",
+    "address": "1463 Oriole Way, Port Calder, CA 94441",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Bayfront Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@bayfront.example.org",
+    "phone": "(555) 0104-5014",
+    "address": "2103 Juniper Court, Port Calder, CA 94200",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Bluehaven Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@bluehaven.example.org",
+    "phone": "(555) 0146-1084",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Tessera Software",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0127-2584",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Adeyemi recommended open reduction and internal fixation surgery of the right ankle at the first visit. Imani underwent the open reduction and internal fixation surgery of the right ankle on 4/6/2025; treatment notes report no complications.",
+    "date": "2025-04-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Imani Alvarado",
+    "detail": "The incident happened on April 2, 2025 at about 5:40 pm at Hollis Home Supply, 912 Calder Boulevard. Imani slipped on standing water near the produce aisle at Hollis Home Supply and fell onto her right side. No warning sign was posted. She was seen at Ambervale Medical Center the same day. Reported injuries: right ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation. Imani denies any prior injuries to her back. She works as a QA analyst at Tessera Software and has been out of work since the incident. Health coverage is through Bluehaven Health Plan. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-04-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Ambervale Medical Center emergency department treated Imani for right ankle bimalleolar fracture.",
+    "date": "2025-04-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Liability investigation",
+    "detail": "Photos from the client show standing water and no warning sign near the produce aisle at Hollis Home Supply. Liability risk: the store's incident report has not been produced despite two requests to Hollis Home Supply.",
+    "date": "2025-04-22",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Imani continues physical therapy at Stonemere Physical Therapy twice a week. She is also treating at Bayfront Chiropractic for her neck and back. She reports pain is a 6 out of 10.",
+    "date": "2025-05-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Ambervale Medical Center on 4/30/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Adeyemi reviewed the MRI and continued physical therapy.",
+    "date": "2025-05-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Recorded statement review",
+    "detail": "Liability risk: Imani has given different accounts of where she fell, near the produce aisle at intake and by the entrance mats in her recorded statement.",
+    "date": "2025-05-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Imani returned to work at Tessera Software after 5 weeks out of work at $1,240 per week; lost wages total $6,200.00.",
+    "date": "2025-05-12",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment resumed",
+    "detail": "Imani resumed treatment with Dr. Adeyemi after a long break; she said she could not take time off work.",
+    "date": "2025-12-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2026-01-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Imani finished physical therapy at Stonemere Physical Therapy and keeps up a home program; she still sees Dr. Adeyemi for follow-up treatment. She reports pain is a 5 out of 10.",
+    "date": "2026-01-31",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Procedure completed",
+    "detail": "Imani underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 2/26/2026 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-03-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Imani finished physical therapy at Stonemere Physical Therapy and keeps up a home program; she still sees Dr. Adeyemi for follow-up treatment. She reports pain is a 5 out of 10.",
+    "date": "2026-03-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Discharged from care",
+    "detail": "Dr. Adeyemi released Imani from active care with a home exercise program.",
+    "date": "2026-04-05",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 4/8/2026:\n- Ambervale Medical Center, emergency care: $6,809.32\n- Thornbury Orthopedic Associates, 7 visits: $27,033.09\n- Stonemere Physical Therapy, 24 sessions: $3,564.48\n- Bayfront Chiropractic, 17 visits: $1,607.69",
+    "date": "2026-04-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Demand",
+    "detail": "Demand package served on Harborline Mutual Insurance demanding $318,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-08-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-17",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Imani; she authorized a counter at $240,500.",
+    "date": "2026-09-24",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Imani Alvarado",
+    "body": "Please be advised this office represents Imani Alvarado for injuries from the incident of April 2, 2025 involving your insured, Hollis Home Supply. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-04-11",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Imani Alvarado",
+    "body": "We acknowledge your representation of Imani Alvarado. This matter is set up under claim number HM-25-148391. Please send medical specials and records when available.",
+    "date": "2025-04-17",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Records request - Imani Alvarado",
+    "body": "Please send complete records and an itemized bill for Imani Alvarado, date of birth 4/21/1980, for all dates of service beginning 4/8/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-20",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Bayfront Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Imani Alvarado",
+    "body": "Please send complete records and an itemized bill for Imani Alvarado, date of birth 4/21/1980, for all dates of service beginning 4/4/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Imani Alvarado",
+    "body": "Please send complete records and an itemized bill for Imani Alvarado, date of birth 4/21/1980, for all dates of service beginning 4/2/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-24",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Ambervale Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim HM-25-148391 - date of loss",
+    "body": "Per the store's policy claim file, the incident occurred on 3/31/2025; please confirm the date of loss with your client.",
+    "date": "2025-05-03",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Imani Alvarado",
+    "body": "Please send complete records and an itemized bill for Imani Alvarado, date of birth 4/21/1980, for all dates of service beginning 4/23/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-05-05",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Stonemere Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Imani Alvarado",
+    "body": "Records for Imani Alvarado are attached.",
+    "date": "2025-05-12",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim HM-25-148391",
+    "body": "Harborline Mutual Insurance confirmed in writing general liability limits of $500,000 per occurrence for Hollis Home Supply. The declarations page is attached.",
+    "date": "2025-05-14",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Imani Alvarado",
+    "body": "Records for Imani Alvarado are attached.",
+    "date": "2025-05-18",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Ambervale Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Imani Alvarado",
+    "body": "Records for Imani Alvarado are attached.",
+    "date": "2025-06-01",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Stonemere Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Imani Alvarado",
+    "body": "Bluehaven Health Plan lien asserted at $3,134.50 for claims paid through 6/5/2025. An itemization is attached.",
+    "date": "2025-06-10",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Bluehaven Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call with Imani",
+    "body": "Imani asked whether she can post about the case online; advised her not to.",
+    "date": "2025-08-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Imani Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Imani",
+    "body": "Left a voicemail for Imani to schedule a file review meeting.",
+    "date": "2025-12-06",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Imani Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Imani",
+    "body": "Imani asked about mileage reimbursement for medical appointments; told her to keep a log.",
+    "date": "2026-03-31",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Imani Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Imani",
+    "body": "Called Imani to confirm her email address for document delivery.",
+    "date": "2026-07-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Imani Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim HM-25-148391 - response to demand",
+    "body": "Harborline Mutual Insurance made an initial offer of $86,000 to resolve the claim.",
+    "date": "2026-09-19",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Claim HM-25-148391 - revised offer",
+    "body": "Harborline Mutual Insurance increased its offer to $149,000.",
+    "date": "2026-10-26",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Owen Esposito",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "EmailCommunication",
+    "subject": "Update for Imani",
+    "body": "Sent Imani a written update on the file and next steps.",
+    "date": "2026-11-15",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Imani Alvarado",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-08-16",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-08-16",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Alvarado v. Hollis Home Supply",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-04-02",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Imani Alvarado - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-04-17",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-17",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Ambervale Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-23",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-23",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Thornbury Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-12",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Stonemere Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-22",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-22",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Bayfront Chiropractic - Send complete treatment records",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-12-05",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2025-04-04T10:00:00-08:00",
+    "end_at": "2025-04-04T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the right ankle",
+    "description": "",
+    "start_at": "2025-04-06T07:00:00-08:00",
+    "end_at": "2025-04-06T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Stonemere Physical Therapy",
+    "description": "",
+    "start_at": "2025-04-23T14:00:00-08:00",
+    "end_at": "2025-04-23T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "L4-L5 epidural steroid injection - Dr. Adeyemi",
+    "description": "",
+    "start_at": "2026-02-26T07:00:00-08:00",
+    "end_at": "2026-02-26T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-5",
+    "summary": "Mediation with Harborline Mutual Insurance",
+    "description": "",
+    "start_at": "2026-12-25T09:00:00-08:00",
+    "end_at": "2026-12-25T10:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-2",
+    "date": "2025-04-16",
+    "total": 943.24,
+    "note": "Ambervale Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-04-18",
+    "total": 594.86,
+    "note": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-04-23",
+    "total": 3116.55,
+    "note": "Ambervale Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-04-30",
+    "total": 22514.53,
+    "note": "Thornbury Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-05-13",
+    "total": 2749.53,
+    "note": "Ambervale Medical Center treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-17",
+    "date": "2025-05-16",
+    "total": 44.13,
+    "note": "Records copy fee - Thornbury Orthopedic Associates"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-05-17",
+    "total": 29.15,
+    "note": "Records copy fee - Ambervale Medical Center"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-05-25",
+    "total": 756.56,
+    "note": "Bayfront Chiropractic treatment charges - 8 chiropractic visits"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-06-03",
+    "total": 320.55,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-06-07",
+    "total": 1188.16,
+    "note": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-18",
+    "date": "2025-06-07",
+    "total": 57.04,
+    "note": "Records copy fee - Stonemere Physical Therapy"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-06-24",
+    "total": 851.13,
+    "note": "Bayfront Chiropractic treatment charges - 9 chiropractic visits"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-01-02",
+    "total": 317.74,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2026-01-10",
+    "total": 1188.16,
+    "note": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-02-03",
+    "total": 338.23,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-13",
+    "date": "2026-02-03",
+    "total": 1188.16,
+    "note": "Stonemere Physical Therapy treatment charges - 8 physical therapy sessions"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-03-10",
+    "total": 2622.34,
+    "note": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-04-19",
+    "total": 324.84,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-04-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Imani Alvarado",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 4/21/1980",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Tessera Software",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: QA analyst",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Bluehaven Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: April 2, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Hollis Home Supply, 912 Calder Boulevard",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Imani slipped on standing water near the produce aisle at Hollis Home Supply and fell onto her right side. No",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "warning sign was posted.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? right ankle; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-04-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Imani Alvarado retains Ellery Whitlock Injury Law to pursue claims arising from the incident of April 2,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Ambervale Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-30T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ambervale Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6590 Oriole Way, Port Calder, CA 94676  |  Phone (555) 0196-9269  |  Fax (555) 0115-5413",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/2/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a fall today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ambervale Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6590 Oriole Way, Port Calder, CA 94676  |  Phone (555) 0196-9269  |  Fax (555) 0115-5413",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/2/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: right ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Ambervale Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-05-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ambervale Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2812 Bell Tower Road, Port Calder, CA 94416  |  Phone (555) 0150-2867  |  Fax (555) 0110-3660",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    Account: 5932845",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "4/2/2025   emergency department visit   $3,116.55",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "4/2/2025   x-ray imaging   $943.24",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "4/30/2025   MRI lumbar spine   $2,749.53",
+       "s": "mono",
+       "x": 60.0,
+       "y": 162.4
+      },
+      {
+       "t": "Total charges: $6,809.32",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Thornbury Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/4/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 136/72, pulse 88, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 4/2/2025. Imani slipped on standing water near the produce aisle at Hollis Home Supply and",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "fell onto her right side.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 5/9/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 125/85, pulse 64, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 12/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 115/79, pulse 62, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 1/21/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 114/73, pulse 73, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8207 Harbor Avenue, Port Calder, CA 94917  |  Phone (555) 0186-7586  |  Fax (555) 0184-1518",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 3/29/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/81, pulse 66, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: right ankle bimalleolar fracture (S82.841A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Thornbury Orthopedic Associates - Operative Report 4-6-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4254 Bell Tower Road, Port Calder, CA 94399  |  Phone (555) 0102-2711  |  Fax (555) 0110-9745",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/6/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the right ankle.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Thornbury Orthopedic Associates - Operative Report 2-26-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-08T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6302 Bell Tower Road, Port Calder, CA 94242  |  Phone (555) 0121-7617  |  Fax (555) 0161-2207",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 2/26/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Kofi Adeyemi",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Stonemere Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Stonemere Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3998 Seaview Drive, Port Calder, CA 94856  |  Phone (555) 0173-6518  |  Fax (555) 0179-6082",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 4/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with right ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 12 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Stonemere Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3998 Seaview Drive, Port Calder, CA 94856  |  Phone (555) 0173-6518  |  Fax (555) 0179-6082",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Imani Alvarado    DOB: 4/21/1980    Date of service: 6/4/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 12 of 24. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Bluehaven Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-06-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Bluehaven Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Imani Alvarado    Date of injury: 4/2/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,134.50",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Harborline Mutual Insurance - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-05-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harborline Mutual Insurance",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim HM-25-148391    Our insured: Hollis Home Supply",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms general liability limits of $500,000 per occurrence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Owen Esposito, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Tessera Software - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-05-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Tessera Software",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Imani Alvarado is employed as a QA analyst at $1,240 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 5 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Demand Letter - Harborline Mutual Insurance.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-08-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Imani Alvarado    Claim HM-25-148391    Date of loss 4/2/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $318,000 to settle all claims of Imani Alvarado.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $39,014.58; lost wages total $6,200.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

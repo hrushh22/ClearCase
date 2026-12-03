@@ -1,0 +1,835 @@
+{
+ "case_id": "dev-01",
+ "split": "dev",
+ "mechanism": "rear_end",
+ "plants": [
+  "amount_conflict",
+  "bill_without_records",
+  "limit_conflict",
+  "overdue_request",
+  "records_without_bill"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2026-02-18",
+ "stage": "Treatment",
+ "clio_stage": "Treatment",
+ "client": "Keiko Ashby",
+ "defendant": "Ines Iverson",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 98000.0,
+  "specials_field": 12316.67,
+  "provider_bills": {
+   "Cedarholm Medical Center": 4634.94,
+   "Ravenwood Orthopedic Associates": 4019.74,
+   "Wrenfield Imaging": 2121.99,
+   "Pinecrest Chiropractic": 1540.0,
+   "Halcyon Medical Group": 338.25
+  },
+  "provider_sum": 12654.92,
+  "coverage_per_person": 50000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 2616.62
+  },
+  "lost_wages": 8160.0,
+  "firm_spend": 256.02,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2026-02-18",
+   "value": "2026-02-18",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-02-18"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on February 18, 2026 at about 12:20 pm at Quarry Lane and Bell Tower Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Keiko was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022 Hyundai Tucson from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Keiko was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022 Hyundai Tucson from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Keiko denies any prior injuries to her back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number LM-11-719826",
+   "value": "LM-11-719826",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-11-719826."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: LM-11-719826"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Cedarholm Medical Center",
+   "value": null,
+   "entity": "Cedarholm Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Cedarholm Medical Center emergency department treated Keiko for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2026-03-20: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2026-03-20",
+   "entity": "Wrenfield Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Wrenfield Imaging on 3/20/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-05-26",
+   "value": "2026-05-26",
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-06-21",
+   "value": "2026-06-21",
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Keiko underwent the L4-L5 epidural steroid injection at Ravenwood Orthopedic Associates on 6/21/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Cedarholm Medical Center charges total $4,634.94",
+   "value": 4634.94,
+   "entity": "Cedarholm Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $4,634.94 on 2026-03-09"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Cedarholm Medical Center, emergency care: $4,634.94"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Ravenwood Orthopedic Associates charges total $4,019.74",
+   "value": 4019.74,
+   "entity": "Ravenwood Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $634.65 on 2026-03-16"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $296.51 on 2026-04-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $317.00 on 2026-05-31"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $292.53 on 2026-06-15"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $273.76 on 2026-08-05"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $2,205.29 on 2026-07-10"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Wrenfield Imaging charges total $2,121.99",
+   "value": 2121.99,
+   "entity": "Wrenfield Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $2,121.99 on 2026-04-05"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Wrenfield Imaging, MRI: $2,121.99"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Pinecrest Chiropractic charges total $1,540.00",
+   "value": 1540.0,
+   "entity": "Pinecrest Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $770.00 on 2026-04-01"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $770.00 on 2026-04-25"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Pinecrest Chiropractic, 14 visits: $1,540.00"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Halcyon Medical Group charges total $338.25",
+   "value": 338.25,
+   "entity": "Halcyon Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $338.25 on 2026-03-12"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $50,000 per person / $100,000 per accident",
+   "value": 50000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Iverson's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $2,616.62",
+   "value": 2616.62,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $2,616.62 for claims paid through 5/14/2026."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Total lien amount: $2,616.62"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $8,160.00 (8 weeks)",
+   "value": 8160.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Keiko returned to work at Tessera Software after 8 weeks out of work at $1,020 per week; lost wages total $8,160.00."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2028-02-18",
+   "value": "2028-02-18",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Ashby v. Ines Iverson"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 2/18/2026"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    100000,
+    50000
+   ],
+   "summary": "The policy-limit field says $100,000; the insurer confirmed $50,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Iverson's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-13",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Ravenwood Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    4019.74,
+    2889.06
+   ],
+   "summary": "Clio charge entries for Ravenwood Orthopedic Associates total $4,019.74; the specials tally says $2,889.06.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Ravenwood Orthopedic Associates, 6 visits: $2,889.06"
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Halcyon Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Halcyon Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Elderglen Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Elderglen Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Ravenwood Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Ravenwood Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Ravenwood Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "February 18, 2026",
+     "2026-02-18",
+     "2/18/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-02-18"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "LM-11-719826"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number LM-11-719826."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Wrenfield Imaging on 3/20/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Halvorsen recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-11",
+     "page": null,
+     "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "June 21, 2026",
+     "2026-06-21",
+     "6/21/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Keiko underwent the L4-L5 epidural steroid injection at Ravenwood Orthopedic Associates on 6/21/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$50,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Iverson's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Lanternfield Mutual"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Iverson's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$2,616.62"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $2,616.62 for claims paid through 5/14/2026."
+    }
+   ]
+  },
+  {
+   "q": "How much has Ravenwood Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$4,019.74"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $634.65 on 2026-03-16"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "8 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Keiko returned to work at Tessera Software after 8 weeks out of work at $1,020 per week; lost wages total $8,160.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "February 18, 2028",
+     "2028-02-18",
+     "2/18/2028"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Ashby v. Ines Iverson"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Keiko work?",
+   "expect": [
+    [
+     "Tessera Software"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Keiko returned to work at Tessera Software after 8 weeks out of work at $1,020 per week; lost wages total $8,160.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$98,000"
+ ],
+ "provider_private": {
+  "Cedarholm Medical Center": [
+   "$4,634.94"
+  ],
+  "Ravenwood Orthopedic Associates": [
+   "$4,019.74"
+  ],
+  "Wrenfield Imaging": [
+   "$2,121.99"
+  ],
+  "Pinecrest Chiropractic": [
+   "$1,540.00"
+  ],
+  "Halcyon Medical Group": [
+   "$338.25"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 26-71845\nDate of collision: 2/18/2026\nTime: 12:20 pm\nLocation: Quarry Lane and Bell Tower Road\nParty 1\nInes Iverson, driver of 2018 Nissan Altima. Insurer: Lanternfield Mutual.\nParty 2\nKeiko Ashby, driver of 2022 Hyundai Tucson.\nNarrative\nParty 2 was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022\nHyundai Tucson from behind.\nWitness Keiko Delgado gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Cedarholm Medical Center\n3021 Seaview Drive, Port Calder, CA 94406  |  Phone (555) 0116-7553  |  Fax (555) 0133-1981\nDischarge instructions\nPatient: Keiko Ashby    DOB: 11/19/1964    Date of service: 2/18/2026\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-6": {
+   "2": "Ravenwood Orthopedic Associates\n8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494\nOrthopedic follow-up\nPatient: Keiko Ashby    DOB: 11/19/1964    Date of service: 4/6/2026\nProvider: Dr. Imani Halvorsen\nVitals: BP 124/72, pulse 72, pain 3/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Ravenwood Orthopedic Associates\n8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494\nOrthopedic follow-up\nPatient: Keiko Ashby    DOB: 11/19/1964    Date of service: 5/26/2026\nProvider: Dr. Imani Halvorsen\nVitals: BP 117/73, pulse 66, pain 5/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-9": {
+   "2": "Elderglen Physical Therapy\n6600 Mill Pond Road, Port Calder, CA 94899  |  Phone (555) 0153-6307  |  Fax (555) 0120-7361\nPhysical therapy progress note\nPatient: Keiko Ashby    DOB: 11/19/1964    Date of service: 4/13/2026\nVisit 9 of 18. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Pinecrest Chiropractic\n6830 Calder Boulevard, Port Calder, CA 94955  |  Phone (555) 0101-4155  |  Fax (555) 0196-4865\nChiropractic treatment summary\nPatient: Keiko Ashby    DOB: 11/19/1964    Date of service: 2/25/2026\nVisits: 14 from 2/25/2026 to 4/11/2026.\nAssessment: cervical and lumbar segmental dysfunction with muscle spasm."
+  },
+  "doc-12": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Keiko Ashby    Date of injury: 2/18/2026\nTotal lien amount: $2,616.62\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

@@ -1,0 +1,3050 @@
+{
+ "case_id": "demo",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-demo",
+   "display_number": "34315-Rasmussen",
+   "description": "Anya Rasmussen v. Mireille Navarro - motor vehicle injury 2025-03-19",
+   "status": "Open",
+   "open_date": "2025-03-26",
+   "close_date": null,
+   "statute_of_limitations": "2027-03-19",
+   "stage": "Negotiation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Anya Rasmussen"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-03-19"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Calder Boulevard and Mill Pond Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 214000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$200,000 per person / $400,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Ironwood Casualty Company"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "IC-66-416925"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Disputed signal: defendant says the light was yellow"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 10921.19
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 5100.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Anya Rasmussen",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "anya.rasmussen@example.net",
+    "phone": "(555) 0108-7011",
+    "address": "2517 Bell Tower Road, Port Calder, CA 94039",
+    "date_of_birth": "2000-04-12",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Mireille Navarro",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "8978 Harbor Avenue, Port Calder, CA 94547",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Nora Farrow",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0155-7191",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Ironwood Casualty Company",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@ironwood.example.com",
+    "phone": "(555) 0163-8258",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Amara Coulter",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Ironwood Casualty Company",
+    "email": "acoulter@ironwood.example.com",
+    "phone": "(555) 0198-9489",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Glenhaven Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@glenhaven.example.org",
+    "phone": "(555) 0195-1427",
+    "address": "5921 Oriole Way, Port Calder, CA 94648",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Kestrel Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@kestrel.example.org",
+    "phone": "(555) 0163-3715",
+    "address": "8738 Seaview Drive, Port Calder, CA 94489",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Ines Achterberg",
+    "type": "Person",
+    "title": "MD",
+    "company": "Kestrel Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Thornbury Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@thornbury.example.org",
+    "phone": "(555) 0173-1274",
+    "address": "5749 Bell Tower Road, Port Calder, CA 94741",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Ivybrook Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ivybrook.example.org",
+    "phone": "(555) 0193-1294",
+    "address": "8234 Oriole Way, Port Calder, CA 94997",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Brightmoor Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@brightmoor.example.org",
+    "phone": "(555) 0142-5650",
+    "address": "2179 Quarry Lane, Port Calder, CA 94969",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Stonemere Medical Group",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@stonemere.example.org",
+    "phone": "(555) 0191-6035",
+    "address": "5233 Linden Street, Port Calder, CA 94034",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating clinic (urgent care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Yarrowby Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0127-2244",
+    "address": "1959 Oriole Way, Port Calder, CA 94262",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-14",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0189-5227",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-15",
+    "name": "Port Calder Unified School District",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0121-8006",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Anya Rasmussen",
+    "detail": "The collision happened on March 19, 2025 at about 3:05 pm at Calder Boulevard and Mill Pond Road. Anya was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia Sportage. She was seen at Glenhaven Medical Center the same day. Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion, concussion without loss of consciousness. Anya denies any prior injuries to her neck or back. She works as a teacher's aide at Port Calder Unified School District and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Lanternfield Mutual includes UM/UIM coverage of $100,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-03-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Glenhaven Medical Center emergency department treated Anya for left shoulder superior labral tear. CT of the head at the emergency department was negative for bleeding.",
+    "date": "2025-03-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-19",
+    "subject": "Photographs",
+    "detail": "Anya sent photographs of the scene and of her bruising; saved to the file.",
+    "date": "2025-03-31",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Nora Farrow, who confirmed Mireille Navarro entered the intersection against the signal. Police report obtained from the Port Calder Police Department.",
+    "date": "2025-04-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-18",
+    "subject": "Government benefits screening",
+    "detail": "Confirmed Anya is not a Medicare or Medicaid beneficiary, so no government lien is expected.",
+    "date": "2025-04-13",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the left shoulder at Thornbury Imaging on 4/10/2025 showed superior labral tear extending to the biceps anchor. Dr. Achterberg reviewed the MRI and continued physical therapy.",
+    "date": "2025-04-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Anya continues physical therapy at Ivybrook Physical Therapy twice a week. She is also treating at Brightmoor Chiropractic for her neck and back. She reports lifting at home is still limited.",
+    "date": "2025-04-22",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Return to work",
+    "detail": "Anya returned to work at Port Calder Unified School District after 5 weeks out of work at $1,020 per week; lost wages total $5,100.00.",
+    "date": "2025-04-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Recorded statement review",
+    "detail": "Liability risk: Anya has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement.",
+    "date": "2025-04-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-17",
+    "subject": "Property damage",
+    "detail": "Ironwood Casualty Company paid the property damage claim for Anya's 2023 Kia Sportage; rental costs were reimbursed.",
+    "date": "2025-05-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Lien log",
+    "detail": "Lien log update: Lumenshield Health lien of $3,198.81 noted from a phone call with the plan.",
+    "date": "2025-07-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-20",
+    "subject": "File review",
+    "detail": "Reviewed the file with Morgan Ellery. Contact information and authorizations are current.",
+    "date": "2025-08-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment resumed",
+    "detail": "Anya resumed treatment with Dr. Achterberg after a long break; she said she could not take time off work.",
+    "date": "2025-12-26",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-21",
+    "subject": "File review",
+    "detail": "Reviewed the file with Morgan Ellery. Contact information and authorizations are current.",
+    "date": "2026-01-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Anya finished physical therapy at Ivybrook Physical Therapy and keeps up a home program; she still sees Dr. Achterberg for follow-up treatment. She reports sleep is still interrupted by pain.",
+    "date": "2026-01-30",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Achterberg recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy.",
+    "date": "2026-02-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Anya finished physical therapy at Ivybrook Physical Therapy and keeps up a home program; she still sees Dr. Achterberg for follow-up treatment. She reports lifting at home is still limited.",
+    "date": "2026-02-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Discharged from care",
+    "detail": "Dr. Achterberg released Anya from active care with a home exercise program.",
+    "date": "2026-03-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 3/18/2026:\n- Glenhaven Medical Center, emergency care: $4,857.35\n- Kestrel Orthopedic Associates, 5 visits: $1,626.51\n- Thornbury Imaging, MRI: $2,569.81\n- Brightmoor Chiropractic, 16 visits: $1,552.64",
+    "date": "2026-03-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-22",
+    "subject": "File review",
+    "detail": "Reviewed the file with Morgan Ellery. Contact information and authorizations are current.",
+    "date": "2026-06-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Demand",
+    "detail": "Demand package served on Ironwood Casualty Company demanding $100,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-09-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Anya; she authorized a counter at $75,500.",
+    "date": "2026-10-14",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Anya Rasmussen",
+    "body": "Please be advised this office represents Anya Rasmussen for injuries from the collision of March 19, 2025 involving your insured, Mireille Navarro. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-03-27",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Anya Rasmussen",
+    "body": "We acknowledge your representation of Anya Rasmussen. This matter is set up under claim number IC-66-416925. Please send medical specials and records when available.",
+    "date": "2025-04-02",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 3/22/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-12",
+      "name": "Stonemere Medical Group",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 3/29/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Kestrel Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 3/19/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-08",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Glenhaven Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-66-416925 - date of loss",
+    "body": "Per our insured's policy file, the collision occurred on 3/16/2025; please confirm the date of loss with your client.",
+    "date": "2025-04-09",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 3/25/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-09",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Brightmoor Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 4/6/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Ivybrook Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim IC-66-416925",
+    "body": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Mireille Navarro's policy. The declarations page is attached.",
+    "date": "2025-04-21",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Anya Rasmussen",
+    "body": "Please send complete records and an itemized bill for Anya Rasmussen, date of birth 4/12/2000, for all dates of service beginning 4/10/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-25",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Thornbury Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Anya Rasmussen",
+    "body": "Records for Anya Rasmussen are attached.",
+    "date": "2025-05-02",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Glenhaven Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Anya Rasmussen",
+    "body": "Records for Anya Rasmussen are attached.",
+    "date": "2025-05-04",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Kestrel Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya sent a photo of her appointment card and asked us to keep it with the file.",
+    "date": "2025-05-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Anya Rasmussen",
+    "body": "Records for Anya Rasmussen are attached.",
+    "date": "2025-05-12",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Ivybrook Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Anya Rasmussen",
+    "body": "Records for Anya Rasmussen are attached.",
+    "date": "2025-05-16",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Thornbury Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Anya Rasmussen",
+    "body": "Lumenshield Health lien asserted at $3,918.81 for claims paid through 6/4/2025. An itemization is attached.",
+    "date": "2025-06-09",
+    "senders": [
+     {
+      "id": "contact-14",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "PhoneCommunication",
+    "subject": "Call from Anya",
+    "body": "Called Anya to confirm her email address for document delivery.",
+    "date": "2025-07-01",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-20",
+    "type": "PhoneCommunication",
+    "subject": "Call from Anya",
+    "body": "Anya called with a new cell number; contact record updated.",
+    "date": "2025-08-10",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-21",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Returned Anya's call about the claim process and expected next steps.",
+    "date": "2025-09-28",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-22",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya called with questions about a letter from her health plan; reviewed it together.",
+    "date": "2025-11-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-23",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya confirmed she received the copies of her signed authorizations.",
+    "date": "2026-01-02",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-24",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya called to say her car repairs are finished and the rental is returned.",
+    "date": "2026-02-14",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-25",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya asked how settlement funds are usually paid out; explained the trust account process.",
+    "date": "2026-04-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-26",
+    "type": "PhoneCommunication",
+    "subject": "Call from Anya",
+    "body": "Anya asked whether she can post about the case online; advised her not to.",
+    "date": "2026-05-17",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-27",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya asked whether her employer can see the file; explained confidentiality.",
+    "date": "2026-07-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-28",
+    "type": "PhoneCommunication",
+    "subject": "Call with Anya",
+    "body": "Anya asked about mileage reimbursement for medical appointments; told her to keep a log.",
+    "date": "2026-08-25",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-66-416925 - response to demand",
+    "body": "Ironwood Casualty Company made an initial offer of $26,000 to resolve the claim.",
+    "date": "2026-10-05",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-29",
+    "type": "PhoneCommunication",
+    "subject": "Call from Anya",
+    "body": "Called Anya to confirm her mailing address. No changes.",
+    "date": "2026-10-13",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Claim IC-66-416925 - revised offer",
+    "body": "Ironwood Casualty Company increased its offer to $43,000.",
+    "date": "2026-10-30",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Amara Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-30",
+    "type": "EmailCommunication",
+    "subject": "Update for Anya",
+    "body": "Sent Anya a written update on the file and next steps.",
+    "date": "2026-11-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Anya Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-09-04",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-09-04",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Rasmussen v. Mireille Navarro",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-03-19",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Anya Rasmussen - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-04-02",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-02",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Glenhaven Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-04-29",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-29",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Kestrel Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-07",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-07",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Thornbury Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-23",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-23",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Ivybrook Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-05-24",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-05-24",
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "By medical provider: Brightmoor Chiropractic - Send complete treatment records",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-12-03",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-9",
+    "name": "By medical provider: Kestrel Orthopedic Associates - Send updated itemized billing ledger (second request)",
+    "description": "First request went out with the records request.",
+    "due_at": "2026-11-05",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Achterberg",
+    "description": "",
+    "start_at": "2025-03-29T10:00:00-08:00",
+    "end_at": "2025-03-29T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Ivybrook Physical Therapy",
+    "description": "",
+    "start_at": "2025-04-06T14:00:00-08:00",
+    "end_at": "2025-04-06T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Mediation with Ironwood Casualty Company",
+    "description": "",
+    "start_at": "2026-12-20T09:00:00-08:00",
+    "end_at": "2026-12-20T10:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-12",
+    "date": "2025-04-05",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-04-08",
+    "total": 2885.57,
+    "note": "Glenhaven Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-04-10",
+    "total": 580.24,
+    "note": "Kestrel Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-04-13",
+    "total": 1971.78,
+    "note": "Glenhaven Medical Center treatment charges - CT and x-ray imaging"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-04-13",
+    "total": 299.5,
+    "note": "Stonemere Medical Group treatment charges - urgent care visit"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-04-29",
+    "total": 2569.81,
+    "note": "Thornbury Imaging treatment charges - MRI left shoulder"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-05-11",
+    "total": 776.32,
+    "note": "Brightmoor Chiropractic treatment charges - 8 chiropractic visits"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-05-15",
+    "total": 365.59,
+    "note": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-05-21",
+    "total": 58.77,
+    "note": "Records copy fee - Thornbury Imaging"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-05-22",
+    "total": 32.23,
+    "note": "Records copy fee - Glenhaven Medical Center"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-05-27",
+    "total": 40.16,
+    "note": "Records copy fee - Ivybrook Physical Therapy"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-06-02",
+    "total": 57.52,
+    "note": "Records copy fee - Kestrel Orthopedic Associates"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-06-10",
+    "total": 776.32,
+    "note": "Brightmoor Chiropractic treatment charges - 8 chiropractic visits"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-01-28",
+    "total": 318.64,
+    "note": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-02-19",
+    "total": 340.48,
+    "note": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-03-30",
+    "total": 336.44,
+    "note": "Kestrel Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Anya Rasmussen",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 4/12/2000",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Port Calder Unified School District",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: teacher's aide",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: March 19, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Anya was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 273.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 295.8
+      },
+      {
+       "t": "Where are you hurt? left shoulder; neck; head.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 324.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 348.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Anya Rasmussen retains Ellery Whitlock Injury Law to pursue claims arising from the incident of March",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "19, 2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2025-04-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 25-60612",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 3/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 3:05 pm",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Calder Boulevard and Mill Pond Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Mireille Navarro, driver of 2017 Ford Fusion. Insurer: Ironwood Casualty Company.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Anya Rasmussen, driver of 2023 Kia Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Witness Nora Farrow gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 314.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Statements",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Party 1 stated the light was yellow when she entered the intersection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Party 2 stated the light was green and the other vehicle did not slow down.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Witness Nora Farrow stated Party 1 entered on a red light.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Reporting officer: Officer Dorsey, badge 9492.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Glenhaven Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-15T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Glenhaven Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6651 Granary Street, Port Calder, CA 94368  |  Phone (555) 0135-6450  |  Fax (555) 0150-7601",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 3/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Diagnosis: concussion without loss of consciousness (S06.0X0A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 212.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Glenhaven Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6651 Granary Street, Port Calder, CA 94368  |  Phone (555) 0135-6450  |  Fax (555) 0150-7601",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 3/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Glenhaven Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-04-25T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Glenhaven Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8974 Fennel Avenue, Port Calder, CA 94839  |  Phone (555) 0156-6052  |  Fax (555) 0115-8949",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    Account: 6735573",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/19/2025   emergency department visit   $2,885.57",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "3/19/2025   CT and x-ray imaging   $1,971.78",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "Total charges: $4,857.35",
+       "s": "body",
+       "x": 60.0,
+       "y": 167.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Kestrel Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-20T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Kestrel Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 3/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Ines Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 112/71, pulse 81, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 3/19/2025. Anya was driving through the intersection of Calder Boulevard and Mill Pond",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Road on a green light when Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "driver's side of her 2023 Kia Sportage.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 250.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Kestrel Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 5/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Ines Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 120/70, pulse 85, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Kestrel Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 1/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Ines Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 137/84, pulse 64, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Kestrel Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 1/31/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Ines Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 122/87, pulse 79, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend left shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Kestrel Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 3/8/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Ines Achterberg",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 113/84, pulse 70, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Thornbury Imaging - MRI Report Left Shoulder.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6339 Juniper Court, Port Calder, CA 94003  |  Phone (555) 0159-3228  |  Fax (555) 0196-5954",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI left shoulder without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 4/10/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 3/19/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Ivybrook Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ivybrook Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 4/6/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 11 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 5/14/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 11 of 22. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy daily note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 4/23/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 6 of 22. Manual therapy, therapeutic exercise and neuromuscular re-education.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Patient tolerated treatment with mild soreness afterward.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: functional limits improving; continue two visits per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ivybrook Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy daily note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 1/1/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 17 of 22. Manual therapy, therapeutic exercise and neuromuscular re-education.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Patient tolerated treatment with mild soreness afterward.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: functional limits improving; continue two visits per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Stonemere Medical Group - Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-05-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Stonemere Medical Group",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6632 Linden Street, Port Calder, CA 94097  |  Phone (555) 0147-1135  |  Fax (555) 0124-4339",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Patient statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    Date of service: 3/22/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/22/2025   urgent care visit   $299.50",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Balance due: $299.50",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-06-09T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Anya Rasmussen    Date of injury: 3/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,918.81",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Ironwood Casualty Company - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-04-21T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ironwood Casualty Company",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim IC-66-416925    Our insured: Mireille Navarro",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Amara Coulter, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Yarrowby Family Medicine - Records 2023.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-05-15T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Yarrowby Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2026 Quarry Lane, Port Calder, CA 94228  |  Phone (555) 0137-6451",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 11/23/2023",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Kenji Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: neck pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: cervical strain (S16.1XXA) after a fall at home.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Port Calder Unified School District - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-05-13T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Port Calder Unified School District",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Anya Rasmussen is employed as a teacher's aide at $1,020 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 5 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-14",
+   "name": "Demand Letter - Ironwood Casualty Company.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-09-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Anya Rasmussen    Claim IC-66-416925    Date of loss 3/19/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $100,000 to settle all claims of Anya Rasmussen.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $10,921.19; lost wages total $5,100.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Medical specials",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Glenhaven Medical Center   $4,857.35",
+       "s": "mono",
+       "x": 60.0,
+       "y": 123.4
+      },
+      {
+       "t": "Kestrel Orthopedic Associates   $1,941.39",
+       "s": "mono",
+       "x": 60.0,
+       "y": 135.9
+      },
+      {
+       "t": "Thornbury Imaging   $2,569.81",
+       "s": "mono",
+       "x": 60.0,
+       "y": 148.4
+      },
+      {
+       "t": "Brightmoor Chiropractic   $1,552.64",
+       "s": "mono",
+       "x": 60.0,
+       "y": 160.9
+      },
+      {
+       "t": "Total   $10,921.19",
+       "s": "mono",
+       "x": 60.0,
+       "y": 177.4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-15",
+   "name": "Repair Estimate - 2023 Kia Sportage.pdf",
+   "folder": "Property Damage",
+   "received_at": "2025-04-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Hartigan Collision Repair",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "5536 Mill Pond Road, Port Calder, CA 94773  |  Phone (555) 0153-4662",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Vehicle: 2023 Kia Sportage    Owner: Anya Rasmussen",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Driver door shell and outer panel   $1,840.00",
+       "s": "mono",
+       "x": 60.0,
+       "y": 120.4
+      },
+      {
+       "t": "Driver side B-pillar repair   $2,260.00",
+       "s": "mono",
+       "x": 60.0,
+       "y": 132.9
+      },
+      {
+       "t": "Refinish and blend   $1,135.00",
+       "s": "mono",
+       "x": 60.0,
+       "y": 145.4
+      },
+      {
+       "t": "Labor   $1,960.00",
+       "s": "mono",
+       "x": 60.0,
+       "y": 157.9
+      },
+      {
+       "t": "Estimate total: $7,195.00",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

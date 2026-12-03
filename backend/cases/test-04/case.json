@@ -1,0 +1,2337 @@
+{
+ "case_id": "test-04",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-test-04",
+   "display_number": "50068-Quaid",
+   "description": "Marcus Quaid v. Grace Vasquez - motor vehicle injury 2025-06-29",
+   "status": "Open",
+   "open_date": "2025-07-01",
+   "close_date": null,
+   "statute_of_limitations": "2027-06-29",
+   "stage": "Demand",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Marcus Quaid"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-06-29"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Harbor Avenue and Fifth Street, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 119000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$50,000 per person / $100,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Harborline Mutual Insurance"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "HM-46-311262"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Verdant Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Disputed signal: defendant says the light was yellow"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 28177.37
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 3440.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Marcus Quaid",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "marcus.quaid@example.net",
+    "phone": "(555) 0197-9950",
+    "address": "5105 Mill Pond Road, Port Calder, CA 94029",
+    "date_of_birth": "1984-05-13",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Grace Vasquez",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "3734 Wexford Road, Port Calder, CA 94440",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Celeste Whitcombe",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0145-2363",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Harborline Mutual Insurance",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@harborline.example.com",
+    "phone": "(555) 0125-1596",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Arjun Rasmussen",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Harborline Mutual Insurance",
+    "email": "arasmussen@harborline.example.com",
+    "phone": "(555) 0105-5393",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Harrowgate Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@harrowgate.example.org",
+    "phone": "(555) 0116-3406",
+    "address": "7526 Calder Boulevard, Port Calder, CA 94651",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Ravenwood Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ravenwood.example.org",
+    "phone": "(555) 0194-3699",
+    "address": "3364 Mill Pond Road, Port Calder, CA 94590",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Nikhil Ferreira",
+    "type": "Person",
+    "title": "MD",
+    "company": "Ravenwood Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Fernhollow Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@fernhollow.example.org",
+    "phone": "(555) 0153-9748",
+    "address": "3266 Seaview Drive, Port Calder, CA 94968",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Wrenfield Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0188-6780",
+    "address": "2622 Calder Boulevard, Port Calder, CA 94943",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Cedarholm Medical Group",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@cedarholm.example.org",
+    "phone": "(555) 0182-7075",
+    "address": "1831 Wexford Road, Port Calder, CA 94420",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating clinic (urgent care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Glenhaven Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0193-4984",
+    "address": "1705 Calder Boulevard, Port Calder, CA 94376",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Verdant Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@verdant.example.org",
+    "phone": "(555) 0196-9378",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-14",
+    "name": "Tessera Software",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0153-4649",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Marcus Quaid",
+    "detail": "The collision happened on June 29, 2025 at about 6:55 pm at Harbor Avenue and Fifth Street. Marcus was driving through the intersection of Harbor Avenue and Fifth Street on a green light when Grace Vasquez's 2021 Toyota RAV4 entered against the signal and struck the driver's side of his 2019 Honda Civic. He was seen at Harrowgate Medical Center the same day. Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion. Marcus denies any prior injuries to his neck or back. He works as a QA analyst at Tessera Software and has been out of work since the collision. Health coverage is through Verdant Health Plan. Client's own auto policy with Graystone Casualty includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-07-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Harrowgate Medical Center emergency department treated Marcus for left shoulder superior labral tear.",
+    "date": "2025-07-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Celeste Whitcombe, who confirmed Grace Vasquez entered the intersection against the signal. Liability risk: no police report has been obtained, and the Port Calder Police Department has no record under the client's name.",
+    "date": "2025-07-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the left shoulder at Fernhollow Imaging on 7/20/2025 showed superior labral tear extending to the biceps anchor. Dr. Ferreira reviewed the MRI and continued physical therapy.",
+    "date": "2025-07-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Return to work",
+    "detail": "Marcus returned to work at Tessera Software after 4 weeks out of work at $860 per week; lost wages total $3,440.00.",
+    "date": "2025-07-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Marcus continues physical therapy at Wrenfield Physical Therapy twice a week. He reports pain is a 5 out of 10.",
+    "date": "2025-08-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment resumed",
+    "detail": "Marcus resumed treatment with Dr. Ferreira after a long break; he said he could not take time off work.",
+    "date": "2026-03-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Marcus continues physical therapy at Wrenfield Physical Therapy twice a week. He reports pain is a 6 out of 10.",
+    "date": "2026-04-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Ferreira recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy.",
+    "date": "2026-04-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Marcus finished physical therapy at Wrenfield Physical Therapy and keeps up a home program; he still sees Dr. Ferreira for follow-up treatment. He reports pain is a 6 out of 10.",
+    "date": "2026-05-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Procedure completed",
+    "detail": "Marcus underwent the left shoulder arthroscopy with labral repair at Ravenwood Orthopedic Associates on 5/25/2026 to treat left shoulder pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-05-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Marcus finished physical therapy at Wrenfield Physical Therapy and keeps up a home program; he still sees Dr. Ferreira for follow-up treatment. He reports sleep is still interrupted by pain.",
+    "date": "2026-06-25",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Discharged from care",
+    "detail": "Dr. Ferreira released Marcus from active care with a home exercise program.",
+    "date": "2026-07-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 7/20/2026:\n- Harrowgate Medical Center, emergency care: $4,421.58\n- Ravenwood Orthopedic Associates, 6 visits: $14,693.51\n- Fernhollow Imaging, MRI: $2,206.19\n- Wrenfield Physical Therapy, 23 sessions: $3,340.06",
+    "date": "2026-07-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Demand",
+    "detail": "Demand package served on Harborline Mutual Insurance demanding $50,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-10-27",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Marcus Quaid",
+    "body": "Please be advised this office represents Marcus Quaid for injuries from the collision of June 29, 2025 involving your insured, Grace Vasquez. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-07-02",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Marcus Quaid",
+    "body": "We acknowledge your representation of Marcus Quaid. This matter is set up under claim number HM-46-311262. Please send medical specials and records when available.",
+    "date": "2025-07-09",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Records request - Marcus Quaid",
+    "body": "Please send complete records and an itemized bill for Marcus Quaid, date of birth 5/13/1984, for all dates of service beginning 7/3/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-11",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Cedarholm Medical Group",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Records request - Marcus Quaid",
+    "body": "Please send complete records and an itemized bill for Marcus Quaid, date of birth 5/13/1984, for all dates of service beginning 6/29/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-13",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Harrowgate Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Marcus Quaid",
+    "body": "Please send complete records and an itemized bill for Marcus Quaid, date of birth 5/13/1984, for all dates of service beginning 7/9/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-23",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Ravenwood Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Marcus Quaid",
+    "body": "Please send complete records and an itemized bill for Marcus Quaid, date of birth 5/13/1984, for all dates of service beginning 7/20/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Fernhollow Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Marcus Quaid",
+    "body": "Please send complete records and an itemized bill for Marcus Quaid, date of birth 5/13/1984, for all dates of service beginning 7/22/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-07-31",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Wrenfield Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim HM-46-311262",
+    "body": "Harborline Mutual Insurance confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Grace Vasquez's policy. The declarations page is attached.",
+    "date": "2025-08-03",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Rasmussen",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Marcus Quaid",
+    "body": "Records for Marcus Quaid are attached.",
+    "date": "2025-08-11",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Harrowgate Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Marcus Quaid",
+    "body": "Records for Marcus Quaid are attached.",
+    "date": "2025-08-20",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Fernhollow Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Marcus Quaid",
+    "body": "Records for Marcus Quaid are attached.",
+    "date": "2025-08-23",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Ravenwood Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Marcus Quaid",
+    "body": "Records for Marcus Quaid are attached.",
+    "date": "2025-08-30",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Wrenfield Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Marcus Quaid",
+    "body": "Verdant Health Plan lien asserted at $3,004.02 for claims paid through 9/5/2025. An itemization is attached.",
+    "date": "2025-09-10",
+    "senders": [
+     {
+      "id": "contact-13",
+      "name": "Verdant Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call from Marcus",
+    "body": "Left a voicemail for Marcus to schedule a file review meeting.",
+    "date": "2025-10-10",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Marcus Quaid",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call with Marcus",
+    "body": "Marcus called with a new cell number; contact record updated.",
+    "date": "2026-01-25",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Marcus Quaid",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call from Marcus",
+    "body": "Called Marcus to confirm his mailing address. No changes.",
+    "date": "2026-05-05",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Marcus Quaid",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call with Marcus",
+    "body": "Marcus called to say his car repairs are finished and the rental is returned.",
+    "date": "2026-08-10",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Marcus Quaid",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "EmailCommunication",
+    "subject": "Update for Marcus",
+    "body": "Sent Marcus a written update on the file and next steps.",
+    "date": "2026-11-14",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Marcus Quaid",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-10-27",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-10-27",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Quaid v. Grace Vasquez",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-06-29",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Marcus Quaid - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-07-08",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-07-08",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Harrowgate Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-02",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-02",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Ravenwood Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-21",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-21",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Fernhollow Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-19",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-19",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Wrenfield Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-08-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-08-12",
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Ferreira",
+    "description": "",
+    "start_at": "2025-07-09T10:00:00-08:00",
+    "end_at": "2025-07-09T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Wrenfield Physical Therapy",
+    "description": "",
+    "start_at": "2025-07-22T14:00:00-08:00",
+    "end_at": "2025-07-22T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Left shoulder arthroscopy with labral repair - Dr. Ferreira",
+    "description": "",
+    "start_at": "2026-05-25T07:00:00-08:00",
+    "end_at": "2026-05-25T08:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-12",
+    "date": "2025-07-13",
+    "total": 633.27,
+    "note": "Cedarholm Medical Group treatment charges - urgent care visit"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-07-14",
+    "total": 4421.58,
+    "note": "Harrowgate Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2025-07-19",
+    "total": 650.23,
+    "note": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-08-01",
+    "total": 2206.19,
+    "note": "Fernhollow Imaging treatment charges - MRI left shoulder"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-08-08",
+    "total": 40.08,
+    "note": "Records copy fee - Wrenfield Physical Therapy"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-08-13",
+    "total": 50.87,
+    "note": "Records copy fee - Ravenwood Orthopedic Associates"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-08-29",
+    "total": 315.1,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-09-01",
+    "total": 62.42,
+    "note": "Records copy fee - Harrowgate Medical Center"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-09-02",
+    "total": 53.18,
+    "note": "Records copy fee - Fernhollow Imaging"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-09-04",
+    "total": 1016.54,
+    "note": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-04-06",
+    "total": 1016.54,
+    "note": "Wrenfield Physical Therapy treatment charges - 7 physical therapy sessions"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-04-18",
+    "total": 286.82,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2026-05-08",
+    "total": 1306.98,
+    "note": "Wrenfield Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-05-16",
+    "total": 267.64,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-06-18",
+    "total": 16388.83,
+    "note": "Ravenwood Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-07-23",
+    "total": 300.92,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Marcus Quaid",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 5/13/1984",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Tessera Software",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: QA analyst",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Verdant Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: June 29, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Harbor Avenue and Fifth Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Marcus was driving through the intersection of Harbor Avenue and Fifth Street on a green light when Grace",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Vasquez's 2021 Toyota RAV4 entered against the signal and struck the driver's side of his 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? left shoulder; neck.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-07-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Marcus Quaid retains Ellery Whitlock Injury Law to pursue claims arising from the incident of June 29,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Harrowgate Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-07-21T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harrowgate Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4231 Seaview Drive, Port Calder, CA 94401  |  Phone (555) 0153-1856  |  Fax (555) 0105-7691",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 6/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Harrowgate Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4231 Seaview Drive, Port Calder, CA 94401  |  Phone (555) 0153-1856  |  Fax (555) 0105-7691",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 6/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Harrowgate Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-07-31T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harrowgate Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9200 Linden Street, Port Calder, CA 94064  |  Phone (555) 0176-3090  |  Fax (555) 0132-1809",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    Account: 9792032",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "6/29/2025   emergency department visit   $4,421.58",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,421.58",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Ravenwood Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-07-15T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 7/9/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 128/76, pulse 84, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 6/29/2025. Marcus was driving through the intersection of Harbor Avenue and Fifth Street",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "on a green light when Grace Vasquez's 2021 Toyota RAV4 entered against the signal and struck the driver's",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "side of his 2019 Honda Civic.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 250.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 8/13/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 133/76, pulse 87, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 3/26/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 130/77, pulse 66, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 4/23/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 122/75, pulse 79, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: recommend left shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9084 Harbor Avenue, Port Calder, CA 94132  |  Phone (555) 0182-3259  |  Fax (555) 0174-5437",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 7/3/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 125/75, pulse 62, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the left shoulder; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Assessment: left shoulder superior labral tear (S43.432A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Ravenwood Orthopedic Associates - Operative Report 5-25-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-06-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9234 Juniper Court, Port Calder, CA 94470  |  Phone (555) 0117-8516  |  Fax (555) 0126-6868",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 5/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Nikhil Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: left shoulder arthroscopy with labral repair.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Fernhollow Imaging - MRI Report Left Shoulder.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-07-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Fernhollow Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7739 Oriole Way, Port Calder, CA 94091  |  Phone (555) 0188-1208  |  Fax (555) 0188-7576",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI left shoulder without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 7/20/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 6/29/2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: superior labral tear extending to the biceps anchor.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Wrenfield Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-07-11T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6166 Granary Street, Port Calder, CA 94888  |  Phone (555) 0170-4579  |  Fax (555) 0183-7233",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 7/22/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left shoulder superior labral tear.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 11 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Wrenfield Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6166 Granary Street, Port Calder, CA 94888  |  Phone (555) 0170-4579  |  Fax (555) 0183-7233",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 3/7/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 11 of 23. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Cedarholm Medical Group - Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-08-12T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Medical Group",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3125 Seaview Drive, Port Calder, CA 94124  |  Phone (555) 0135-4986  |  Fax (555) 0199-9533",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Patient statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    Date of service: 7/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "7/3/2025   urgent care visit   $633.27",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Balance due: $633.27",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Verdant Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-09-10T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Verdant Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Marcus Quaid    Date of injury: 6/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $3,004.02",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Harborline Mutual Insurance - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-08-03T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Harborline Mutual Insurance",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim HM-46-311262    Our insured: Grace Vasquez",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Arjun Rasmussen, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Glenhaven Family Medicine - Records 2023.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-20T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Glenhaven Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3163 Seaview Drive, Port Calder, CA 94822  |  Phone (555) 0109-4520",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Marcus Quaid    DOB: 5/13/1984    Date of service: 8/20/2023",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Lucia Lindqvist",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: neck pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: cervical strain (S16.1XXA) after a fall at home.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Tessera Software - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-08-16T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Tessera Software",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Marcus Quaid is employed as a QA analyst at $860 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 4 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-14",
+   "name": "Demand Letter - Harborline Mutual Insurance.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-10-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Marcus Quaid    Claim HM-46-311262    Date of loss 6/29/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $50,000 to settle all claims of Marcus Quaid.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $28,177.37; lost wages total $3,440.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -4,6 +4,8 @@ ACCOUNTS=0      -> no gate (tests and quick local hacking).
 otherwise (default) every attorney route needs a session token from POST /api/signup or /api/login, sent as
                 `Authorization: Bearer <token>` (or `?t=<token>` for links opened in a new tab).
 Always public: provider links (/api/provider/*), the firm's public key, the Clio OAuth callback, health, signup and login.
+The MCP endpoint (/mcp) needs a session too, unless MCP_PUBLIC=1 or PUBLIC_DEMO=1 on the fictional demo case.
+On the public demo (PUBLIC_DEMO=1, fictional case only), POST /api/demo/login signs in as the shared demo attorney.
 
 Passwords are stored only as salted scrypt hashes. Session tokens are random; the database keeps only their SHA-256,
 so a leaked backup cannot be replayed. Signing out deletes the session row, so the token stops working at once.
@@ -24,7 +26,9 @@ from . import db
 from .config import env
 
 TTL = 24 * 3600  # server-side cap; the browser also forgets the token when it closes
-PUBLIC_PREFIXES = ("/api/provider/", "/.well-known/", "/auth/clio/callback", "/api/login", "/api/signup", "/api/health")
+PUBLIC_PREFIXES = ("/api/provider/", "/.well-known/", "/auth/clio/callback", "/api/login", "/api/signup", "/api/health",
+                   "/api/demo/login")
+DEMO_EMAIL = "demo@example.com"  # the shared demo attorney (example.com is reserved: never a real mailbox)
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 MIN_PASSWORD = 8
 
@@ -90,7 +94,7 @@ def signup(email: str, password: str) -> dict:
         raise AuthError(400, "Enter a valid email address")
     if len(password or "") < MIN_PASSWORD:
         raise AuthError(400, f"Password must be at least {MIN_PASSWORD} characters")
-    if db.one("SELECT id FROM users WHERE email=?", (email,)):
+    if email == DEMO_EMAIL or db.one("SELECT id FROM users WHERE email=?", (email,)):
         raise AuthError(409, "An account with this email already exists. Sign in instead.")
     with db.tx() as c:
         uid = c.execute("INSERT INTO users(email, password_hash, created_at) VALUES(?,?,?)",
@@ -105,6 +109,16 @@ def login(email: str, password: str) -> dict:
     if not check_hash(password or "", row["password_hash"] if row else _DUMMY) or not row:
         raise AuthError(401, "Wrong email or password")
     return {"token": _issue(row["id"]), "email": email}
+
+
+def demo_login() -> dict:
+    """A session for the shared demo attorney. Its password is random and never shown, so this one-click route is the
+    only way into the account. Callers check config.public_demo() first."""
+    with db.tx() as c:
+        c.execute("INSERT OR IGNORE INTO users(email, password_hash, created_at) VALUES(?,?,?)",
+                  (DEMO_EMAIL, hash_password(secrets.token_urlsafe(32)), db.now_iso()))
+    row = db.one("SELECT id FROM users WHERE email=?", (DEMO_EMAIL,))
+    return {"token": _issue(row["id"]), "email": DEMO_EMAIL}
 
 
 def logout(token: str | None) -> None:
@@ -131,6 +145,9 @@ def token_from(request: Request) -> str | None:
 def needs_auth(path: str) -> bool:
     if not enabled() or path.startswith(PUBLIC_PREFIXES):
         return False
+    if path == "/mcp" or path.startswith("/mcp/"):
+        from .mcp_server import public
+        return not public()
     return path.startswith("/api/") or path.startswith("/auth/")
 
 

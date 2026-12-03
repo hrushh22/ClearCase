@@ -1,0 +1,5 @@
+# Test and lint tools. Re-lock with:
+#   uv pip compile requirements-dev.in --universal --python-version 3.12 --generate-hashes -o requirements-dev.txt
+-r requirements.in
+pytest>=8
+ruff>=0.8

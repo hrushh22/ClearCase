@@ -1,0 +1,76 @@
+{
+ "config": "heuristic",
+ "split": "holdout",
+ "commit": "d830fac-dirty",
+ "pairs": 272,
+ "true": 122,
+ "models": [],
+ "true_accepted": {
+  "code": 1.0
+ },
+ "false_caught": {
+  "amount": {
+   "n": 50,
+   "code": 1.0
+  },
+  "date": {
+   "n": 45,
+   "code": 0.4222
+  },
+  "side": {
+   "n": 16,
+   "code": 1.0
+  },
+  "provider": {
+   "n": 33,
+   "code": 1.0
+  },
+  "meaning": {
+   "n": 6,
+   "code": 0.0
+  }
+ },
+ "examples_missed_by_code": [
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Owen denies any prior injuries to his back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "L4-L5 epidural steroid injection recommended 2026-02-26",
+   "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+   "change": "date"
+  },
+  {
+   "claim": "Released from care around 2026-08-18",
+   "quote": "Dr. Adeyemi released Owen from active care with a home exercise program.",
+   "change": "date"
+  },
+  {
+   "claim": "Demand of $432,000 served 2026-09-16",
+   "quote": "Demand package served on Ironwood Casualty Company demanding $432,000 to settle all claims.",
+   "change": "date"
+  },
+  {
+   "claim": "Pre-incident lumbar strain on 2024-06-16",
+   "quote": "Assessment: lumbar strain (S39.012A) after lifting boxes at work.",
+   "change": "date"
+  },
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Sofia denies any prior injuries to her back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "L4-L5 epidural steroid injection recommended 2025-09-12",
+   "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+   "change": "date"
+  },
+  {
+   "claim": "Released from care around 2025-07-07",
+   "quote": "Dr. Halvorsen released Sofia from active care with a home exercise program.",
+   "change": "date"
+  }
+ ],
+ "true_rejected_by_code": []
+}

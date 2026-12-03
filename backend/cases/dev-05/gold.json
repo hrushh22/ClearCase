@@ -1,0 +1,790 @@
+{
+ "case_id": "dev-05",
+ "split": "dev",
+ "mechanism": "rear_end",
+ "plants": [],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-10-16",
+ "stage": "Demand sent",
+ "clio_stage": "Demand",
+ "client": "Priya Pemberton",
+ "defendant": "Maya Zielinski",
+ "injuries": [
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "lower_back",
+   "side": null,
+   "dx": "lumbar sprain with L4-L5 disc herniation",
+   "icd10": "S33.5XXA"
+  }
+ ],
+ "money": {
+  "case_value": 63000.0,
+  "specials_field": 15579.34,
+  "provider_bills": {
+   "Stonemere Medical Center": 3700.88,
+   "Elderglen Orthopedic Associates": 3830.24,
+   "Larkspur Imaging": 2338.29,
+   "Marlowe Physical Therapy": 4374.48,
+   "Thornbury Chiropractic": 1335.45
+  },
+  "provider_sum": 15579.34,
+  "coverage_per_person": 25000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 2463.16
+  },
+  "lost_wages": 3450.0,
+  "firm_spend": 267.54,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-10-16",
+   "value": "2025-10-16",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-10-16"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on October 16, 2025 at about 8:40 am at Quarry Lane and Bell Tower Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Priya was stopped at a red light on Quarry Lane when Maya Zielinski's 2019 Honda Civic struck her 2023 Kia Sportage from behind.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Priya was stopped at a red light on Quarry Lane when Maya Zielinski's 2019 Honda Civic struck her 2023 Kia Sportage from behind."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Priya denies any prior injuries to her back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number TI-40-839485",
+   "value": "TI-40-839485",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number TI-40-839485."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: TI-40-839485"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Stonemere Medical Center",
+   "value": null,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Stonemere Medical Center emergency department treated Priya for cervical strain with C5-C6 disc protrusion."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the lumbar spine on 2025-11-06: L4-L5 paracentral disc herniation abutting the traversing nerve root",
+   "value": "2025-11-06",
+   "entity": "Larkspur Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Larkspur Imaging on 11/6/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection recommended 2026-01-27",
+   "value": "2026-01-27",
+   "entity": "Elderglen Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Achterberg recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "L4-L5 epidural steroid injection performed 2026-02-22",
+   "value": "2026-02-22",
+   "entity": "Elderglen Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Priya underwent the L4-L5 epidural steroid injection at Elderglen Orthopedic Associates on 2/22/2026 to treat low back pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: L4-L5 epidural steroid injection."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-03-31",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Dr. Achterberg released Priya from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Stonemere Medical Center charges total $3,700.88",
+   "value": 3700.88,
+   "entity": "Stonemere Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,700.88 on 2025-11-10"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Stonemere Medical Center, emergency care: $3,700.88"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Elderglen Orthopedic Associates charges total $3,830.24",
+   "value": 3830.24,
+   "entity": "Elderglen Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $469.13 on 2025-11-15"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $291.86 on 2025-12-15"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $290.44 on 2026-01-18"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $272.07 on 2026-02-12"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $245.82 on 2026-04-18"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $2,260.92 on 2026-03-07"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Elderglen Orthopedic Associates, 6 visits: $3,830.24"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Larkspur Imaging charges total $2,338.29",
+   "value": 2338.29,
+   "entity": "Larkspur Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $2,338.29 on 2025-11-16"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Larkspur Imaging, MRI: $2,338.29"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Marlowe Physical Therapy charges total $4,374.48",
+   "value": 4374.48,
+   "entity": "Marlowe Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $1,458.16 on 2025-12-14"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $1,458.16 on 2026-01-08"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,458.16 on 2026-02-15"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Marlowe Physical Therapy, 24 sessions: $4,374.48"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Thornbury Chiropractic charges total $1,335.45",
+   "value": 1335.45,
+   "entity": "Thornbury Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $623.21 on 2025-11-25"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $712.24 on 2025-12-30"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Thornbury Chiropractic, 15 visits: $1,335.45"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $25,000 per person / $50,000 per accident",
+   "value": 25000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Tidemark Insurance Group confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Maya Zielinski's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $25,000 per person / $50,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $25,000 per person and $50,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $2,463.16",
+   "value": 2463.16,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $2,463.16 for claims paid through 1/11/2026."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Total lien amount: $2,463.16"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $3,450.00 (3 weeks)",
+   "value": 3450.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Priya returned to work at Saltmarsh Landscaping after 3 weeks out of work at $1,150 per week; lost wages total $3,450.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $25,000 served 2026-10-15",
+   "value": 25000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Demand package served on Tidemark Insurance Group demanding $25,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-10-16",
+   "value": "2027-10-16",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Pemberton v. Maya Zielinski"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 10/16/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_lower_back",
+   "type": "injury",
+   "text": "lumbar sprain with L4-L5 disc herniation",
+   "value": "S33.5XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "gaps": [],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "October 16, 2025",
+     "2025-10-16",
+     "10/16/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-10-16"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "TI-40-839485"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number TI-40-839485."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the low back show?",
+   "expect": [
+    [
+     "L4-L5 paracentral disc herniation"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the lumbar spine at Larkspur Imaging on 11/6/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Achterberg recommend?",
+   "expect": [
+    [
+     "L4-L5 epidural steroid injection"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Achterberg recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the L4-L5 epidural steroid injection performed?",
+   "expect": [
+    [
+     "February 22, 2026",
+     "2026-02-22",
+     "2/22/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Priya underwent the L4-L5 epidural steroid injection at Elderglen Orthopedic Associates on 2/22/2026 to treat low back pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$25,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Tidemark Insurance Group confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Maya Zielinski's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Tidemark Insurance Group"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Tidemark Insurance Group confirmed in writing bodily injury liability limits of $25,000 per person and $50,000 per accident for Maya Zielinski's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$2,463.16"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $2,463.16 for claims paid through 1/11/2026."
+    }
+   ]
+  },
+  {
+   "q": "How much has Elderglen Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$3,830.24"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $469.13 on 2025-11-15"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "3 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Priya returned to work at Saltmarsh Landscaping after 3 weeks out of work at $1,150 per week; lost wages total $3,450.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "October 16, 2027",
+     "2027-10-16",
+     "10/16/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Pemberton v. Maya Zielinski"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "cervical strain"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Priya work?",
+   "expect": [
+    [
+     "Saltmarsh Landscaping"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Priya returned to work at Saltmarsh Landscaping after 3 weeks out of work at $1,150 per week; lost wages total $3,450.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "neck",
+     "neck"
+    ],
+    [
+     "back",
+     "lower back"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$63,000"
+ ],
+ "provider_private": {
+  "Stonemere Medical Center": [
+   "$3,700.88"
+  ],
+  "Elderglen Orthopedic Associates": [
+   "$3,830.24"
+  ],
+  "Larkspur Imaging": [
+   "$2,338.29"
+  ],
+  "Marlowe Physical Therapy": [
+   "$4,374.48"
+  ],
+  "Thornbury Chiropractic": [
+   "$1,335.45"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-48992\nDate of collision: 10/16/2025\nTime: 8:40 am\nLocation: Quarry Lane and Bell Tower Road\nParty 1\nMaya Zielinski, driver of 2019 Honda Civic. Insurer: Tidemark Insurance Group.\nParty 2\nPriya Pemberton, driver of 2023 Kia Sportage.\nNarrative\nParty 2 was stopped at a red light on Quarry Lane when Maya Zielinski's 2019 Honda Civic struck her 2023 Kia\nSportage from behind.\nWitness Freya Underhill gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Stonemere Medical Center\n9812 Calder Boulevard, Port Calder, CA 94160  |  Phone (555) 0199-3561  |  Fax (555) 0162-2963\nDischarge instructions\nPatient: Priya Pemberton    DOB: 8/13/1987    Date of service: 10/16/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: cervical strain with C5-C6 disc protrusion."
+  },
+  "doc-6": {
+   "2": "Elderglen Orthopedic Associates\n3668 Fennel Avenue, Port Calder, CA 94898  |  Phone (555) 0193-3097  |  Fax (555) 0193-6449\nOrthopedic follow-up\nPatient: Priya Pemberton    DOB: 8/13/1987    Date of service: 12/4/2025\nProvider: Dr. Ines Achterberg\nVitals: BP 121/83, pulse 70, pain 6/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Elderglen Orthopedic Associates\n3668 Fennel Avenue, Port Calder, CA 94898  |  Phone (555) 0193-3097  |  Fax (555) 0193-6449\nOrthopedic follow-up\nPatient: Priya Pemberton    DOB: 8/13/1987    Date of service: 1/27/2026\nProvider: Dr. Ines Achterberg\nVitals: BP 117/73, pulse 71, pain 7/10.\nExam: tenderness over the low back; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing\nnerve root.\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nAssessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)\nPlan: recommend L4-L5 epidural steroid injection."
+  },
+  "doc-9": {
+   "2": "Marlowe Physical Therapy\n2573 Quarry Lane, Port Calder, CA 94680  |  Phone (555) 0168-2522  |  Fax (555) 0127-8864\nPhysical therapy progress note\nPatient: Priya Pemberton    DOB: 8/13/1987    Date of service: 12/15/2025\nVisit 12 of 24. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-10": {
+   "1": "Thornbury Chiropractic\n9856 Fennel Avenue, Port Calder, CA 94075  |  Phone (555) 0190-9305  |  Fax (555) 0120-6758\nChiropractic treatment summary\nPatient: Priya Pemberton    DOB: 8/13/1987    Date of service: 10/22/2025\nVisits: 15 from 10/22/2025 to 12/10/2025.\nAssessment: cervical and lumbar segmental dysfunction with muscle spasm."
+  },
+  "doc-11": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Priya Pemberton    Date of injury: 10/16/2025\nTotal lien amount: $2,463.16\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}

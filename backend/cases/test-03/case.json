@@ -1,0 +1,2417 @@
+{
+ "case_id": "test-03",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-test-03",
+   "display_number": "62378-Coulter",
+   "description": "Kofi Coulter v. Copperline Market - premises injury 2025-03-01",
+   "status": "Open",
+   "open_date": "2025-03-07",
+   "close_date": null,
+   "statute_of_limitations": "2027-03-01",
+   "stage": "Litigation",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Kofi Coulter"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2025-03-01"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Copperline Market, 1664 Calder Boulevard, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 206000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$1,000,000 per occurrence"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Lanternfield Mutual"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "LM-70-138145"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Cobaltcare Health Plan"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Premises liability: wet floor with no warning sign; store disputes notice"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Treatment complete"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 37235.79
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 8680.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Kofi Coulter",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "kofi.coulter@example.net",
+    "phone": "(555) 0173-7791",
+    "address": "1955 Juniper Court, Port Calder, CA 94165",
+    "date_of_birth": "1999-10-06",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Copperline Market",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0192-7361",
+    "address": "Copperline Market, 1664 Calder Boulevard, Port Calder, CA",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (property owner)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Rafael Tremaine",
+    "type": "Person",
+    "title": null,
+    "company": "Copperline Market",
+    "email": null,
+    "phone": "(555) 0163-6550",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Store manager",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Lanternfield Mutual",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@lanternfield.example.com",
+    "phone": "(555) 0135-8376",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Arjun Underhill",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Lanternfield Mutual",
+    "email": "aunderhill@lanternfield.example.com",
+    "phone": "(555) 0134-7963",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Kestrel Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@kestrel.example.org",
+    "phone": "(555) 0121-6007",
+    "address": "9415 Wexford Road, Port Calder, CA 94245",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Thornbury Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@thornbury.example.org",
+    "phone": "(555) 0175-6627",
+    "address": "5851 Calder Boulevard, Port Calder, CA 94383",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Dmitri Nakamura",
+    "type": "Person",
+    "title": "MD",
+    "company": "Thornbury Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Pinecrest Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@pinecrest.example.org",
+    "phone": "(555) 0190-8813",
+    "address": "7571 Quarry Lane, Port Calder, CA 94133",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Stonemere Family Medicine",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0120-6475",
+    "address": "1937 Seaview Drive, Port Calder, CA 94276",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Prior primary care (records only)",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Cobaltcare Health Plan",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@cobaltcare.example.org",
+    "phone": "(555) 0153-1962",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Port Calder Unified School District",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0129-4141",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Callum Delgado",
+    "type": "Person",
+    "title": null,
+    "company": "Morrow Kittredge LLP",
+    "email": "delgado@morrow.example.com",
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defense counsel",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Kofi Coulter",
+    "detail": "The incident happened on March 1, 2025 at about 6:55 pm at Copperline Market, 1664 Calder Boulevard. Kofi slipped on standing water near the produce aisle at Copperline Market and fell onto his left side. No warning sign was posted. He was seen at Kestrel Medical Center the same day. Reported injuries: left ankle bimalleolar fracture, lumbar sprain with L4-L5 disc herniation. Kofi denies any prior injuries to his back. He works as a teacher's aide at Port Calder Unified School District and has been out of work since the incident. Health coverage is through Cobaltcare Health Plan. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2025-03-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Kestrel Medical Center emergency department treated Kofi for left ankle bimalleolar fracture.",
+    "date": "2025-03-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Surgery update",
+    "detail": "Dr. Nakamura recommended open reduction and internal fixation surgery of the left ankle at the first visit. Kofi underwent the open reduction and internal fixation surgery of the left ankle on 3/7/2025; treatment notes report no complications.",
+    "date": "2025-03-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Liability investigation",
+    "detail": "Photos from the client show standing water and no warning sign near the produce aisle at Copperline Market. Copperline Market provided its incident report and the names of two employees on shift.",
+    "date": "2025-03-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Kestrel Medical Center on 3/29/2025 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Nakamura reviewed the MRI and continued physical therapy.",
+    "date": "2025-04-01",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Kofi continues physical therapy at Pinecrest Physical Therapy twice a week. He reports pain is a 5 out of 10.",
+    "date": "2025-04-03",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Recorded statement review",
+    "detail": "Liability risk: Kofi has given different accounts of where he fell, near the produce aisle at intake and by the entrance mats in his recorded statement.",
+    "date": "2025-04-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Kofi returned to work at Port Calder Unified School District after 7 weeks out of work at $1,240 per week; lost wages total $8,680.00.",
+    "date": "2025-04-22",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Kofi continues physical therapy at Pinecrest Physical Therapy twice a week. He reports lifting at home is still limited.",
+    "date": "2025-05-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Kofi continues physical therapy at Pinecrest Physical Therapy twice a week. He reports range of motion is improving slowly.",
+    "date": "2025-06-08",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Nakamura recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2025-06-09",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Kofi finished physical therapy at Pinecrest Physical Therapy and keeps up a home program; he still sees Dr. Nakamura for follow-up treatment. He reports pain is a 5 out of 10.",
+    "date": "2025-07-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Procedure completed",
+    "detail": "Kofi underwent the L4-L5 epidural steroid injection at Thornbury Orthopedic Associates on 7/4/2025 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2025-07-07",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Discharged from care",
+    "detail": "Dr. Nakamura released Kofi from active care with a home exercise program.",
+    "date": "2025-08-06",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 8/21/2025:\n- Kestrel Medical Center, emergency care: $7,639.91\n- Thornbury Orthopedic Associates, 7 visits: $25,225.66\n- Pinecrest Physical Therapy, 27 sessions: $4,370.22",
+    "date": "2025-08-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-16",
+    "subject": "Demand",
+    "detail": "Demand package served on Lanternfield Mutual demanding $330,000 to settle all claims. Package included records, bills, wage documentation and photographs.",
+    "date": "2026-05-15",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-17",
+    "subject": "Negotiation",
+    "detail": "Discussed the offer with Kofi; he authorized a counter at $262,500.",
+    "date": "2026-06-20",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-18",
+    "subject": "Suit filed",
+    "detail": "Summons and complaint filed in the Superior Court of Calder County, case no. CV-2026-2461.",
+    "date": "2026-09-01",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Kofi Coulter",
+    "body": "Please be advised this office represents Kofi Coulter for injuries from the incident of March 1, 2025 involving your insured, Copperline Market. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2025-03-08",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Underhill",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Kofi Coulter",
+    "body": "We acknowledge your representation of Kofi Coulter. This matter is set up under claim number LM-70-138145. Please send medical specials and records when available.",
+    "date": "2025-03-16",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Underhill",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Records request - Kofi Coulter",
+    "body": "Please send complete records and an itemized bill for Kofi Coulter, date of birth 10/6/1999, for all dates of service beginning 3/1/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-03-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Kestrel Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Records request - Kofi Coulter",
+    "body": "Please send complete records and an itemized bill for Kofi Coulter, date of birth 10/6/1999, for all dates of service beginning 3/3/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-03-20",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Records request - Kofi Coulter",
+    "body": "Please send complete records and an itemized bill for Kofi Coulter, date of birth 10/6/1999, for all dates of service beginning 3/24/2025. A signed HIPAA authorization is attached.",
+    "date": "2025-04-01",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Pinecrest Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim LM-70-138145",
+    "body": "Lanternfield Mutual confirmed in writing general liability limits of $500,000 per occurrence for Copperline Market. The declarations page is attached.",
+    "date": "2025-04-09",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Underhill",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Kofi Coulter",
+    "body": "Records for Kofi Coulter are attached.",
+    "date": "2025-04-13",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Kestrel Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Kofi Coulter",
+    "body": "Records for Kofi Coulter are attached.",
+    "date": "2025-04-21",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Thornbury Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Kofi Coulter",
+    "body": "Records for Kofi Coulter are attached.",
+    "date": "2025-04-21",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Pinecrest Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Kofi Coulter",
+    "body": "Cobaltcare Health Plan lien asserted at $2,987.22 for claims paid through 5/30/2025. An itemization is attached.",
+    "date": "2025-06-04",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Cobaltcare Health Plan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "PhoneCommunication",
+    "subject": "Call from Kofi",
+    "body": "Kofi called with a new cell number; contact record updated.",
+    "date": "2025-07-11",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Kofi Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "PhoneCommunication",
+    "subject": "Call with Kofi",
+    "body": "Kofi confirmed he received the copies of his signed authorizations.",
+    "date": "2025-11-15",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Kofi Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call with Kofi",
+    "body": "Kofi asked whether his employer can see the file; explained confidentiality.",
+    "date": "2026-03-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Kofi Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-70-138145 - response to demand",
+    "body": "Lanternfield Mutual made an initial offer of $87,500 to resolve the claim.",
+    "date": "2026-06-16",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Underhill",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Claim LM-70-138145 - revised offer",
+    "body": "Lanternfield Mutual increased its offer to $135,500.",
+    "date": "2026-07-12",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Arjun Underhill",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call from Kofi",
+    "body": "Kofi asked how settlement funds are usually paid out; explained the trust account process.",
+    "date": "2026-07-26",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Kofi Coulter",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Coulter v. Copperline Market - answer",
+    "body": "Attached is the verified answer on behalf of Copperline Market. Our discovery demands will follow under separate cover.",
+    "date": "2026-09-29",
+    "senders": [
+     {
+      "id": "contact-13",
+      "name": "Callum Delgado",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-1",
+      "name": "Morgan Ellery",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "EmailCommunication",
+    "subject": "Update for Kofi",
+    "body": "Sent Kofi a written update on the file and next steps.",
+    "date": "2026-11-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Kofi Coulter",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Draft demand package",
+    "description": "Assemble records, bills and wage documentation.",
+    "due_at": "2026-05-15",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-05-15",
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "Statute of limitations - Coulter v. Copperline Market",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2027-03-01",
+    "status": "complete",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-11-25",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By client: Kofi Coulter - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2025-03-14",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-03-14",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Kestrel Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-04-07",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-07",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Thornbury Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-04-27",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-27",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Pinecrest Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2025-04-13",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2025-04-13",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Thornbury Orthopedic Associates - Send updated itemized billing ledger (second request)",
+    "description": "First request went out with the records request.",
+    "due_at": "2026-11-06",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Nakamura",
+    "description": "",
+    "start_at": "2025-03-03T10:00:00-08:00",
+    "end_at": "2025-03-03T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Surgery - open reduction and internal fixation surgery of the left ankle",
+    "description": "",
+    "start_at": "2025-03-07T07:00:00-08:00",
+    "end_at": "2025-03-07T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "Physical therapy evaluation - Pinecrest Physical Therapy",
+    "description": "",
+    "start_at": "2025-03-24T14:00:00-08:00",
+    "end_at": "2025-03-24T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "L4-L5 epidural steroid injection - Dr. Nakamura",
+    "description": "",
+    "start_at": "2025-07-04T07:00:00-08:00",
+    "end_at": "2025-07-04T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-5",
+    "summary": "Deposition of Copperline Market",
+    "description": "",
+    "start_at": "2026-12-23T10:00:00-08:00",
+    "end_at": "2026-12-23T11:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-2",
+    "date": "2025-03-13",
+    "total": 1558.01,
+    "note": "Kestrel Medical Center treatment charges - x-ray imaging"
+   },
+   {
+    "id": "exp-1",
+    "date": "2025-03-17",
+    "total": 4376.73,
+    "note": "Kestrel Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-4",
+    "date": "2025-03-20",
+    "total": 639.69,
+    "note": "Thornbury Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-5",
+    "date": "2025-03-27",
+    "total": 20961.05,
+    "note": "Thornbury Orthopedic Associates treatment charges - surgery, surgeon and facility fees"
+   },
+   {
+    "id": "exp-3",
+    "date": "2025-04-08",
+    "total": 1705.17,
+    "note": "Kestrel Medical Center treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-6",
+    "date": "2025-04-18",
+    "total": 279.2,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-14",
+    "date": "2025-04-20",
+    "total": 45.24,
+    "note": "Records copy fee - Kestrel Medical Center"
+   },
+   {
+    "id": "exp-16",
+    "date": "2025-04-20",
+    "total": 41.12,
+    "note": "Records copy fee - Pinecrest Physical Therapy"
+   },
+   {
+    "id": "exp-15",
+    "date": "2025-04-30",
+    "total": 42.77,
+    "note": "Records copy fee - Thornbury Orthopedic Associates"
+   },
+   {
+    "id": "exp-11",
+    "date": "2025-05-07",
+    "total": 1456.74,
+    "note": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-7",
+    "date": "2025-05-25",
+    "total": 277.99,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-12",
+    "date": "2025-06-03",
+    "total": 1456.74,
+    "note": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-8",
+    "date": "2025-06-26",
+    "total": 337.45,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-13",
+    "date": "2025-07-08",
+    "total": 1456.74,
+    "note": "Pinecrest Physical Therapy treatment charges - 9 physical therapy sessions"
+   },
+   {
+    "id": "exp-10",
+    "date": "2025-07-21",
+    "total": 2422.27,
+    "note": "Thornbury Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-9",
+    "date": "2025-08-20",
+    "total": 308.01,
+    "note": "Thornbury Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-17",
+    "date": "2026-09-01",
+    "total": 435.0,
+    "note": "Court filing fee"
+   },
+   {
+    "id": "exp-18",
+    "date": "2026-09-10",
+    "total": 95.0,
+    "note": "Process server"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Kofi Coulter",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 10/6/1999",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Port Calder Unified School District",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: teacher's aide",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Cobaltcare Health Plan",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: March 1, 2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Copperline Market, 1664 Calder Boulevard",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Kofi slipped on standing water near the produce aisle at Copperline Market and fell onto his left side. No",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "warning sign was posted.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? left ankle; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2025-03-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Kofi Coulter retains Ellery Whitlock Injury Law to pursue claims arising from the incident of March 1,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2025.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Kestrel Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-03-27T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Kestrel Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2918 Mill Pond Road, Port Calder, CA 94042  |  Phone (555) 0162-4667  |  Fax (555) 0117-5839",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/1/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a fall today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Kestrel Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2918 Mill Pond Road, Port Calder, CA 94042  |  Phone (555) 0162-4667  |  Fax (555) 0117-5839",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/1/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: left ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Kestrel Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2025-04-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Kestrel Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9223 Mill Pond Road, Port Calder, CA 94075  |  Phone (555) 0140-1596  |  Fax (555) 0169-7871",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    Account: 4300944",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "3/1/2025   emergency department visit   $4,376.73",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "3/1/2025   x-ray imaging   $1,558.01",
+       "s": "mono",
+       "x": 60.0,
+       "y": 149.9
+      },
+      {
+       "t": "3/29/2025   MRI lumbar spine   $1,705.17",
+       "s": "mono",
+       "x": 60.0,
+       "y": 162.4
+      },
+      {
+       "t": "Total charges: $7,639.91",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Thornbury Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-15T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 124/75, pulse 63, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 3/1/2025. Kofi slipped on standing water near the produce aisle at Copperline Market and",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "fell onto his left side.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 4/7/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 138/75, pulse 71, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 5/12/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 125/82, pulse 85, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 6/7/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 134/81, pulse 74, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3698 Quarry Lane, Port Calder, CA 94858  |  Phone (555) 0148-4098  |  Fax (555) 0128-7379",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 8/3/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/80, pulse 78, pain 6/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: left ankle bimalleolar fracture (S82.842A)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Thornbury Orthopedic Associates - Operative Report 3-7-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-03-17T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2486 Bell Tower Road, Port Calder, CA 94956  |  Phone (555) 0120-8891  |  Fax (555) 0130-6514",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Operative report",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/7/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: open reduction and internal fixation surgery of the left ankle.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Thornbury Orthopedic Associates - Operative Report 7-4-2025.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-07-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Thornbury Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "1039 Quarry Lane, Port Calder, CA 94842  |  Phone (555) 0163-8343  |  Fax (555) 0104-6462",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 7/4/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Dmitri Nakamura",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Pinecrest Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-08-11T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Pinecrest Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2302 Wexford Road, Port Calder, CA 94956  |  Phone (555) 0132-6792  |  Fax (555) 0143-5838",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 3/24/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with left ankle bimalleolar fracture.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 13 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Pinecrest Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "2302 Wexford Road, Port Calder, CA 94956  |  Phone (555) 0132-6792  |  Fax (555) 0143-5838",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 5/8/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 13 of 27. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Cobaltcare Health Plan - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2025-06-04T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Cobaltcare Health Plan",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Kofi Coulter    Date of injury: 3/1/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,987.22",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Lanternfield Mutual - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2025-04-09T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Lanternfield Mutual",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim LM-70-138145    Our insured: Copperline Market",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms general liability limits of $500,000 per occurrence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Arjun Underhill, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Stonemere Family Medicine - Records 2022.pdf",
+   "folder": "Medical Records",
+   "received_at": "2025-04-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Stonemere Family Medicine",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8615 Wexford Road, Port Calder, CA 94072  |  Phone (555) 0159-4616",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Office visit",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Kofi Coulter    DOB: 10/6/1999    Date of service: 11/29/2022",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Callum Ferreira",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Chief complaint: low back pain for one week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Assessment: lumbar strain (S39.012A) after lifting boxes at work.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Plan: home exercise and follow up as needed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Port Calder Unified School District - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2025-05-09T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Port Calder Unified School District",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Kofi Coulter is employed as a teacher's aide at $1,240 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "He missed 7 weeks of work after his injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Demand Letter - Lanternfield Mutual.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-05-15T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Morgan Ellery",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Kofi Coulter    Claim LM-70-138145    Date of loss 3/1/2025",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This office demands $330,000 to settle all claims of Kofi Coulter.",
+       "s": "body",
+       "x": 60.0,
+       "y": 125.5
+      },
+      {
+       "t": "Medical specials to date total $37,235.79; lost wages total $8,680.00.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Itemized bills and records are enclosed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 153.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-14",
+   "name": "Summons and Complaint.pdf",
+   "folder": "Pleadings",
+   "received_at": "2026-09-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Superior Court of Calder County",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Case no. CV-2026-2461",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Kofi Coulter, Plaintiff, v. Copperline Market, Defendant.",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Complaint for damages: negligence.",
+       "s": "body",
+       "x": 60.0,
+       "y": 128.5
+      },
+      {
+       "t": "1. On March 1, 2025, Defendant negligently caused the incident at Copperline Market, 1664 Calder Boulevard.",
+       "s": "body",
+       "x": 60.0,
+       "y": 142.5
+      },
+      {
+       "t": "2. As a direct result, Plaintiff suffered injuries including left ankle bimalleolar fracture; lumbar sprain with L4-L5",
+       "s": "body",
+       "x": 60.0,
+       "y": 156.5
+      },
+      {
+       "t": "disc herniation.",
+       "s": "body",
+       "x": 60.0,
+       "y": 170.5
+      },
+      {
+       "t": "Plaintiff demands judgment for damages, costs and further relief the court finds just.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

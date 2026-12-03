@@ -10,6 +10,8 @@ secrets/
 *.db
 *.db-journal
 backend/data/
+backend/prebuilt/
+frontend/public/demo/
 
 # python
 __pycache__/

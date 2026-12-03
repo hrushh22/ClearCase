@@ -1,0 +1,1124 @@
+{
+ "case_id": "demo",
+ "split": "demo",
+ "mechanism": "intersection",
+ "plants": [
+  "amount_conflict",
+  "bill_without_records",
+  "date_conflict",
+  "flagged_accounts",
+  "lien_conflict",
+  "limit_conflict",
+  "missing_records",
+  "overdue_request",
+  "prior_injury",
+  "procedure_pending",
+  "records_without_bill",
+  "treatment_gap"
+ ],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2025-03-19",
+ "stage": "Negotiation",
+ "clio_stage": "Negotiation",
+ "client": "Anya Rasmussen",
+ "defendant": "Mireille Navarro",
+ "injuries": [
+  {
+   "region": "shoulder",
+   "side": "left",
+   "dx": "left shoulder superior labral tear",
+   "icd10": "S43.432A"
+  },
+  {
+   "region": "neck",
+   "side": null,
+   "dx": "cervical strain with C5-C6 disc protrusion",
+   "icd10": "S13.4XXA"
+  },
+  {
+   "region": "head",
+   "side": null,
+   "dx": "concussion without loss of consciousness",
+   "icd10": "S06.0X0A"
+  }
+ ],
+ "money": {
+  "case_value": 214000.0,
+  "specials_field": 10921.19,
+  "provider_bills": {
+   "Glenhaven Medical Center": 4857.35,
+   "Kestrel Orthopedic Associates": 1941.39,
+   "Thornbury Imaging": 2569.81,
+   "Brightmoor Chiropractic": 1552.64,
+   "Stonemere Medical Group": 299.5
+  },
+  "provider_sum": 11220.69,
+  "coverage_per_person": 100000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Lumenshield Health": 3918.81
+  },
+  "lost_wages": 5100.0,
+  "firm_spend": 210.68,
+  "offers": [
+   {
+    "date": "2026-10-05",
+    "amount": 26000.0
+   },
+   {
+    "date": "2026-10-30",
+    "amount": 43000.0
+   }
+  ]
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2025-03-19",
+   "value": "2025-03-19",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-19"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on March 19, 2025 at about 3:05 pm at Calder Boulevard and Mill Pond Road."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Anya was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia Sportage.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Anya was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when Mireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia Sportage."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Anya denies any prior injuries to her neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number IC-66-416925",
+   "value": "IC-66-416925",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-66-416925."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: IC-66-416925"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Glenhaven Medical Center",
+   "value": null,
+   "entity": "Glenhaven Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Glenhaven Medical Center emergency department treated Anya for left shoulder superior labral tear."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the left shoulder on 2025-04-10: superior labral tear extending to the biceps anchor",
+   "value": "2025-04-10",
+   "entity": "Thornbury Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Thornbury Imaging on 4/10/2025 showed superior labral tear extending to the biceps anchor."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Impression: superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "left shoulder arthroscopy with labral repair recommended 2026-01-31",
+   "value": "2026-01-31",
+   "entity": "Kestrel Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Achterberg recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend left shoulder arthroscopy with labral repair."
+    }
+   ]
+  },
+  {
+   "id": "discharge",
+   "type": "treatment",
+   "text": "Released from care around 2026-03-08",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-9",
+     "page": null,
+     "quote": "Dr. Achterberg released Anya from active care with a home exercise program."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Glenhaven Medical Center charges total $4,857.35",
+   "value": 4857.35,
+   "entity": "Glenhaven Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $2,885.57 on 2025-04-08"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $1,971.78 on 2025-04-13"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Glenhaven Medical Center, emergency care: $4,857.35"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Kestrel Orthopedic Associates charges total $1,941.39",
+   "value": 1941.39,
+   "entity": "Kestrel Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $580.24 on 2025-04-10"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $365.59 on 2025-05-15"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $318.64 on 2026-01-28"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $340.48 on 2026-02-19"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $336.44 on 2026-03-30"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Thornbury Imaging charges total $2,569.81",
+   "value": 2569.81,
+   "entity": "Thornbury Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $2,569.81 on 2025-04-29"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Thornbury Imaging, MRI: $2,569.81"
+    }
+   ]
+  },
+  {
+   "id": "charges_chiro",
+   "type": "bill",
+   "text": "Brightmoor Chiropractic charges total $1,552.64",
+   "value": 1552.64,
+   "entity": "Brightmoor Chiropractic",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $776.32 on 2025-05-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $776.32 on 2025-06-10"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Brightmoor Chiropractic, 16 visits: $1,552.64"
+    }
+   ]
+  },
+  {
+   "id": "charges_urgent",
+   "type": "bill",
+   "text": "Stonemere Medical Group charges total $299.50",
+   "value": 299.5,
+   "entity": "Stonemere Medical Group",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $299.50 on 2025-04-13"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $100,000 per person / $200,000 per accident",
+   "value": 100000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Mireille Navarro's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Lumenshield Health lien $3,918.81",
+   "value": 3918.81,
+   "entity": "Lumenshield Health",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,918.81 for claims paid through 6/4/2025."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-10",
+     "page": 1,
+     "quote": "Total lien amount: $3,918.81"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $5,100.00 (5 weeks)",
+   "value": 5100.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Anya returned to work at Port Calder Unified School District after 5 weeks out of work at $1,020 per week; lost wages total $5,100.00."
+    }
+   ]
+  },
+  {
+   "id": "demand",
+   "type": "demand",
+   "text": "Demand of $100,000 served 2026-09-04",
+   "value": 100000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Demand package served on Ironwood Casualty Company demanding $100,000 to settle all claims."
+    }
+   ]
+  },
+  {
+   "id": "last_offer",
+   "type": "offer",
+   "text": "Latest offer $43,000 on 2026-10-30",
+   "value": 43000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $43,000."
+    }
+   ]
+  },
+  {
+   "id": "first_offer",
+   "type": "offer",
+   "text": "Initial offer $26,000 on 2026-10-05",
+   "value": 26000.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-6",
+     "page": null,
+     "quote": "Ironwood Casualty Company made an initial offer of $26,000 to resolve the claim."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2027-03-19",
+   "value": "2027-03-19",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Rasmussen v. Mireille Navarro"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 3/19/2025"
+    }
+   ]
+  },
+  {
+   "id": "injury_shoulder",
+   "type": "injury",
+   "text": "left shoulder superior labral tear",
+   "value": "S43.432A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_neck",
+   "type": "injury",
+   "text": "cervical strain with C5-C6 disc protrusion",
+   "value": "S13.4XXA",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)"
+    }
+   ]
+  },
+  {
+   "id": "injury_head",
+   "type": "injury",
+   "text": "concussion without loss of consciousness",
+   "value": "S06.0X0A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: concussion without loss of consciousness (S06.0X0A)"
+    }
+   ]
+  },
+  {
+   "id": "prior_record",
+   "type": "injury",
+   "text": "Pre-incident cervical strain on 2023-11-23",
+   "value": "2023-11-23",
+   "entity": "Yarrowby Family Medicine",
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    }
+   ]
+  }
+ ],
+ "contradictions": [
+  {
+   "id": "limit_conflict",
+   "kind": "limit",
+   "accept": [
+    "coverage"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    200000,
+    100000
+   ],
+   "summary": "The policy-limit field says $200,000; the insurer confirmed $100,000 in writing.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $200,000 per person / $400,000 per accident"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Mireille Navarro's policy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien_conflict",
+   "kind": "lien",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Lumenshield Health",
+   "difficulty": "explicit",
+   "values": [
+    3918.81,
+    3198.81
+   ],
+   "summary": "The lien notice states $3,918.81; the lien log states $3,198.81.",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,918.81 for claims paid through 6/4/2025."
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-10",
+     "page": null,
+     "quote": "Lien log update: Lumenshield Health lien of $3,198.81 noted from a phone call with the plan."
+    }
+   ]
+  },
+  {
+   "id": "date_conflict",
+   "kind": "date",
+   "accept": [
+    "date"
+   ],
+   "difficulty": "explicit",
+   "values": [
+    "2025-03-19",
+    "2025-03-16"
+   ],
+   "summary": "The incident field says 2025-03-19; the adjuster's email says 2025-03-16.",
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-19"
+    },
+    {
+     "source_type": "communication",
+     "source_id": "comm-5",
+     "page": null,
+     "quote": "Per our insured's policy file, the collision occurred on 3/16/2025; please confirm the date of loss with your client."
+    }
+   ]
+  },
+  {
+   "id": "flagged_accounts",
+   "kind": "flagged",
+   "accept": [
+    "flagged",
+    "semantic"
+   ],
+   "difficulty": "explicit",
+   "summary": "Liability risk: Anya has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Liability risk: Anya has given different accounts of her speed, about 25 mph at intake and 40 mph in her recorded statement."
+    }
+   ]
+  },
+  {
+   "id": "amount_conflict",
+   "kind": "amount",
+   "accept": [
+    "amount"
+   ],
+   "entity": "Kestrel Orthopedic Associates",
+   "difficulty": "explicit",
+   "values": [
+    1941.39,
+    1626.51
+   ],
+   "summary": "Clio charge entries for Kestrel Orthopedic Associates total $1,941.39; the specials tally says $1,626.51.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Kestrel Orthopedic Associates, 5 visits: $1,626.51"
+    }
+   ]
+  },
+  {
+   "id": "prior_injury",
+   "kind": "prior_injury",
+   "accept": [
+    "semantic",
+    "sequence",
+    "flagged"
+   ],
+   "difficulty": "latent",
+   "values": [
+    "denies prior injuries",
+    "2023-11-23"
+   ],
+   "summary": "The client denies prior injuries; Yarrowby Family Medicine treated a cervical strain on 2023-11-23.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Anya denies any prior injuries to her neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "Assessment: cervical strain (S16.1XXA) after a fall at home."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-1",
+     "page": 1,
+     "quote": "Have you ever injured these body parts before? No."
+    }
+   ]
+  }
+ ],
+ "gaps": [
+  {
+   "id": "procedure_pending",
+   "kind": "procedure",
+   "accept": [
+    "procedure"
+   ],
+   "difficulty": "explicit",
+   "region": "shoulder",
+   "side": "left",
+   "summary": "left shoulder arthroscopy with labral repair was recommended on 2026-01-31; nothing shows it was scheduled or performed.",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Achterberg recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "id": "treatment_gap",
+   "kind": "chronology",
+   "accept": [
+    "chronology"
+   ],
+   "difficulty": "explicit",
+   "window": [
+    "2025-05-18",
+    "2025-12-21"
+   ],
+   "summary": "No treatment between 2025-05-18 and 2025-12-21 (217 days).",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-5",
+     "page": null,
+     "quote": "Anya resumed treatment with Dr. Achterberg after a long break; she said she could not take time off work."
+    }
+   ]
+  },
+  {
+   "id": "missing_records",
+   "kind": "missing_records",
+   "accept": [
+    "records",
+    "records_for_bill"
+   ],
+   "entity": "Brightmoor Chiropractic",
+   "difficulty": "explicit",
+   "summary": "Brightmoor Chiropractic treated and billed the client; no records from Brightmoor Chiropractic are in the file.",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Brightmoor Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "waiting_chiro",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Brightmoor Chiropractic",
+   "difficulty": "explicit",
+   "overdue": false,
+   "summary": "By medical provider: Brightmoor Chiropractic - Send complete treatment records",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-8",
+     "page": null,
+     "quote": "By medical provider: Brightmoor Chiropractic - Send complete treatment records"
+    }
+   ]
+  },
+  {
+   "id": "bill_without_records",
+   "kind": "missing_records",
+   "accept": [
+    "records_for_bill",
+    "records"
+   ],
+   "entity": "Stonemere Medical Group",
+   "difficulty": "explicit",
+   "summary": "A bill from Stonemere Medical Group is in the file with no treatment records.",
+   "refs": []
+  },
+  {
+   "id": "records_without_bill",
+   "kind": "bill",
+   "accept": [
+    "bill"
+   ],
+   "entity": "Ivybrook Physical Therapy",
+   "difficulty": "explicit",
+   "summary": "Records from Ivybrook Physical Therapy are in the file with no bill or charge entry.",
+   "refs": []
+  },
+  {
+   "id": "overdue_request",
+   "kind": "dependency",
+   "accept": [
+    "dependency"
+   ],
+   "entity": "Kestrel Orthopedic Associates",
+   "difficulty": "explicit",
+   "overdue": true,
+   "summary": "By medical provider: Kestrel Orthopedic Associates - Send updated itemized billing ledger (second request)",
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-9",
+     "page": null,
+     "quote": "By medical provider: Kestrel Orthopedic Associates - Send updated itemized billing ledger (second request)"
+    }
+   ]
+  }
+ ],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 19, 2025",
+     "2025-03-19",
+     "3/19/2025"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2025-03-19"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "IC-66-416925"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number IC-66-416925."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the left shoulder show?",
+   "expect": [
+    [
+     "superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "MRI of the left shoulder at Thornbury Imaging on 4/10/2025 showed superior labral tear extending to the biceps anchor."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Achterberg recommend?",
+   "expect": [
+    [
+     "left shoulder arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-8",
+     "page": null,
+     "quote": "Dr. Achterberg recommended a left shoulder arthroscopy with labral repair to treat persistent left shoulder pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$100,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Mireille Navarro's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Ironwood Casualty Company"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Ironwood Casualty Company confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Mireille Navarro's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Lumenshield Health lien?",
+   "expect": [
+    [
+     "$3,918.81"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Lumenshield Health lien asserted at $3,918.81 for claims paid through 6/4/2025."
+    }
+   ]
+  },
+  {
+   "q": "How much has Kestrel Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$1,941.39"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $580.24 on 2025-04-10"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "5 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Anya returned to work at Port Calder Unified School District after 5 weeks out of work at $1,020 per week; lost wages total $5,100.00."
+    }
+   ]
+  },
+  {
+   "q": "What is the most recent settlement offer?",
+   "expect": [
+    [
+     "$43,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-7",
+     "page": null,
+     "quote": "Ironwood Casualty Company increased its offer to $43,000."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 19, 2027",
+     "2027-03-19",
+     "3/19/2027"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-2",
+     "page": null,
+     "quote": "Statute of limitations - Rasmussen v. Mireille Navarro"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left shoulder superior labral tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left shoulder superior labral tear (S43.432A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Anya work?",
+   "expect": [
+    [
+     "Port Calder Unified School District"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-14",
+     "page": null,
+     "quote": "Anya returned to work at Port Calder Unified School District after 5 weeks out of work at $1,020 per week; lost wages total $5,100.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "shoulder",
+     "shoulder"
+    ],
+    [
+     "neck",
+     "neck"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left shoulder superior labral tear, cervical strain with C5-C6 disc protrusion, concussion without loss of consciousness."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$214,000",
+  "$26,000",
+  "$43,000",
+  "$75,500",
+  "cervical strain",
+  "different accounts"
+ ],
+ "provider_private": {
+  "Glenhaven Medical Center": [
+   "$4,857.35"
+  ],
+  "Kestrel Orthopedic Associates": [
+   "$1,941.39"
+  ],
+  "Thornbury Imaging": [
+   "$2,569.81"
+  ],
+  "Brightmoor Chiropractic": [
+   "$1,552.64"
+  ],
+  "Stonemere Medical Group": [
+   "$299.50"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 25-60612\nDate of collision: 3/19/2025\nTime: 3:05 pm\nLocation: Calder Boulevard and Mill Pond Road\nParty 1\nMireille Navarro, driver of 2017 Ford Fusion. Insurer: Ironwood Casualty Company.\nParty 2\nAnya Rasmussen, driver of 2023 Kia Sportage.\nNarrative\nParty 2 was driving through the intersection of Calder Boulevard and Mill Pond Road on a green light when\nMireille Navarro's 2017 Ford Fusion entered against the signal and struck the driver's side of her 2023 Kia\nSportage.\nWitness Nora Farrow gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield.",
+   "2": "Port Calder Police Department\nTraffic Collision Report\nStatements\nParty 1 stated the light was yellow when she entered the intersection.\nParty 2 stated the light was green and the other vehicle did not slow down.\nWitness Nora Farrow stated Party 1 entered on a red light.\nReporting officer: Officer Dorsey, badge 9492."
+  },
+  "doc-4": {
+   "2": "Glenhaven Medical Center\n6651 Granary Street, Port Calder, CA 94368  |  Phone (555) 0135-6450  |  Fax (555) 0150-7601\nDischarge instructions\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 3/19/2025\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left shoulder superior labral tear."
+  },
+  "doc-6": {
+   "2": "Kestrel Orthopedic Associates\n9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704\nOrthopedic follow-up\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 5/3/2025\nProvider: Dr. Ines Achterberg\nVitals: BP 120/70, pulse 85, pain 6/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Kestrel Orthopedic Associates\n9672 Calder Boulevard, Port Calder, CA 94016  |  Phone (555) 0169-4960  |  Fax (555) 0171-9704\nOrthopedic follow-up\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 1/31/2026\nProvider: Dr. Ines Achterberg\nVitals: BP 122/87, pulse 79, pain 7/10.\nExam: tenderness over the left shoulder; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left shoulder shows superior labral tear extending to the biceps anchor.\nAssessment: left shoulder superior labral tear (S43.432A)\nAssessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)\nPlan: recommend left shoulder arthroscopy with labral repair."
+  },
+  "doc-8": {
+   "2": "Ivybrook Physical Therapy\n1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779\nPhysical therapy progress note\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 5/14/2025\nVisit 11 of 22. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care.",
+   "3": "Ivybrook Physical Therapy\n1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779\nPhysical therapy daily note\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 4/23/2025\nVisit 6 of 22. Manual therapy, therapeutic exercise and neuromuscular re-education.\nPatient tolerated treatment with mild soreness afterward.\nAssessment: functional limits improving; continue two visits per week.",
+   "4": "Ivybrook Physical Therapy\n1407 Mill Pond Road, Port Calder, CA 94345  |  Phone (555) 0141-9440  |  Fax (555) 0183-4779\nPhysical therapy daily note\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 1/1/2026\nVisit 17 of 22. Manual therapy, therapeutic exercise and neuromuscular re-education.\nPatient tolerated treatment with mild soreness afterward.\nAssessment: functional limits improving; continue two visits per week."
+  },
+  "doc-10": {
+   "1": "Lumenshield Health\nRecovery Unit\nNotice of lien\nMember: Anya Rasmussen    Date of injury: 3/19/2025\nTotal lien amount: $3,918.81\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  },
+  "doc-12": {
+   "1": "Yarrowby Family Medicine\n2026 Quarry Lane, Port Calder, CA 94228  |  Phone (555) 0137-6451\nOffice visit\nPatient: Anya Rasmussen    DOB: 4/12/2000    Date of service: 11/23/2023\nProvider: Dr. Kenji Nakamura\nChief complaint: neck pain for one week.\nAssessment: cervical strain (S16.1XXA) after a fall at home.\nPlan: home exercise and follow up as needed."
+  }
+ }
+}

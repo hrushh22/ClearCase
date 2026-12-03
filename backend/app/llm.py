@@ -5,6 +5,9 @@ Routing (free tiers only):
   extraction / timeline / KPI reading -> Mistral mistral-small-latest
   verifier / priority / stage / share -> Groq openai/gpt-oss-120b
 Failover on 429 or provider error: back off, retry, then next provider in Gemini -> Mistral -> Groq order.
+  local (optional, last)              -> any OpenAI-compatible server on your machine at LOCAL_LLM_URL
+                                         (tested with llama.cpp); no key, no quota, output constrained to
+                                         the JSON schema
 
 Every response is validated with pydantic (one retry with the error), cached by prompt hash
 (so the same question is never paid for twice), and logged with token counts.
@@ -23,7 +26,7 @@ from typing import Any, TypeVar
 import httpx
 from pydantic import BaseModel, ValidationError
 
-from . import db
+from . import db, telemetry
 from .config import env
 
 T = TypeVar("T", bound=BaseModel)
@@ -36,12 +39,14 @@ ROUTES = {
     "chat": "groq",
 }
 # groq_small = Groq gpt-oss-20b: same key, its own free-tier token bucket; used for bulk work when Mistral is unavailable
-FAILOVER = ["gemini", "mistral", "groq_small", "groq"]
-KEYS = {"gemini": "GEMINI_API_KEY", "mistral": "MISTRAL_API_KEY", "groq": "GROQ_API_KEY", "groq_small": "GROQ_API_KEY"}
+FAILOVER = ["gemini", "mistral", "groq_small", "groq", "local"]
+# the environment variable that turns each provider on
+KEYS = {"gemini": "GEMINI_API_KEY", "mistral": "MISTRAL_API_KEY", "groq": "GROQ_API_KEY", "groq_small": "GROQ_API_KEY",
+        "local": "LOCAL_LLM_URL"}
 # approximate paid list prices, USD per 1M tokens (input, output), for the per-case cost estimate
-PAID_PRICE = {"gemini": (0.30, 2.50), "mistral": (0.10, 0.30), "groq": (0.15, 0.75), "groq_small": (0.075, 0.30)}
-MIN_INTERVAL = {"gemini": 6.5, "mistral": 1.1, "groq": 2.1, "groq_small": 2.1}
-TPM = {"gemini": 200_000, "mistral": 400_000, "groq": 7_500, "groq_small": 7_500}
+PAID_PRICE = {"gemini": (0.30, 2.50), "mistral": (0.10, 0.30), "groq": (0.15, 0.75), "groq_small": (0.075, 0.30), "local": (0.0, 0.0)}
+MIN_INTERVAL = {"gemini": 6.5, "mistral": 1.1, "groq": 2.1, "groq_small": 2.1, "local": 0.0}
+TPM = {"gemini": 200_000, "mistral": 400_000, "groq": 7_500, "groq_small": 7_500, "local": 10**9}
 MAX_QUEUE_WAIT = 20.0  # seconds; beyond this a call spills to the next provider
 
 
@@ -101,7 +106,14 @@ _limiters = {p: _Limiter(p) for p in FAILOVER}
 _gemini_model: str | None = None
 
 
+def replay_only() -> bool:
+    """LLM_REPLAY_ONLY=1: answer only from the response cache (evaluation replays in CI); never call a provider."""
+    return env("LLM_REPLAY_ONLY") == "1"
+
+
 def available_providers() -> list[str]:
+    if replay_only():
+        return ["replay"]
     return [p for p in FAILOVER if env(KEYS[p]) and p not in _disabled]
 
 
@@ -128,8 +140,8 @@ def probe() -> dict[str, str]:
 
 
 def bulk_capacity() -> str:
-    """'full' when a high-volume provider (Gemini/Mistral) works, else 'limited' (Groq free tier only)."""
-    return "full" if any(p in available_providers() for p in ("gemini", "mistral")) else "limited"
+    """'full' when a high-volume provider (Gemini/Mistral/local) works, else 'limited' (Groq free tier only)."""
+    return "full" if any(p in available_providers() for p in ("gemini", "mistral", "local")) else "limited"
 
 
 def gemini_model() -> str:
@@ -164,7 +176,7 @@ def _schema_prompt(prompt: str, schema: type[BaseModel]) -> str:
             f"{json.dumps(schema.model_json_schema())}")
 
 
-def _call(provider: str, prompt: str, images: list[bytes] | None) -> tuple[str, int, int, str]:
+def _call(provider: str, prompt: str, images: list[bytes] | None, schema: dict | None = None) -> tuple[str, int, int, str]:
     key = env(KEYS[provider])
     if provider == "gemini":
         model = gemini_model()
@@ -183,6 +195,16 @@ def _call(provider: str, prompt: str, images: list[bytes] | None) -> tuple[str, 
         return text, u.get("promptTokenCount", 0), u.get("candidatesTokenCount", 0), model
     if images:
         raise LLMUnavailable(f"{provider} is not used for images")
+    if provider == "local":
+        model = env("LOCAL_LLM_MODEL") or "local"
+        fmt = {"type": "json_schema", "json_schema": {"name": "answer", "schema": schema}} if schema else {"type": "json_object"}
+        r = httpx.post(key.rstrip("/") + "/chat/completions", timeout=900, json={
+            "model": model, "temperature": 0, "response_format": fmt, "messages": [{"role": "user", "content": prompt}]})
+        if r.status_code >= 400:
+            raise httpx.HTTPStatusError(r.text[:300], request=r.request, response=r)
+        j = r.json()
+        u = j.get("usage", {})
+        return j["choices"][0]["message"]["content"], u.get("prompt_tokens", 0), u.get("completion_tokens", 0), j.get("model") or model
     if provider == "mistral":
         url, model, extra = "https://api.mistral.ai/v1/chat/completions", "mistral-small-latest", {}
     else:
@@ -216,13 +238,17 @@ def complete_json(task: str, prompt: str, schema: type[T], images: list[bytes] |
     ckey = hashlib.sha256((task + "\x00" + full + "".join(hashlib.sha256(i).hexdigest() for i in images or [])).encode()).hexdigest()
     cached = db.one("SELECT response_json FROM llm_cache WHERE key=?", (ckey,))
     if cached:
-        return schema.model_validate_json(cached["response_json"])
+        with telemetry.span("llm cache", {"clearcase.task": task}):
+            return schema.model_validate_json(cached["response_json"])
+    if replay_only():
+        raise LLMUnavailable(f"Replay mode: no recorded answer for '{task}'.")
 
     primary = ROUTES.get(task, "mistral")
     order = [primary] + [p for p in FAILOVER if p != primary]
     order = [p for p in order if env(KEYS[p]) and p not in _disabled and (not images or p == "gemini")]
     if not order:
-        raise LLMUnavailable(f"No LLM key configured for task '{task}'. Fill GEMINI_API_KEY / MISTRAL_API_KEY / GROQ_API_KEY in .env.")
+        raise LLMUnavailable(f"No LLM configured for task '{task}'. Fill GEMINI_API_KEY / MISTRAL_API_KEY / GROQ_API_KEY "
+                             "or LOCAL_LLM_URL in .env.")
 
     errors = []
     est = len(full) // 4 + 900  # prompt tokens (~4 chars each) + typical answer
@@ -238,7 +264,11 @@ def complete_json(task: str, prompt: str, schema: type[T], images: list[bytes] |
             if attempt > 0:
                 _acquire([provider], len(attempt_prompt) // 4 + 900, pinned=provider)
             try:
-                text, pt, ct, model = _call(provider, attempt_prompt, images)
+                with telemetry.span(f"llm {provider}", {"gen_ai.operation.name": "chat", "gen_ai.system": provider,
+                                                        "clearcase.task": task, "clearcase.attempt": attempt}) as sp:
+                    text, pt, ct, model = _call(provider, attempt_prompt, images, schema.model_json_schema())
+                    sp.set_attributes({"gen_ai.response.model": model, "gen_ai.usage.input_tokens": pt,
+                                       "gen_ai.usage.output_tokens": ct})
             except httpx.HTTPStatusError as e:
                 code = e.response.status_code
                 _log(task, provider, "", 0, 0, False, f"{code}: {str(e)[:200]}")

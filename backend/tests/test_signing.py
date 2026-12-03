@@ -19,3 +19,15 @@ def test_tampered_claim_fails():
 
 def test_canonical_is_key_order_independent():
     assert canonical({"b": 1, "a": 2}) == canonical({"a": 2, "b": 1}) == '{"a":2,"b":1}'
+
+
+def test_browser_fixture_is_a_valid_server_signature():
+    """frontend/src/lib/__fixtures__/signed-claim.json is verified by the browser code's tests too."""
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parents[2] / "frontend" / "src" / "lib" / "__fixtures__" / "signed-claim.json"
+    fx = json.loads(path.read_text(encoding="utf-8"))
+    pkg = json.loads(fx["payload"])
+    assert set(pkg) == {"claim", "case_ref", "issued_at", "expires_at", "source_hash"}
+    assert fx["payload"] == canonical(pkg)  # exactly what sign_claim produces
+    assert verify(fx["payload"], fx["signature"], fx["public_key"])

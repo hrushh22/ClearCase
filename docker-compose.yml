@@ -1,0 +1,31 @@
+# One-command local run: docker compose up --build   ->  http://localhost:8000
+# Out of the box it loads the fictional demo case (CLIO_SOURCE=fixture) in heuristic mode, with no keys needed.
+# Optional: copy .env.example to .env for LLM keys or a Clio connection (CLIO_SOURCE=live).
+services:
+  clearcase:
+    build:
+      context: .
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-}
+    image: clearcase:local
+    ports:
+      - "127.0.0.1:8000:7860"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # pinned to the data volume, whatever .env says
+      DATABASE_URL: sqlite:///./backend/data/clearcase.db
+      SIGNING_KEY_PATH: ./backend/data/firm_ed25519.pem
+      # local defaults; set them in .env to change
+      ACCOUNTS: ${ACCOUNTS:-0}
+      AUTO_SYNC_ON_START: ${AUTO_SYNC_ON_START:-1}
+      CLIO_SOURCE: ${CLIO_SOURCE:-fixture}
+      FIXTURE_CASE: ${FIXTURE_CASE:-demo}
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-0}  # your own copy: Rebuild stays available (the image's default is the public demo)
+    volumes:
+      - clearcase-data:/app/backend/data
+    restart: unless-stopped
+
+volumes:
+  clearcase-data:

@@ -1,0 +1,440 @@
+{
+ "config": "heuristic",
+ "split": "holdout",
+ "ocr": "perfect",
+ "commit": "d9c78e0",
+ "generated_at": "2026-12-02T20:48:10+00:00",
+ "summary": {
+  "cases": 6,
+  "issue_recall": 1.0,
+  "issue_recall_explicit": 1.0,
+  "issue_recall_latent": 1.0,
+  "contradiction_recall": 1.0,
+  "gap_recall": 1.0,
+  "issue_precision": 1.0,
+  "unplanned_findings": 0,
+  "kpi_accuracy": {
+   "case_value": 1.0,
+   "coverage": 1.0,
+   "specials": 1.0,
+   "firm_spend": 1.0,
+   "liens": 1.0
+  },
+  "stage_accuracy": 1.0,
+  "incident_date_accuracy": 1.0,
+  "key_fact_recall": 0.9394,
+  "seconds_per_case": 0.2,
+  "leaked_items": 0,
+  "llm_calls_per_case": 0.0,
+  "llm_tokens_per_case": 0
+ },
+ "cases": {
+  "holdout-01": {
+   "issues": {
+    "gold": {
+     "date_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "prior_injury": {
+      "group": "contradiction",
+      "difficulty": "latent",
+      "found": true
+     },
+     "treatment_gap": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "records_without_bill": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "overdue_request": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "imaging_missing": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 6,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Demand sent",
+    "want": "Demand sent",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 20,
+    "found": 19,
+    "missed": [
+     "discharge"
+    ],
+    "extracted": 77,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.23
+  },
+  "holdout-02": {
+   "issues": {
+    "gold": {
+     "limit_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "flagged_accounts": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "amount_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "procedure_pending": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "missing_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "waiting_chiro": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 6,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Litigation",
+    "want": "Litigation",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 24,
+    "found": 22,
+    "missed": [
+     "discharge",
+     "police_report"
+    ],
+    "extracted": 90,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.26
+  },
+  "holdout-03": {
+   "issues": {
+    "gold": {
+     "lien_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "prior_injury": {
+      "group": "contradiction",
+      "difficulty": "latent",
+      "found": true
+     },
+     "stated_absence": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "bill_without_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "imaging_missing": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 5,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Negotiation",
+    "want": "Negotiation",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 24,
+    "found": 22,
+    "missed": [
+     "mechanism",
+     "discharge"
+    ],
+    "extracted": 87,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.27
+  },
+  "holdout-04": {
+   "issues": {
+    "gold": {
+     "date_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "amount_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "procedure_pending": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "stated_absence": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "missing_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "waiting_chiro": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "records_without_bill": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 7,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Treatment",
+    "want": "Treatment",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 17,
+    "found": 17,
+    "missed": [],
+    "extracted": 83,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.22
+  },
+  "holdout-05": {
+   "issues": {
+    "gold": {},
+    "reported": 0,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Negotiation",
+    "want": "Negotiation",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 23,
+    "found": 22,
+    "missed": [
+     "discharge"
+    ],
+    "extracted": 88,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.24
+  },
+  "holdout-06": {
+   "issues": {
+    "gold": {
+     "limit_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "lien_conflict": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "flagged_accounts": {
+      "group": "contradiction",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "prior_injury": {
+      "group": "contradiction",
+      "difficulty": "latent",
+      "found": true
+     },
+     "treatment_gap": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "bill_without_records": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     },
+     "overdue_request": {
+      "group": "gap",
+      "difficulty": "explicit",
+      "found": true
+     }
+    },
+    "reported": 7,
+    "unplanned": []
+   },
+   "kpis": {
+    "case_value": true,
+    "coverage": true,
+    "specials": true,
+    "firm_spend": true,
+    "liens": true
+   },
+   "stage": {
+    "got": "Demand sent",
+    "want": "Demand sent",
+    "ok": true
+   },
+   "incident_date": true,
+   "facts": {
+    "gold": 24,
+    "found": 22,
+    "missed": [
+     "discharge",
+     "police_report"
+    ],
+    "extracted": 90,
+    "pipeline": null
+   },
+   "leakage": {
+    "providers": 0,
+    "items": []
+   },
+   "llm": {
+    "calls": 0,
+    "tokens": 0,
+    "by_provider": {},
+    "models": [],
+    "failed": 0
+   },
+   "seconds": 0.25
+  }
+ }
+}

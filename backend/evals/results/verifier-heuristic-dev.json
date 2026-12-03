@@ -1,0 +1,76 @@
+{
+ "config": "heuristic",
+ "split": "dev",
+ "commit": "d830fac-dirty",
+ "pairs": 262,
+ "true": 119,
+ "models": [],
+ "true_accepted": {
+  "code": 1.0
+ },
+ "false_caught": {
+  "amount": {
+   "n": 48,
+   "code": 1.0
+  },
+  "date": {
+   "n": 39,
+   "code": 0.4615
+  },
+  "side": {
+   "n": 16,
+   "code": 1.0
+  },
+  "provider": {
+   "n": 34,
+   "code": 1.0
+  },
+  "meaning": {
+   "n": 6,
+   "code": 0.0
+  }
+ },
+ "examples_missed_by_code": [
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Keiko denies any prior injuries to her back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "L4-L5 epidural steroid injection recommended 2026-06-18",
+   "quote": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+   "change": "date"
+  },
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Arjun denies any prior injuries to his neck or back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "right shoulder arthroscopy with labral repair recommended 2025-11-20",
+   "quote": "Dr. Moravec recommended a right shoulder arthroscopy with labral repair to treat persistent right shoulder pain after therapy.",
+   "change": "date"
+  },
+  {
+   "claim": "Released from care around 2026-04-04",
+   "quote": "Dr. Moravec released Arjun from active care with a home exercise program.",
+   "change": "date"
+  },
+  {
+   "claim": "Demand of $100,000 served 2026-09-17",
+   "quote": "Demand package served on Graystone Casualty demanding $100,000 to settle all claims.",
+   "change": "date"
+  },
+  {
+   "claim": "Client reports prior injuries",
+   "quote": "Imani denies any prior injuries to her back.",
+   "change": "meaning"
+  },
+  {
+   "claim": "L4-L5 epidural steroid injection recommended 2026-02-13",
+   "quote": "Dr. Adeyemi recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+   "change": "date"
+  }
+ ],
+ "true_rejected_by_code": []
+}

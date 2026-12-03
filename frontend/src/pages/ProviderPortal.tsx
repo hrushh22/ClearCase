@@ -1,24 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Scale } from "lucide-react";
-import nacl from "tweetnacl";
 import ProviderView, { type ProviderClaim } from "../components/ProviderView";
 import ChatWidget from "../components/ChatWidget";
 import { api } from "../lib/api";
-
-const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-
-/** Verify each claim's Ed25519 signature in the browser against the firm's public key. */
-function verifyClaim(payload: string, signature: string, publicKey: string): { ok: boolean; pkg: any } {
-  try {
-    const pkg = JSON.parse(payload);
-    const ok = nacl.sign.detached.verify(new TextEncoder().encode(payload), b64(signature), b64(publicKey));
-    const fresh = !pkg.expires_at || new Date(pkg.expires_at) > new Date();
-    return { ok: ok && fresh, pkg };
-  } catch {
-    return { ok: false, pkg: { claim: "(unreadable)" } };
-  }
-}
+import { verifyClaim } from "../lib/verify";
 
 export default function ProviderPortal() {
   const { token = "" } = useParams();
@@ -63,7 +49,8 @@ export default function ProviderPortal() {
       </div>
       <ProviderView firm={data.firm_name} provider={data.provider_name} claims={claims} waterfall={data.waterfall} events={data.events}
         subscribed={sub || (data.notify_email ? `Updates go to ${data.notify_email}` : null)}
-        onSubscribe={(email) => api.subscribe(token, email).then((r) => setSub(r.ok ? `Subscribed ${email} (${r.email_mode}).` : "Could not subscribe."))} />
+        onSubscribe={(email) => api.subscribe(token, email).then((r) => setSub(r.ok ? `Subscribed ${email} (${r.email_mode}).` : "Could not subscribe."))
+          .catch((e) => setSub(e.message))} />
       <ChatWidget mode="provider" token={token} firm={data.firm_name} />
       <div className="mt-6 text-center text-xs text-slate-400">Shared on purpose, item by item. You are not seeing the firm's file. Link expires {new Date(data.expires_at).toLocaleDateString()}.</div>
     </Shell>

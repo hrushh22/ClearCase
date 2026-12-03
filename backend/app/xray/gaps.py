@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import re
 from datetime import date
+from itertools import pairwise
 
 from ..agents.kpi import provider_bills
 from ..agents.share_policy import mentions, provider_contacts
@@ -53,18 +54,21 @@ def provider_gaps(facts, docs, bundle) -> tuple[list[dict], list[dict]]:
             g = _gap("records", "medium", f"No treatment records from {p['name']}",
                      f"{p['name']} is referenced {len(refs)} times but no records document from this provider is in the file.",
                      [src(f) for f in refs[:4]], f"Request complete treatment records from {p['name']}.", p["name"], p["name"], refs[:4])
-            out.append(g); step["issues"].append(g["id"])
+            out.append(g)
+            step["issues"].append(g["id"])
         if (charge or bill_docs) and not recs and len(refs) < 2:
             g = _gap("records_for_bill", "medium", f"Bill without records: {p['name']}",
                      f"A bill or charge from {p['name']} exists but no matching treatment record was found.",
                      [src(f) for f in refs[:2]], f"Request treatment records supporting the {p['name']} bill.", p["name"], p["name"], refs[:2])
-            out.append(g); step["issues"].append(g["id"])
+            out.append(g)
+            step["issues"].append(g["id"])
         if recs and not charge and not bill_docs and p.get("type") != "Person":  # individual doctors bill through their practice
             g = _gap("bill", "low", f"Records without a bill: {p['name']}",
                      f"Treatment records from {p['name']} are in the file but no bill or charge entry was found.",
                      [{"source_type": "document", "source_id": recs[0]["id"], "page": 1, "quote": None, "text": recs[0]["name"]}],
                      f"Request an itemized bill from {p['name']}.", p["name"], p["name"], [])
-            out.append(g); step["issues"].append(g["id"])
+            out.append(g)
+            step["issues"].append(g["id"])
         chain.append(step)
     chain.sort(key=lambda s: s["first_date"] or "9999")
     return out, chain
@@ -141,7 +145,7 @@ def chronology_gaps(facts, max_days: int = 150, start: str | None = None) -> lis
     dated = sorted({f["date"] for f in facts if f["type"] == "treatment" and f.get("date") and f["date"] <= date.today().isoformat()
                     and (not start or f["date"] >= start)})
     out = []
-    for a, b in zip(dated, dated[1:]):
+    for a, b in pairwise(dated):
         days = (date.fromisoformat(b) - date.fromisoformat(a)).days
         if days > max_days:
             before = next(f for f in facts if f.get("date") == a and f["type"] == "treatment")

@@ -155,15 +155,21 @@ def test_support_state_deterministic_and_rules():
 
 # ---------------------------------------------------------------------- security
 
-def test_xray_only_on_attorney_routes():
+def test_xray_only_on_attorney_routes(monkeypatch):
+    from fastapi.testclient import TestClient
+
     from app.main import app
 
-    paths = [r.path for r in app.routes if hasattr(r, "path")]
+    # the OpenAPI route table is public API; app.routes internals changed across FastAPI releases
+    paths = list(app.openapi()["paths"])
     assert any(p.startswith("/api/attorney/xray") for p in paths)
     assert not any("xray" in p for p in paths if p.startswith("/api/provider"))
-    from fastapi.testclient import TestClient
-    r = TestClient(app).get("/api/provider/anytoken/xray")
+    c = TestClient(app)
+    r = c.get("/api/provider/anytoken/xray")
     assert r.status_code == 404 and "issues" not in r.text
+    # with accounts on, X-Ray needs an attorney session
+    monkeypatch.setenv("ACCOUNTS", "1")
+    assert c.get("/api/attorney/xray").status_code == 401
     import inspect
     from app import sharing
     assert "xray" not in inspect.getsource(sharing)

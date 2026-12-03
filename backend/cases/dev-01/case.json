@@ -1,0 +1,2477 @@
+{
+ "case_id": "dev-01",
+ "generator": "casegen/1",
+ "bundle": {
+  "matter": {
+   "id": "fixture-dev-01",
+   "display_number": "76126-Ashby",
+   "description": "Keiko Ashby v. Ines Iverson - motor vehicle injury 2026-02-18",
+   "status": "Open",
+   "open_date": "2026-02-22",
+   "close_date": null,
+   "statute_of_limitations": "2028-02-18",
+   "stage": "Treatment",
+   "practice_area": "Personal Injury",
+   "responsible_attorney": "Morgan Ellery",
+   "client_id": "contact-1",
+   "client_name": "Keiko Ashby"
+  },
+  "stages": [
+   "Intake",
+   "Treatment",
+   "Demand",
+   "Negotiation",
+   "Litigation",
+   "Trial",
+   "Disbursement",
+   "Closed"
+  ],
+  "custom_fields": [
+   {
+    "id": "cf-1",
+    "name": "Date of Incident",
+    "field_type": "date",
+    "value": "2026-02-18"
+   },
+   {
+    "id": "cf-2",
+    "name": "Incident Location",
+    "field_type": "text_line",
+    "value": "Quarry Lane and Bell Tower Road, Port Calder"
+   },
+   {
+    "id": "cf-3",
+    "name": "Estimated Case Value",
+    "field_type": "currency",
+    "value": 98000.0
+   },
+   {
+    "id": "cf-4",
+    "name": "Liability Policy Limits",
+    "field_type": "text_line",
+    "value": "$100,000 per person / $200,000 per accident"
+   },
+   {
+    "id": "cf-5",
+    "name": "Insurance Carrier",
+    "field_type": "text_line",
+    "value": "Lanternfield Mutual"
+   },
+   {
+    "id": "cf-6",
+    "name": "Claim Number",
+    "field_type": "text_line",
+    "value": "LM-11-719826"
+   },
+   {
+    "id": "cf-7",
+    "name": "Health Insurance or Lien Holder",
+    "field_type": "text_line",
+    "value": "Lumenshield Health"
+   },
+   {
+    "id": "cf-8",
+    "name": "Prior Injuries",
+    "field_type": "text_line",
+    "value": "None reported by client"
+   },
+   {
+    "id": "cf-9",
+    "name": "Liability Assessment",
+    "field_type": "text_area",
+    "value": "Defendant cited at the scene"
+   },
+   {
+    "id": "cf-10",
+    "name": "Treatment Status",
+    "field_type": "picklist",
+    "value": "Active treatment"
+   },
+   {
+    "id": "cf-11",
+    "name": "Medical Specials To Date",
+    "field_type": "currency",
+    "value": 12316.67
+   },
+   {
+    "id": "cf-12",
+    "name": "Lost Wages",
+    "field_type": "currency",
+    "value": 8160.0
+   }
+  ],
+  "contacts": [
+   {
+    "id": "contact-1",
+    "name": "Keiko Ashby",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": "keiko.ashby@example.net",
+    "phone": "(555) 0175-3050",
+    "address": "9252 Seaview Drive, Port Calder, CA 94217",
+    "date_of_birth": "1964-11-19",
+    "avatar": null,
+    "relationship": "Client",
+    "is_client": true
+   },
+   {
+    "id": "contact-2",
+    "name": "Ines Iverson",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": null,
+    "address": "2207 Seaview Drive, Port Calder, CA 94026",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant (at-fault driver)",
+    "is_client": false
+   },
+   {
+    "id": "contact-3",
+    "name": "Keiko Delgado",
+    "type": "Person",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0130-6404",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Witness",
+    "is_client": false
+   },
+   {
+    "id": "contact-4",
+    "name": "Lanternfield Mutual",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "claims@lanternfield.example.com",
+    "phone": "(555) 0181-8074",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Defendant's liability insurer",
+    "is_client": false
+   },
+   {
+    "id": "contact-5",
+    "name": "Maya Brannigan",
+    "type": "Person",
+    "title": "Claims adjuster",
+    "company": "Lanternfield Mutual",
+    "email": "mbrannigan@lanternfield.example.com",
+    "phone": "(555) 0177-4006",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Adjuster",
+    "is_client": false
+   },
+   {
+    "id": "contact-6",
+    "name": "Cedarholm Medical Center",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@cedarholm.example.org",
+    "phone": "(555) 0139-1310",
+    "address": "5521 Mill Pond Road, Port Calder, CA 94849",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating hospital (emergency care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-7",
+    "name": "Ravenwood Orthopedic Associates",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@ravenwood.example.org",
+    "phone": "(555) 0175-7097",
+    "address": "465 Mill Pond Road, Port Calder, CA 94553",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating physician (orthopedics)",
+    "is_client": false
+   },
+   {
+    "id": "contact-8",
+    "name": "Dr. Imani Halvorsen",
+    "type": "Person",
+    "title": "MD",
+    "company": "Ravenwood Orthopedic Associates",
+    "email": null,
+    "phone": null,
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Orthopedic surgeon",
+    "is_client": false
+   },
+   {
+    "id": "contact-9",
+    "name": "Wrenfield Imaging",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@wrenfield.example.org",
+    "phone": "(555) 0114-3298",
+    "address": "888 Juniper Court, Port Calder, CA 94612",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Imaging provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-10",
+    "name": "Elderglen Physical Therapy",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@elderglen.example.org",
+    "phone": "(555) 0175-2766",
+    "address": "5953 Oriole Way, Port Calder, CA 94289",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Physical therapy provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-11",
+    "name": "Pinecrest Chiropractic",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@pinecrest.example.org",
+    "phone": "(555) 0183-7725",
+    "address": "5860 Linden Street, Port Calder, CA 94112",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Chiropractic provider",
+    "is_client": false
+   },
+   {
+    "id": "contact-12",
+    "name": "Halcyon Medical Group",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "records@halcyon.example.org",
+    "phone": "(555) 0126-1067",
+    "address": "6421 Calder Boulevard, Port Calder, CA 94678",
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Treating clinic (urgent care)",
+    "is_client": false
+   },
+   {
+    "id": "contact-13",
+    "name": "Lumenshield Health",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": "recovery@lumenshield.example.org",
+    "phone": "(555) 0125-5560",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Health insurance lien holder",
+    "is_client": false
+   },
+   {
+    "id": "contact-14",
+    "name": "Tessera Software",
+    "type": "Company",
+    "title": null,
+    "company": null,
+    "email": null,
+    "phone": "(555) 0159-2817",
+    "address": null,
+    "date_of_birth": null,
+    "avatar": null,
+    "relationship": "Employer",
+    "is_client": false
+   }
+  ],
+  "notes": [
+   {
+    "id": "note-1",
+    "subject": "Intake meeting with Keiko Ashby",
+    "detail": "The collision happened on February 18, 2026 at about 12:20 pm at Quarry Lane and Bell Tower Road. Keiko was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022 Hyundai Tucson from behind. She was seen at Cedarholm Medical Center the same day. Reported injuries: cervical strain with C5-C6 disc protrusion, lumbar sprain with L4-L5 disc herniation. Keiko denies any prior injuries to her back. She works as a QA analyst at Tessera Software and has been out of work since the collision. Health coverage is through Lumenshield Health. Client's own auto policy with Silverkey Indemnity includes UM/UIM coverage of $50,000 per person. Signed retainer and HIPAA authorizations at the meeting.",
+    "date": "2026-02-22",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-2",
+    "subject": "ER records summary",
+    "detail": "Cedarholm Medical Center emergency department treated Keiko for cervical strain with C5-C6 disc protrusion.",
+    "date": "2026-02-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-13",
+    "subject": "Liability investigation",
+    "detail": "Spoke with the witness, Keiko Delgado, who saw Ines Iverson's vehicle strike the client. Police report obtained from the Port Calder Police Department.",
+    "date": "2026-03-02",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-3",
+    "subject": "Imaging results",
+    "detail": "MRI of the lumbar spine at Wrenfield Imaging on 3/20/2026 showed L4-L5 paracentral disc herniation abutting the traversing nerve root. Dr. Halvorsen reviewed the MRI and continued physical therapy.",
+    "date": "2026-03-23",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-4",
+    "subject": "Treatment update",
+    "detail": "Keiko continues physical therapy at Elderglen Physical Therapy twice a week. She is also treating at Pinecrest Chiropractic for her neck and back. She reports range of motion is improving slowly.",
+    "date": "2026-03-31",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-15",
+    "subject": "Return to work",
+    "detail": "Keiko returned to work at Tessera Software after 8 weeks out of work at $1,020 per week; lost wages total $8,160.00.",
+    "date": "2026-04-18",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-5",
+    "subject": "Treatment update",
+    "detail": "Keiko continues physical therapy at Elderglen Physical Therapy twice a week. She reports lifting at home is still limited.",
+    "date": "2026-05-04",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-11",
+    "subject": "Ortho follow-up",
+    "detail": "Dr. Halvorsen recommended an L4-L5 epidural steroid injection to treat persistent low back pain after therapy.",
+    "date": "2026-05-28",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-6",
+    "subject": "Treatment update",
+    "detail": "Keiko finished physical therapy at Elderglen Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports pain is a 5 out of 10.",
+    "date": "2026-06-10",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-12",
+    "subject": "Procedure completed",
+    "detail": "Keiko underwent the L4-L5 epidural steroid injection at Ravenwood Orthopedic Associates on 6/21/2026 to treat low back pain. Post-procedure follow-up is set with the office.",
+    "date": "2026-06-24",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-7",
+    "subject": "Treatment update",
+    "detail": "Keiko finished physical therapy at Elderglen Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports pain is a 5 out of 10.",
+    "date": "2026-07-16",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-8",
+    "subject": "Treatment update",
+    "detail": "Keiko finished physical therapy at Elderglen Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports sleep is still interrupted by pain.",
+    "date": "2026-08-22",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-9",
+    "subject": "Treatment update",
+    "detail": "Keiko finished physical therapy at Elderglen Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports range of motion is improving slowly.",
+    "date": "2026-09-19",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-10",
+    "subject": "Treatment update",
+    "detail": "Keiko finished physical therapy at Elderglen Physical Therapy and keeps up a home program; she still sees Dr. Halvorsen for follow-up treatment. She reports lifting at home is still limited.",
+    "date": "2026-10-21",
+    "created_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "note-14",
+    "subject": "Medical specials tally",
+    "detail": "Medical specials tally as of 11/21/2026:\n- Cedarholm Medical Center, emergency care: $4,634.94\n- Ravenwood Orthopedic Associates, 6 visits: $2,889.06\n- Wrenfield Imaging, MRI: $2,121.99\n- Pinecrest Chiropractic, 14 visits: $1,540.00",
+    "date": "2026-11-21",
+    "created_at": null,
+    "updated_at": null
+   }
+  ],
+  "communications": [
+   {
+    "id": "comm-1",
+    "type": "EmailCommunication",
+    "subject": "Letter of representation - Keiko Ashby",
+    "body": "Please be advised this office represents Keiko Ashby for injuries from the collision of February 18, 2026 involving your insured, Ines Iverson. Please direct all communication to this office and confirm the applicable coverage in writing.",
+    "date": "2026-02-23",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-5",
+      "name": "Maya Brannigan",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-2",
+    "type": "EmailCommunication",
+    "subject": "Re: Letter of representation - Keiko Ashby",
+    "body": "We acknowledge your representation of Keiko Ashby. This matter is set up under claim number LM-11-719826. Please send medical specials and records when available.",
+    "date": "2026-03-01",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Maya Brannigan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-15",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 2/21/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-03",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-12",
+      "name": "Halcyon Medical Group",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-5",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 2/18/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-05",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-6",
+      "name": "Cedarholm Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-13",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 2/25/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-06",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-11",
+      "name": "Pinecrest Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-7",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 3/2/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-15",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-7",
+      "name": "Ravenwood Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-11",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 3/13/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-21",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-10",
+      "name": "Elderglen Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-14",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Keiko Ashby",
+    "body": "Records for Keiko Ashby are attached.",
+    "date": "2026-03-26",
+    "senders": [
+     {
+      "id": "contact-11",
+      "name": "Pinecrest Chiropractic",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-9",
+    "type": "EmailCommunication",
+    "subject": "Records request - Keiko Ashby",
+    "body": "Please send complete records and an itemized bill for Keiko Ashby, date of birth 11/19/1964, for all dates of service beginning 3/20/2026. A signed HIPAA authorization is attached.",
+    "date": "2026-03-29",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-9",
+      "name": "Wrenfield Imaging",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-6",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Keiko Ashby",
+    "body": "Records for Keiko Ashby are attached.",
+    "date": "2026-03-31",
+    "senders": [
+     {
+      "id": "contact-6",
+      "name": "Cedarholm Medical Center",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-3",
+    "type": "EmailCommunication",
+    "subject": "Coverage confirmation - claim LM-11-719826",
+    "body": "Lanternfield Mutual confirmed in writing bodily injury liability limits of $50,000 per person and $100,000 per accident for Ines Iverson's policy. The declarations page is attached.",
+    "date": "2026-04-07",
+    "senders": [
+     {
+      "id": "contact-5",
+      "name": "Maya Brannigan",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-8",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Keiko Ashby",
+    "body": "Records for Keiko Ashby are attached.",
+    "date": "2026-04-13",
+    "senders": [
+     {
+      "id": "contact-7",
+      "name": "Ravenwood Orthopedic Associates",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-16",
+    "type": "PhoneCommunication",
+    "subject": "Call with Keiko",
+    "body": "Keiko asked whether her employer can see the file; explained confidentiality.",
+    "date": "2026-04-17",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Keiko Ashby",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-12",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Keiko Ashby",
+    "body": "Records for Keiko Ashby are attached.",
+    "date": "2026-04-25",
+    "senders": [
+     {
+      "id": "contact-10",
+      "name": "Elderglen Physical Therapy",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-10",
+    "type": "EmailCommunication",
+    "subject": "Re: Records request - Keiko Ashby",
+    "body": "Records for Keiko Ashby are attached.",
+    "date": "2026-05-02",
+    "senders": [
+     {
+      "id": "contact-9",
+      "name": "Wrenfield Imaging",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-4",
+    "type": "EmailCommunication",
+    "subject": "Notice of lien - member Keiko Ashby",
+    "body": "Lumenshield Health lien asserted at $2,616.62 for claims paid through 5/14/2026. An itemization is attached.",
+    "date": "2026-05-19",
+    "senders": [
+     {
+      "id": "contact-13",
+      "name": "Lumenshield Health",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-17",
+    "type": "PhoneCommunication",
+    "subject": "Call with Keiko",
+    "body": "Keiko asked how settlement funds are usually paid out; explained the trust account process.",
+    "date": "2026-06-16",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Keiko Ashby",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-18",
+    "type": "PhoneCommunication",
+    "subject": "Call with Keiko",
+    "body": "Keiko called with questions about a letter from her health plan; reviewed it together.",
+    "date": "2026-08-01",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Keiko Ashby",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-19",
+    "type": "PhoneCommunication",
+    "subject": "Call from Keiko",
+    "body": "Left a voicemail for Keiko to schedule a file review meeting.",
+    "date": "2026-10-02",
+    "senders": [
+     {
+      "id": "contact-1",
+      "name": "Keiko Ashby",
+      "type": "Contact"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "updated_at": null
+   },
+   {
+    "id": "comm-20",
+    "type": "EmailCommunication",
+    "subject": "Update for Keiko",
+    "body": "Sent Keiko a written update on the file and next steps.",
+    "date": "2026-11-18",
+    "senders": [
+     {
+      "id": "user-2",
+      "name": "Dana Whitlock",
+      "type": "User"
+     }
+    ],
+    "receivers": [
+     {
+      "id": "contact-1",
+      "name": "Keiko Ashby",
+      "type": "Contact"
+     }
+    ],
+    "updated_at": null
+   }
+  ],
+  "tasks": [
+   {
+    "id": "task-1",
+    "name": "Statute of limitations - Ashby v. Ines Iverson",
+    "description": "File suit before this date unless the claim resolves.",
+    "due_at": "2028-02-18",
+    "status": "pending",
+    "statute_of_limitations": true,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-2",
+    "name": "By client: Keiko Ashby - Return signed HIPAA authorizations",
+    "description": "Needed for records requests.",
+    "due_at": "2026-03-01",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-03-01",
+    "updated_at": null
+   },
+   {
+    "id": "task-3",
+    "name": "By medical provider: Cedarholm Medical Center - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-23",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-23",
+    "updated_at": null
+   },
+   {
+    "id": "task-4",
+    "name": "By medical provider: Ravenwood Orthopedic Associates - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-18",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-18",
+    "updated_at": null
+   },
+   {
+    "id": "task-5",
+    "name": "By medical provider: Wrenfield Imaging - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-15",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-15",
+    "updated_at": null
+   },
+   {
+    "id": "task-6",
+    "name": "By medical provider: Elderglen Physical Therapy - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-16",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-16",
+    "updated_at": null
+   },
+   {
+    "id": "task-7",
+    "name": "By medical provider: Pinecrest Chiropractic - Send complete records and itemized bill",
+    "description": "Request sent with signed authorization.",
+    "due_at": "2026-04-12",
+    "status": "complete",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": "2026-04-12",
+    "updated_at": null
+   },
+   {
+    "id": "task-8",
+    "name": "By medical provider: Ravenwood Orthopedic Associates - Send updated itemized billing ledger (second request)",
+    "description": "First request went out with the records request.",
+    "due_at": "2026-10-27",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   },
+   {
+    "id": "task-9",
+    "name": "Order updated records after the next ortho visit",
+    "description": "Before preparing the claim package.",
+    "due_at": "2026-12-25",
+    "status": "pending",
+    "statute_of_limitations": false,
+    "assignee": "Dana Whitlock",
+    "completed_at": null,
+    "updated_at": null
+   }
+  ],
+  "calendar": [
+   {
+    "id": "cal-1",
+    "summary": "Ortho consult - Dr. Halvorsen",
+    "description": "",
+    "start_at": "2026-03-02T10:00:00-08:00",
+    "end_at": "2026-03-02T11:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-2",
+    "summary": "Physical therapy evaluation - Elderglen Physical Therapy",
+    "description": "",
+    "start_at": "2026-03-13T14:00:00-08:00",
+    "end_at": "2026-03-13T15:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-3",
+    "summary": "L4-L5 epidural steroid injection - Dr. Halvorsen",
+    "description": "",
+    "start_at": "2026-06-21T07:00:00-08:00",
+    "end_at": "2026-06-21T08:00:00-08:00",
+    "updated_at": null
+   },
+   {
+    "id": "cal-4",
+    "summary": "Follow-up visit - Dr. Halvorsen",
+    "description": "",
+    "start_at": "2026-12-05T11:00:00-08:00",
+    "end_at": "2026-12-05T12:00:00-08:00",
+    "updated_at": null
+   }
+  ],
+  "expenses": [
+   {
+    "id": "exp-12",
+    "date": "2026-03-04",
+    "total": 22.0,
+    "note": "Police report copy fee"
+   },
+   {
+    "id": "exp-1",
+    "date": "2026-03-09",
+    "total": 4634.94,
+    "note": "Cedarholm Medical Center treatment charges - emergency department visit"
+   },
+   {
+    "id": "exp-11",
+    "date": "2026-03-12",
+    "total": 338.25,
+    "note": "Halcyon Medical Group treatment charges - urgent care visit"
+   },
+   {
+    "id": "exp-2",
+    "date": "2026-03-16",
+    "total": 634.65,
+    "note": "Ravenwood Orthopedic Associates treatment charges - new patient consultation"
+   },
+   {
+    "id": "exp-9",
+    "date": "2026-04-01",
+    "total": 770.0,
+    "note": "Pinecrest Chiropractic treatment charges - 7 chiropractic visits"
+   },
+   {
+    "id": "exp-8",
+    "date": "2026-04-05",
+    "total": 2121.99,
+    "note": "Wrenfield Imaging treatment charges - MRI lumbar spine"
+   },
+   {
+    "id": "exp-13",
+    "date": "2026-04-09",
+    "total": 51.08,
+    "note": "Records copy fee - Cedarholm Medical Center"
+   },
+   {
+    "id": "exp-15",
+    "date": "2026-04-21",
+    "total": 55.94,
+    "note": "Records copy fee - Wrenfield Imaging"
+   },
+   {
+    "id": "exp-3",
+    "date": "2026-04-23",
+    "total": 296.51,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-17",
+    "date": "2026-04-24",
+    "total": 25.21,
+    "note": "Records copy fee - Pinecrest Chiropractic"
+   },
+   {
+    "id": "exp-10",
+    "date": "2026-04-25",
+    "total": 770.0,
+    "note": "Pinecrest Chiropractic treatment charges - 7 chiropractic visits"
+   },
+   {
+    "id": "exp-16",
+    "date": "2026-04-28",
+    "total": 52.13,
+    "note": "Records copy fee - Elderglen Physical Therapy"
+   },
+   {
+    "id": "exp-14",
+    "date": "2026-05-01",
+    "total": 49.66,
+    "note": "Records copy fee - Ravenwood Orthopedic Associates"
+   },
+   {
+    "id": "exp-4",
+    "date": "2026-05-31",
+    "total": 317.0,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-5",
+    "date": "2026-06-15",
+    "total": 292.53,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   },
+   {
+    "id": "exp-7",
+    "date": "2026-07-10",
+    "total": 2205.29,
+    "note": "Ravenwood Orthopedic Associates treatment charges - procedure, surgeon and facility fees"
+   },
+   {
+    "id": "exp-6",
+    "date": "2026-08-05",
+    "total": 273.76,
+    "note": "Ravenwood Orthopedic Associates treatment charges - follow-up visit"
+   }
+  ]
+ },
+ "documents": [
+  {
+   "id": "doc-1",
+   "name": "Intake - Client Questionnaire.pdf",
+   "folder": "Intake",
+   "received_at": "2026-02-22T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "New client questionnaire",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client information",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Name: Keiko Ashby",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Date of birth: 11/19/1964",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Employer: Tessera Software",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Occupation: QA analyst",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Health insurance: Lumenshield Health",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "About the incident",
+       "s": "h",
+       "x": 60.0,
+       "y": 202.8
+      },
+      {
+       "t": "Date: February 18, 2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 217.5
+      },
+      {
+       "t": "Location: Quarry Lane and Bell Tower Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 231.5
+      },
+      {
+       "t": "Keiko was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022",
+       "s": "body",
+       "x": 60.0,
+       "y": 245.5
+      },
+      {
+       "t": "Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 259.5
+      },
+      {
+       "t": "Injuries and treatment",
+       "s": "h",
+       "x": 60.0,
+       "y": 281.8
+      },
+      {
+       "t": "Where are you hurt? neck; low back.",
+       "s": "body",
+       "x": 60.0,
+       "y": 296.5
+      },
+      {
+       "t": "Have you ever injured these body parts before? No.",
+       "s": "body",
+       "x": 60.0,
+       "y": 310.5
+      },
+      {
+       "t": "Signature: on file",
+       "s": "body",
+       "x": 60.0,
+       "y": 334.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-2",
+   "name": "Retainer Agreement.pdf",
+   "folder": "Intake",
+   "received_at": "2026-02-22T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ellery Whitlock Injury Law",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Contingency fee agreement",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Client Keiko Ashby retains Ellery Whitlock Injury Law to pursue claims arising from the incident of February 18,",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "The attorney fee is 33.3% of any gross recovery before suit is filed and 40% after.",
+       "s": "body",
+       "x": 60.0,
+       "y": 139.5
+      },
+      {
+       "t": "Costs advanced by the firm are repaid from the recovery after the fee is calculated.",
+       "s": "body",
+       "x": 60.0,
+       "y": 157.5
+      },
+      {
+       "t": "Client may end this agreement at any time in writing.",
+       "s": "body",
+       "x": 60.0,
+       "y": 175.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-3",
+   "name": "Police Report - Port Calder Police Department.pdf",
+   "folder": "Police Report",
+   "received_at": "2026-03-06T17:00:00Z",
+   "pages": [
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Port Calder Police Department",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Traffic Collision Report",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Report no.: 26-71845",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "Date of collision: 2/18/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Time: 12:20 pm",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      },
+      {
+       "t": "Location: Quarry Lane and Bell Tower Road",
+       "s": "body",
+       "x": 60.0,
+       "y": 149.5
+      },
+      {
+       "t": "Party 1",
+       "s": "h",
+       "x": 60.0,
+       "y": 169.8
+      },
+      {
+       "t": "Ines Iverson, driver of 2018 Nissan Altima. Insurer: Lanternfield Mutual.",
+       "s": "body",
+       "x": 60.0,
+       "y": 184.5
+      },
+      {
+       "t": "Party 2",
+       "s": "h",
+       "x": 60.0,
+       "y": 204.8
+      },
+      {
+       "t": "Keiko Ashby, driver of 2022 Hyundai Tucson.",
+       "s": "body",
+       "x": 60.0,
+       "y": 219.5
+      },
+      {
+       "t": "Narrative",
+       "s": "h",
+       "x": 60.0,
+       "y": 239.8
+      },
+      {
+       "t": "Party 2 was stopped at a red light on Quarry Lane when Ines Iverson's 2018 Nissan Altima struck her 2022",
+       "s": "body",
+       "x": 60.0,
+       "y": 254.5
+      },
+      {
+       "t": "Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 268.5
+      },
+      {
+       "t": "Witness Keiko Delgado gave a statement consistent with Party 2.",
+       "s": "body",
+       "x": 60.0,
+       "y": 282.5
+      },
+      {
+       "t": "Party 1 was cited for failure to yield.",
+       "s": "body",
+       "x": 60.0,
+       "y": 300.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-4",
+   "name": "Cedarholm Medical Center - Emergency Department Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-14T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3021 Seaview Drive, Port Calder, CA 94406  |  Phone (555) 0116-7553  |  Fax (555) 0133-1981",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Emergency Department Physician Note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 2/18/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Chief complaint: pain after a motor vehicle collision today.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Exam: alert and oriented; tenderness at the injured areas; neurovascular status intact.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Diagnosis: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Diagnosis: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Disposition: discharged home with follow-up with orthopedics.",
+       "s": "body",
+       "x": 60.0,
+       "y": 198.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Cedarholm Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "3021 Seaview Drive, Port Calder, CA 94406  |  Phone (555) 0116-7553  |  Fax (555) 0133-1981",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Discharge instructions",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 2/18/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Rest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Impression: cervical strain with C5-C6 disc protrusion.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-5",
+   "name": "Cedarholm Medical Center - Itemized Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-03-24T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Cedarholm Medical Center",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8238 Seaview Drive, Port Calder, CA 94256  |  Phone (555) 0100-2204  |  Fax (555) 0182-6721",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Itemized statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    Account: 5291313",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "2/18/2026   emergency department visit   $4,634.94",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Total charges: $4,634.94",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-6",
+   "name": "Ravenwood Orthopedic Associates - Office Notes.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-23T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic consultation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 3/2/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 135/70, pulse 66, pain 7/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "History: injured on 2/18/2026. Keiko was stopped at a red light on Quarry Lane when Ines Iverson's 2018",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Nissan Altima struck her 2022 Hyundai Tucson from behind.",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 4/6/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 124/72, pulse 72, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 5/11/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 127/75, pulse 86, pain 4/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 5/26/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 117/73, pulse 66, pain 5/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: recommend L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    },
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "8074 Fennel Avenue, Port Calder, CA 94805  |  Phone (555) 0100-2258  |  Fax (555) 0173-7494",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Orthopedic follow-up",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 7/19/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Provider: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Vitals: BP 114/87, pulse 84, pain 3/10.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Exam: tenderness over the low back; strength 4/5; sensation intact distally.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      },
+      {
+       "t": "Imaging reviewed: MRI of the lumbar spine shows L4-L5 paracentral disc herniation abutting the traversing",
+       "s": "body",
+       "x": 60.0,
+       "y": 180.5
+      },
+      {
+       "t": "nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 194.5
+      },
+      {
+       "t": "Assessment: cervical strain with C5-C6 disc protrusion (S13.4XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 208.5
+      },
+      {
+       "t": "Assessment: lumbar sprain with L4-L5 disc herniation (S33.5XXA)",
+       "s": "body",
+       "x": 60.0,
+       "y": 222.5
+      },
+      {
+       "t": "Plan: continue physical therapy and home exercise; follow up in four to six weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 236.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-7",
+   "name": "Ravenwood Orthopedic Associates - Operative Report 6-21-2026.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-07-01T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Ravenwood Orthopedic Associates",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "7585 Fennel Avenue, Port Calder, CA 94464  |  Phone (555) 0151-7812  |  Fax (555) 0183-5439",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Procedure note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 6/21/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Surgeon: Dr. Imani Halvorsen",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Procedure performed: L4-L5 epidural steroid injection.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "The patient tolerated the procedure well and was discharged the same day.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-8",
+   "name": "Wrenfield Imaging - MRI Report Lumbar Spine.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-03-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Wrenfield Imaging",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "4861 Linden Street, Port Calder, CA 94744  |  Phone (555) 0173-6670  |  Fax (555) 0116-5554",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "MRI lumbar spine without contrast",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 3/20/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Clinical history: pain after an injury on 2/18/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Technique: multiplanar multisequence imaging was performed.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      },
+      {
+       "t": "Impression: L4-L5 paracentral disc herniation abutting the traversing nerve root.",
+       "s": "body",
+       "x": 60.0,
+       "y": 166.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-9",
+   "name": "Elderglen Physical Therapy - Physical Therapy Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-11-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Elderglen Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6600 Mill Pond Road, Port Calder, CA 94899  |  Phone (555) 0153-6307  |  Fax (555) 0120-7361",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy initial evaluation",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 3/13/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Assessment: deficits consistent with lumbar sprain with L4-L5 disc herniation.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Plan: two visits per week for 9 weeks.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    },
+    {
+     "scan": true,
+     "lines": [
+      {
+       "t": "Elderglen Physical Therapy",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6600 Mill Pond Road, Port Calder, CA 94899  |  Phone (555) 0153-6307  |  Fax (555) 0120-7361",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Physical therapy progress note",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 4/13/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visit 9 of 18. Strength and range of motion improving.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: progressing toward goals; continue plan of care.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-10",
+   "name": "Pinecrest Chiropractic - Treatment Records.pdf",
+   "folder": "Medical Records",
+   "received_at": "2026-04-26T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Pinecrest Chiropractic",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "6830 Calder Boulevard, Port Calder, CA 94955  |  Phone (555) 0101-4155  |  Fax (555) 0196-4865",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Chiropractic treatment summary",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    DOB: 11/19/1964    Date of service: 2/25/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Visits: 14 from 2/25/2026 to 4/11/2026.",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Assessment: cervical and lumbar segmental dysfunction with muscle spasm.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-11",
+   "name": "Halcyon Medical Group - Bill.pdf",
+   "folder": "Bills",
+   "received_at": "2026-04-02T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Halcyon Medical Group",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "9358 Granary Street, Port Calder, CA 94670  |  Phone (555) 0180-8547  |  Fax (555) 0150-1973",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Patient statement",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Patient: Keiko Ashby    Date of service: 2/21/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "2/21/2026   urgent care visit   $338.25",
+       "s": "mono",
+       "x": 60.0,
+       "y": 137.4
+      },
+      {
+       "t": "Balance due: $338.25",
+       "s": "body",
+       "x": 60.0,
+       "y": 155.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-12",
+   "name": "Lumenshield Health - Lien Notice.pdf",
+   "folder": "Liens",
+   "received_at": "2026-05-19T17:00:00Z",
+   "pages": [
+    {
+     "scan": "fax",
+     "lines": [
+      {
+       "t": "Lumenshield Health",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Recovery Unit",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Notice of lien",
+       "s": "h",
+       "x": 60.0,
+       "y": 109.8
+      },
+      {
+       "t": "Member: Keiko Ashby    Date of injury: 2/18/2026",
+       "s": "body",
+       "x": 60.0,
+       "y": 124.5
+      },
+      {
+       "t": "Total lien amount: $2,616.62",
+       "s": "body",
+       "x": 60.0,
+       "y": 138.5
+      },
+      {
+       "t": "Please protect this lien in any settlement and contact the Recovery Unit before disbursing funds.",
+       "s": "body",
+       "x": 60.0,
+       "y": 152.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-13",
+   "name": "Lanternfield Mutual - Coverage Letter.pdf",
+   "folder": "Insurance",
+   "received_at": "2026-04-07T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Lanternfield Mutual",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Claims",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Re: Claim LM-11-719826    Our insured: Ines Iverson",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "This letter confirms bodily injury liability limits of $50,000 per person and $100,000 per accident.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      },
+      {
+       "t": "Sincerely, Maya Brannigan, Claims adjuster",
+       "s": "body",
+       "x": 60.0,
+       "y": 135.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "doc-14",
+   "name": "Tessera Software - Wage Verification.pdf",
+   "folder": "Correspondence",
+   "received_at": "2026-05-05T17:00:00Z",
+   "pages": [
+    {
+     "scan": false,
+     "lines": [
+      {
+       "t": "Tessera Software",
+       "s": "h",
+       "x": 60.0,
+       "y": 70.8
+      },
+      {
+       "t": "Human Resources",
+       "s": "small",
+       "x": 60.0,
+       "y": 84.0
+      },
+      {
+       "t": "",
+       "s": "rule",
+       "x": 60.0,
+       "y": 89.0
+      },
+      {
+       "t": "Keiko Ashby is employed as a QA analyst at $1,020 per week.",
+       "s": "body",
+       "x": 60.0,
+       "y": 107.5
+      },
+      {
+       "t": "She missed 8 weeks of work after her injury.",
+       "s": "body",
+       "x": 60.0,
+       "y": 121.5
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

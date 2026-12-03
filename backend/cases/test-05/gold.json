@@ -1,0 +1,759 @@
+{
+ "case_id": "test-05",
+ "split": "test",
+ "mechanism": "left_turn",
+ "plants": [],
+ "anchor_date": "2026-11-25",
+ "incident_date": "2026-03-28",
+ "stage": "Treatment",
+ "clio_stage": "Treatment",
+ "client": "Elias Pemberton",
+ "defendant": "Samir Sandoval",
+ "injuries": [
+  {
+   "region": "knee",
+   "side": "left",
+   "dx": "left knee medial meniscus tear",
+   "icd10": "S83.242A"
+  },
+  {
+   "region": "arm",
+   "side": "right",
+   "dx": "right wrist distal radius fracture",
+   "icd10": "S52.501A"
+  }
+ ],
+ "money": {
+  "case_value": 170000.0,
+  "specials_field": 51177.38,
+  "provider_bills": {
+   "Dunmore Medical Center": 5334.85,
+   "Fernhollow Orthopedic Associates": 40175.96,
+   "Yarrowby Imaging": 2561.39,
+   "Valemont Physical Therapy": 3105.18
+  },
+  "provider_sum": 51177.38,
+  "coverage_per_person": 100000.0,
+  "coverage_confirmed": true,
+  "liens": {
+   "Cobaltcare Health Plan": 4276.73
+  },
+  "lost_wages": 10350.0,
+  "firm_spend": 192.03,
+  "offers": []
+ },
+ "facts": [
+  {
+   "id": "incident_date",
+   "type": "client_event",
+   "text": "Incident on 2026-03-28",
+   "value": "2026-03-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-03-28"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "The collision happened on March 28, 2026 at about 12:20 pm at Seaview Drive and Granary Street."
+    }
+   ]
+  },
+  {
+   "id": "mechanism",
+   "type": "client_event",
+   "text": "Elias was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned left across his path in a 2023 Kia Sportage.",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Elias was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned left across his path in a 2023 Kia Sportage."
+    }
+   ]
+  },
+  {
+   "id": "prior_denial",
+   "type": "risk",
+   "text": "Client denies prior injuries",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Elias denies any prior injuries to his neck or back."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-8",
+     "page": null,
+     "quote": "Prior Injuries: None reported by client"
+    }
+   ]
+  },
+  {
+   "id": "claim_number",
+   "type": "coverage",
+   "text": "Claim number GC-67-151627",
+   "value": "GC-67-151627",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-67-151627."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-6",
+     "page": null,
+     "quote": "Claim Number: GC-67-151627"
+    }
+   ]
+  },
+  {
+   "id": "er_visit",
+   "type": "treatment",
+   "text": "ER treatment at Dunmore Medical Center",
+   "value": null,
+   "entity": "Dunmore Medical Center",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-2",
+     "page": null,
+     "quote": "Dunmore Medical Center emergency department treated Elias for left knee medial meniscus tear."
+    }
+   ]
+  },
+  {
+   "id": "acute_surgery",
+   "type": "treatment",
+   "text": "open reduction and internal fixation surgery of the right wrist performed 2026-04-04",
+   "value": "2026-04-04",
+   "entity": "Fernhollow Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-3",
+     "page": null,
+     "quote": "Elias underwent the open reduction and internal fixation surgery of the right wrist on 4/4/2026; treatment notes report no complications."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-7",
+     "page": 1,
+     "quote": "Procedure performed: open reduction and internal fixation surgery of the right wrist."
+    }
+   ]
+  },
+  {
+   "id": "mri",
+   "type": "treatment",
+   "text": "MRI of the left knee on 2026-04-24: complex tear of the posterior horn of the medial meniscus",
+   "value": "2026-04-24",
+   "entity": "Yarrowby Imaging",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the left knee at Yarrowby Imaging on 4/24/2026 showed complex tear of the posterior horn of the medial meniscus."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-9",
+     "page": 1,
+     "quote": "Impression: complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "id": "procedure_recommended",
+   "type": "treatment",
+   "text": "left knee arthroscopy with partial meniscectomy recommended 2026-06-27",
+   "value": "2026-06-27",
+   "entity": "Fernhollow Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Dr. Petrakis recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-6",
+     "page": 4,
+     "quote": "Plan: recommend left knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "procedure_performed",
+   "type": "treatment",
+   "text": "left knee arthroscopy with partial meniscectomy performed 2026-08-03",
+   "value": "2026-08-03",
+   "entity": "Fernhollow Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Elias underwent the left knee arthroscopy with partial meniscectomy at Fernhollow Orthopedic Associates on 8/3/2026 to treat left knee pain."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-8",
+     "page": 1,
+     "quote": "Procedure performed: left knee arthroscopy with partial meniscectomy."
+    }
+   ]
+  },
+  {
+   "id": "charges_er",
+   "type": "bill",
+   "text": "Dunmore Medical Center charges total $5,334.85",
+   "value": 5334.85,
+   "entity": "Dunmore Medical Center",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-1",
+     "page": null,
+     "quote": "Expense $3,312.62 on 2026-04-20"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-2",
+     "page": null,
+     "quote": "Expense $2,022.23 on 2026-04-17"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Dunmore Medical Center, emergency care: $5,334.85"
+    }
+   ]
+  },
+  {
+   "id": "charges_ortho",
+   "type": "bill",
+   "text": "Fernhollow Orthopedic Associates charges total $40,175.96",
+   "value": 40175.96,
+   "entity": "Fernhollow Orthopedic Associates",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $637.96 on 2026-04-11"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-4",
+     "page": null,
+     "quote": "Expense $20,417.69 on 2026-04-23"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-5",
+     "page": null,
+     "quote": "Expense $343.21 on 2026-05-29"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-6",
+     "page": null,
+     "quote": "Expense $311.50 on 2026-06-22"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-7",
+     "page": null,
+     "quote": "Expense $268.60 on 2026-07-10"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-8",
+     "page": null,
+     "quote": "Expense $339.28 on 2026-10-03"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-9",
+     "page": null,
+     "quote": "Expense $17,857.72 on 2026-08-14"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Fernhollow Orthopedic Associates, 7 visits: $40,175.96"
+    }
+   ]
+  },
+  {
+   "id": "charges_imaging",
+   "type": "bill",
+   "text": "Yarrowby Imaging charges total $2,561.39",
+   "value": 2561.39,
+   "entity": "Yarrowby Imaging",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-10",
+     "page": null,
+     "quote": "Expense $2,561.39 on 2026-05-13"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Yarrowby Imaging, MRI: $2,561.39"
+    }
+   ]
+  },
+  {
+   "id": "charges_pt",
+   "type": "bill",
+   "text": "Valemont Physical Therapy charges total $3,105.18",
+   "value": 3105.18,
+   "entity": "Valemont Physical Therapy",
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-11",
+     "page": null,
+     "quote": "Expense $1,035.06 on 2026-05-24"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-12",
+     "page": null,
+     "quote": "Expense $1,035.06 on 2026-06-22"
+    },
+    {
+     "source_type": "expense",
+     "source_id": "exp-13",
+     "page": null,
+     "quote": "Expense $1,035.06 on 2026-07-07"
+    },
+    {
+     "source_type": "note",
+     "source_id": "note-15",
+     "page": null,
+     "quote": "Valemont Physical Therapy, 18 sessions: $3,105.18"
+    }
+   ]
+  },
+  {
+   "id": "coverage",
+   "type": "coverage",
+   "text": "Liability limits $100,000 per person / $200,000 per accident",
+   "value": 100000,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Samir Sandoval's policy."
+    },
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-4",
+     "page": null,
+     "quote": "Liability Policy Limits: $100,000 per person / $200,000 per accident"
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-12",
+     "page": 1,
+     "quote": "This letter confirms bodily injury liability limits of $100,000 per person and $200,000 per accident."
+    }
+   ]
+  },
+  {
+   "id": "lien",
+   "type": "lien",
+   "text": "Cobaltcare Health Plan lien $4,276.73",
+   "value": 4276.73,
+   "entity": "Cobaltcare Health Plan",
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $4,276.73 for claims paid through 6/16/2026."
+    },
+    {
+     "source_type": "document",
+     "source_id": "doc-11",
+     "page": 1,
+     "quote": "Total lien amount: $4,276.73"
+    }
+   ]
+  },
+  {
+   "id": "lost_wages",
+   "type": "client_event",
+   "text": "Lost wages $10,350.00 (9 weeks)",
+   "value": 10350.0,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Elias returned to work at Quayside Hardware after 9 weeks out of work at $1,150 per week; lost wages total $10,350.00."
+    }
+   ]
+  },
+  {
+   "id": "sol",
+   "type": "deadline",
+   "text": "Statute of limitations 2028-03-28",
+   "value": "2028-03-28",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Pemberton v. Samir Sandoval"
+    }
+   ]
+  },
+  {
+   "id": "police_report",
+   "type": "client_event",
+   "text": "Police report confirms the incident date",
+   "value": null,
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-3",
+     "page": 1,
+     "quote": "Date of collision: 3/28/2026"
+    }
+   ]
+  },
+  {
+   "id": "injury_knee",
+   "type": "injury",
+   "text": "left knee medial meniscus tear",
+   "value": "S83.242A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left knee medial meniscus tear (S83.242A)"
+    }
+   ]
+  },
+  {
+   "id": "injury_arm",
+   "type": "injury",
+   "text": "right wrist distal radius fracture",
+   "value": "S52.501A",
+   "entity": null,
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: right wrist distal radius fracture (S52.501A)"
+    }
+   ]
+  }
+ ],
+ "contradictions": [],
+ "gaps": [],
+ "qa": [
+  {
+   "q": "What is the date of the incident?",
+   "expect": [
+    [
+     "March 28, 2026",
+     "2026-03-28",
+     "3/28/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "custom_field",
+     "source_id": "cf-1",
+     "page": null,
+     "quote": "Date of Incident: 2026-03-28"
+    }
+   ]
+  },
+  {
+   "q": "What is the insurance claim number?",
+   "expect": [
+    [
+     "GC-67-151627"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-2",
+     "page": null,
+     "quote": "This matter is set up under claim number GC-67-151627."
+    }
+   ]
+  },
+  {
+   "q": "What did the MRI of the left knee show?",
+   "expect": [
+    [
+     "complex tear of the posterior horn of the medial meniscus"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-4",
+     "page": null,
+     "quote": "MRI of the left knee at Yarrowby Imaging on 4/24/2026 showed complex tear of the posterior horn of the medial meniscus."
+    }
+   ]
+  },
+  {
+   "q": "What procedure did Dr. Petrakis recommend?",
+   "expect": [
+    [
+     "left knee arthroscopy"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-12",
+     "page": null,
+     "quote": "Dr. Petrakis recommended a left knee arthroscopy with partial meniscectomy to treat persistent left knee pain after therapy."
+    }
+   ]
+  },
+  {
+   "q": "When was the left knee arthroscopy performed?",
+   "expect": [
+    [
+     "August 3, 2026",
+     "2026-08-03",
+     "8/3/2026"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-13",
+     "page": null,
+     "quote": "Elias underwent the left knee arthroscopy with partial meniscectomy at Fernhollow Orthopedic Associates on 8/3/2026 to treat left knee pain."
+    }
+   ]
+  },
+  {
+   "q": "What are the at-fault party's liability limits?",
+   "expect": [
+    [
+     "$100,000"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Samir Sandoval's policy."
+    }
+   ]
+  },
+  {
+   "q": "Who is the defendant's insurance carrier?",
+   "expect": [
+    [
+     "Graystone Casualty"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-3",
+     "page": null,
+     "quote": "Graystone Casualty confirmed in writing bodily injury liability limits of $100,000 per person and $200,000 per accident for Samir Sandoval's policy."
+    }
+   ]
+  },
+  {
+   "q": "How much is the Cobaltcare Health Plan lien?",
+   "expect": [
+    [
+     "$4,276.73"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "communication",
+     "source_id": "comm-4",
+     "page": null,
+     "quote": "Cobaltcare Health Plan lien asserted at $4,276.73 for claims paid through 6/16/2026."
+    }
+   ]
+  },
+  {
+   "q": "How much has Fernhollow Orthopedic Associates billed?",
+   "expect": [
+    [
+     "$40,175.96"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "expense",
+     "source_id": "exp-3",
+     "page": null,
+     "quote": "Expense $637.96 on 2026-04-11"
+    }
+   ]
+  },
+  {
+   "q": "How long was the client out of work?",
+   "expect": [
+    [
+     "9 weeks"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Elias returned to work at Quayside Hardware after 9 weeks out of work at $1,150 per week; lost wages total $10,350.00."
+    }
+   ]
+  },
+  {
+   "q": "When does the statute of limitations run?",
+   "expect": [
+    [
+     "March 28, 2028",
+     "2028-03-28",
+     "3/28/2028"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "task",
+     "source_id": "task-1",
+     "page": null,
+     "quote": "Statute of limitations - Pemberton v. Samir Sandoval"
+    }
+   ]
+  },
+  {
+   "q": "What injuries were diagnosed at the emergency department?",
+   "expect": [
+    [
+     "left knee medial meniscus tear"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "document",
+     "source_id": "doc-4",
+     "page": 1,
+     "quote": "Diagnosis: left knee medial meniscus tear (S83.242A)"
+    }
+   ]
+  },
+  {
+   "q": "Where does Elias work?",
+   "expect": [
+    [
+     "Quayside Hardware"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-16",
+     "page": null,
+     "quote": "Elias returned to work at Quayside Hardware after 9 weeks out of work at $1,150 per week; lost wages total $10,350.00."
+    }
+   ]
+  },
+  {
+   "q": "Which body parts were injured?",
+   "expect": [
+    [
+     "knee",
+     "knee"
+    ],
+    [
+     "wrist",
+     "arm"
+    ]
+   ],
+   "refs": [
+    {
+     "source_type": "note",
+     "source_id": "note-1",
+     "page": null,
+     "quote": "Reported injuries: left knee medial meniscus tear, right wrist distal radius fracture."
+    }
+   ]
+  }
+ ],
+ "privileged": [
+  "$170,000"
+ ],
+ "provider_private": {
+  "Dunmore Medical Center": [
+   "$5,334.85"
+  ],
+  "Fernhollow Orthopedic Associates": [
+   "$40,175.96"
+  ],
+  "Yarrowby Imaging": [
+   "$2,561.39"
+  ],
+  "Valemont Physical Therapy": [
+   "$3,105.18"
+  ]
+ },
+ "ocr_truth": {
+  "doc-3": {
+   "1": "Port Calder Police Department\nTraffic Collision Report\nReport no.: 26-99491\nDate of collision: 3/28/2026\nTime: 12:20 pm\nLocation: Seaview Drive and Granary Street\nParty 1\nSamir Sandoval, driver of 2023 Kia Sportage. Insurer: Graystone Casualty.\nParty 2\nElias Pemberton, bicyclist.\nNarrative\nParty 2 was riding his bicycle straight through Seaview Drive and Granary Street when Samir Sandoval turned\nleft across his path in a 2023 Kia Sportage.\nWitness Leila Delgado gave a statement consistent with Party 2.\nParty 1 was cited for failure to yield."
+  },
+  "doc-4": {
+   "2": "Dunmore Medical Center\n196 Juniper Court, Port Calder, CA 94058  |  Phone (555) 0155-1184  |  Fax (555) 0170-2296\nDischarge instructions\nPatient: Elias Pemberton    DOB: 11/19/1997    Date of service: 3/28/2026\nRest, ice and over-the-counter pain relief as directed. Return for worsening symptoms.\nImpression: left knee medial meniscus tear."
+  },
+  "doc-6": {
+   "2": "Fernhollow Orthopedic Associates\n5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455\nOrthopedic follow-up\nPatient: Elias Pemberton    DOB: 11/19/1997    Date of service: 5/6/2026\nProvider: Dr. Freya Petrakis\nVitals: BP 133/71, pulse 83, pain 5/10.\nExam: tenderness over the left knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: left knee medial meniscus tear (S83.242A)\nAssessment: right wrist distal radius fracture (S52.501A)\nPlan: continue physical therapy and home exercise; follow up in four to six weeks.",
+   "4": "Fernhollow Orthopedic Associates\n5300 Calder Boulevard, Port Calder, CA 94176  |  Phone (555) 0140-8244  |  Fax (555) 0156-5455\nOrthopedic follow-up\nPatient: Elias Pemberton    DOB: 11/19/1997    Date of service: 6/27/2026\nProvider: Dr. Freya Petrakis\nVitals: BP 130/88, pulse 62, pain 3/10.\nExam: tenderness over the left knee; strength 4/5; sensation intact distally.\nImaging reviewed: MRI of the left knee shows complex tear of the posterior horn of the medial meniscus.\nAssessment: left knee medial meniscus tear (S83.242A)\nAssessment: right wrist distal radius fracture (S52.501A)\nPlan: recommend left knee arthroscopy with partial meniscectomy."
+  },
+  "doc-10": {
+   "2": "Valemont Physical Therapy\n5409 Harbor Avenue, Port Calder, CA 94276  |  Phone (555) 0137-8257  |  Fax (555) 0100-9054\nPhysical therapy progress note\nPatient: Elias Pemberton    DOB: 11/19/1997    Date of service: 5/27/2026\nVisit 9 of 18. Strength and range of motion improving.\nAssessment: progressing toward goals; continue plan of care."
+  },
+  "doc-11": {
+   "1": "Cobaltcare Health Plan\nRecovery Unit\nNotice of lien\nMember: Elias Pemberton    Date of injury: 3/28/2026\nTotal lien amount: $4,276.73\nPlease protect this lien in any settlement and contact the Recovery Unit before disbursing funds."
+  }
+ }
+}
