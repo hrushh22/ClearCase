@@ -35,26 +35,11 @@ def _texts(span) -> list[str]:
 
 
 @pytest.fixture(scope="module")
-def demo_run(tmp_path_factory):
-    """The demo case through the whole pipeline (OCR stubbed: these tests are about spans, not reading)."""
-    import app.db as db
-    import app.documents as documents
-    import app.source as source
-    from app import digest
-
-    tmp = tmp_path_factory.mktemp("telemetry")
+def demo_run(request):
+    """Spans from the demo case's pipeline run (the shared demo_case fixture, run after recording starts)."""
     mem = _spans()
-    with pytest.MonkeyPatch.context() as mp:
-        mp.setenv("CLIO_SOURCE", "fixture")
-        mp.setenv("FIXTURE_CASE", "demo")
-        mp.setenv("DATABASE_URL", f"sqlite:///{tmp}/pipeline.db")
-        mp.setattr(db, "_initialized", False)
-        mp.setattr(source, "DATA_DIR", tmp)
-        mp.setattr(documents, "OCR_CACHE_DIR", tmp)
-        mp.setattr(documents, "_ocr_page", lambda page: ("", []))
-        res = digest.run_pipeline(force=True)
-        yield res, list(mem.get_finished_spans())
-    db._initialized = False
+    _, res = request.getfixturevalue("demo_case")
+    return res, list(mem.get_finished_spans())
 
 
 def test_pipeline_stages_are_children_of_one_sync_span(demo_run):

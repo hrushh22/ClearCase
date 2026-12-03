@@ -44,10 +44,11 @@ def _memory_mb() -> dict[str, float | None]:
 
 
 def _group(spans: dict[str, dict]) -> dict[str, dict[str, dict]]:
-    out: dict[str, dict[str, dict]] = {"http": {}, "pipeline": {}, "llm": {}, "other": {}}
+    out: dict[str, dict[str, dict]] = {"http": {}, "pipeline": {}, "llm": {}, "mcp": {}, "other": {}}
     for name, stats in spans.items():
         head = name.split(" ", 1)[0]
-        group = "http" if head.isupper() else head if head in ("pipeline", "llm") else "other"
+        group = ("http" if head.isupper() else head if head in ("pipeline", "llm")
+                 else "mcp" if "/" in head or head == "initialize" else "other")
         out[group][name] = stats
     return out
 

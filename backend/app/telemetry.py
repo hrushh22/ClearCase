@@ -3,7 +3,8 @@
 Spans are named so their count stays small: one per API request named by its route template
 (`GET /api/digest`; requests stopped before routing are named by status, `POST 429`), one per pipeline stage
 (`pipeline extract`), one per LLM attempt (`llm groq`, with gen_ai.* token counts) or answer served from the
-cache (`llm cache`), one per OCR'd page (`ocr page`) and one per chat retrieval (`chat retrieve`). URLs, queries,
+cache (`llm cache`), one per OCR'd page (`ocr page`), one per chat retrieval (`chat retrieve`), and the MCP SDK's
+own span per tool call (`tools/call search_case`). URLs, queries,
 prompts and case text are never recorded: provider links and session tokens travel in paths and query strings.
 
 Every finished span feeds an in-memory window (the last 500 per name) for p50/p95 on /status. Export is
@@ -20,7 +21,7 @@ from contextlib import contextmanager
 from typing import Any, Iterator
 
 from fastapi import Request
-from opentelemetry import context as otel_context
+from opentelemetry import context as otel_context, trace
 from opentelemetry.sdk.resources import Resource
 from opentelemetry.sdk.trace import ReadableSpan, SpanProcessor, TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, ConsoleSpanExporter, SimpleSpanProcessor
@@ -106,13 +107,15 @@ def tracer() -> Tracer:
                 if exp:
                     _provider.add_span_processor(exp)
                 _tracer = _provider.get_tracer("clearcase")
+                trace.set_tracer_provider(_provider)  # the MCP SDK's own spans (tools/call <name>) land here too
     return _tracer
 
 
-def shutdown() -> None:
-    """Flush exporters (called when the server stops)."""
+def flush() -> None:
+    """Send buffered spans to the exporter (called when the app stops). The provider shuts itself down at exit, so an
+    app started again in the same process (as tests do) keeps tracing."""
     if _provider is not None:
-        _provider.shutdown()
+        _provider.force_flush()
 
 
 @contextmanager
@@ -136,7 +139,7 @@ def carry(fn):
 
 
 async def middleware(request: Request, call_next):
-    if not request.url.path.startswith("/api/"):
+    if not request.url.path.startswith(("/api/", "/mcp")):
         return await call_next(request)
     method = request.method
     with span(method, {"http.request.method": method}, kind=SpanKind.SERVER) as s:

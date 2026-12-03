@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import clio_auth, db, digest, health as health_report, sharing, telemetry
+from . import clio_auth, db, digest, health as health_report, mcp_server, sharing, telemetry
 from .agents import code_agents
 from .agents.share_policy import propose, provider_contacts
 from .config import ROOT, ConfigError, clio_source, env, firm_name
@@ -26,11 +26,15 @@ from .waterfall import DEFAULT_FEE_PCT, Lien, WaterfallInput, breakeven_gross, c
 @asynccontextmanager
 async def _lifespan(_app: FastAPI):
     _startup()
-    yield
-    telemetry.shutdown()
+    async with mcp_server.http_lifespan():
+        yield
+    telemetry.flush()
 
 
-app = FastAPI(title="ClearCase", version=VERSION, lifespan=_lifespan)
+# FastAPI's own tracing records the raw path and query string, where provider links and session tokens
+# travel; telemetry.middleware names request spans by route template instead.
+app = FastAPI(title="ClearCase", version=VERSION, lifespan=_lifespan,
+              telemetry={"tracing": False, "operation_spans": False, "metrics": False, "logs": False})
 from . import auth  # noqa: E402  (attorney accounts; off when ACCOUNTS=0)
 
 app.middleware("http")(auth.middleware)
@@ -43,6 +47,7 @@ app.middleware("http")(ratelimit.middleware)  # outside the auth check, so passw
 # CORS is added after the auth middleware so it wraps it: a 401 still carries CORS headers for the Pages frontend
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
 app.middleware("http")(telemetry.middleware)  # outermost: request spans include auth, rate limits and CORS
+app.router.routes.extend(mcp_server.http_routes())  # POST /mcp: read-only MCP tools, same sign-in as the API
 
 
 class CredentialsIn(BaseModel):
@@ -444,6 +449,8 @@ if _dist.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        if path.startswith(("api/", "auth/", ".well-known/")):  # unknown API paths are 404s, never the app shell
+        if path == "mcp":  # the MCP endpoint takes POST only: no standing stream (see mcp_server.http_routes)
+            raise HTTPException(405, "Method Not Allowed", headers={"Allow": "POST, DELETE"})
+        if path.startswith(("api/", "auth/", ".well-known/", "mcp/")):  # unknown API paths are 404s, never the app shell
             raise HTTPException(404, "Not found")
         return FileResponse(_dist / "index.html")

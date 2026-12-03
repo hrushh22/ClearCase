@@ -4,6 +4,7 @@ ACCOUNTS=0      -> no gate (tests and quick local hacking).
 otherwise (default) every attorney route needs a session token from POST /api/signup or /api/login, sent as
                 `Authorization: Bearer <token>` (or `?t=<token>` for links opened in a new tab).
 Always public: provider links (/api/provider/*), the firm's public key, the Clio OAuth callback, health, signup and login.
+The MCP endpoint (/mcp) needs a session too, unless MCP_PUBLIC=1 on the fictional demo case.
 
 Passwords are stored only as salted scrypt hashes. Session tokens are random; the database keeps only their SHA-256,
 so a leaked backup cannot be replayed. Signing out deletes the session row, so the token stops working at once.
@@ -131,6 +132,9 @@ def token_from(request: Request) -> str | None:
 def needs_auth(path: str) -> bool:
     if not enabled() or path.startswith(PUBLIC_PREFIXES):
         return False
+    if path == "/mcp" or path.startswith("/mcp/"):
+        from .mcp_server import public
+        return not public()
     return path.startswith("/api/") or path.startswith("/auth/")
 
 

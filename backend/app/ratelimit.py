@@ -26,6 +26,7 @@ RULES = [  # (name, matches(path, method), [(max requests, window seconds), ...]
     ("voice", lambda p, m: m == "POST" and p.endswith("/transcribe"), [(5, 60), (60, 86_400)]),
     ("sync", lambda p, m: m == "POST" and p == "/api/sync", [(3, 600)]),
     ("login", lambda p, m: m == "POST" and p in ("/api/login", "/api/signup"), [(10, 300)]),
+    ("mcp", lambda p, m: m == "POST" and p == "/mcp", [(60, 60), (2000, 86_400)]),
 ]
 
 _lock = threading.Lock()
