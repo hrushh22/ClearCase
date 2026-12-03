@@ -228,12 +228,12 @@ def attorney_chat(question: str, history: list[dict] | None = None) -> dict:
     question = (question or "").strip()[:800]
     if not question:
         return {"answer": "Ask me anything about this case.", "citations": []}
+    if not available_providers():
+        return extractive_answer(question, history or [], "No AI model is connected, so here are the verified facts that best match your question:")
     ctx = _key_items() + _attorney_context(question, history or [])
     listing = "\n".join(f"[{n}] ({it['source_type']}{' p.' + str(it['page']) if it.get('page') else ''}, {it.get('date') or 'undated'}"
                         f"{', needs review' if it.get('verify_status') != 'supported' else ''}) {it['text'][:240]}"
                         for n, it in enumerate(ctx, 1))
-    if not available_providers():
-        return extractive_answer(question, history or [], "No AI model is connected, so here are the verified facts that best match your question:")
     try:
         r = complete_json("chat", ATTORNEY_PROMPT.format(items=listing, history=_history_block(history or []),
                                                          question=question), ChatAnswer)
