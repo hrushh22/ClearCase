@@ -119,7 +119,7 @@ Or build the frontend once (`npm run build`) and open http://localhost:8000; the
 
 The first sync OCRs about 520 scanned pages locally (roughly 5 to 10 s per page on a laptop CPU). That happens once: results are cached by file hash. To pre-warm the cache: `python scripts/ocr_documents.py`.
 
-**Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio". The demo and judging run on `CLIO_SOURCE=live`.
+**Offline mirror (development only).** `CLIO_SOURCE=mirror` reads the organizers' `sapini-clio-data.json`, the exact bodies their setup app sends to Clio. The UI labels this "offline mirror, not live Clio".
 
 **Fictional demo case.** `CLIO_SOURCE=fixture` reads a generated case from `backend/cases/<FIXTURE_CASE>/` (default `demo`)
 instead of Clio. Its PDFs are rendered on first use. The UI labels this "fictional demo case".
@@ -281,7 +281,8 @@ So it has two halves:
   (`python -m app.prebuilt`, including the OCR) and installs it on first start, so a cold server serves it at once
   and never runs OCR. `PUBLIC_DEMO=1` (honoured only with `CLIO_SOURCE=fixture`) adds one-click sign-in as a shared
   demo attorney, opens the MCP endpoint, and turns off rebuilds and provider emails. The static demo pings it in the
-  background and offers **Go live** once it answers.
+  background and offers **Go live** once it answers. `render.yaml` deploys it with no settings required (add
+  `GROQ_API_KEY` for AI answers and server-side voice); then set the repository variable `CLEARCASE_API_BASE` to its URL.
 
 Every push runs the static demo in a fresh Chrome against a public-demo server (`frontend/e2e/demo.mjs`, including a
 spoken question through a fake microphone). `.github/workflows/health.yml` checks both halves every six hours from
@@ -313,7 +314,8 @@ backend/tests/      read-only guard, waterfall, verifier, signing, chat, X-Ray, 
 frontend/src/       pages (Dashboard, ShareBuilder, ProviderPortal) and components (Snapshot, KpiCards,
                     Waterfall, Tracker, Timeline with time travel, Top10, Attention, ChangesFeed, Injuries,
                     Heatmap, DigDeep, SourceViewer with pdf.js highlight overlay, ProviderView)
-scripts/            sync.py, run_digest.py, ocr_documents.py
+frontend/e2e/       demo.mjs (the browser check CI runs on the demo)
+scripts/            sync.py, run_digest.py, ocr_documents.py, deploy_space.py, check_deploy.py (outside health check)
 ```
 
 ## License
