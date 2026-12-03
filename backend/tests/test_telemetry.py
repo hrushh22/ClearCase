@@ -139,6 +139,21 @@ def test_exporter_choice(monkeypatch):
         assert telemetry._exporter_processor() is None
 
 
+def test_buildkit_trace_socket_is_left_alone(monkeypatch):
+    # what Docker BuildKit sets in RUN steps; exporting there failed every 5 s for the whole image build
+    monkeypatch.setenv("OTEL_TRACES_EXPORTER", "otlp")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "unix:///dev/otel-grpc.sock")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_PROTOCOL", "grpc")
+    assert telemetry._exporter_processor() is None
+    monkeypatch.delenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT")
+    assert telemetry._exporter_processor() is None  # gRPC anywhere: this exporter speaks HTTP only
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_PROTOCOL", "http/protobuf")
+    monkeypatch.setenv("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT", "http://127.0.0.1:4318/v1/traces")
+    processor = telemetry._exporter_processor()
+    assert processor is not None
+    processor.shutdown()
+
+
 def test_otlp_export_reaches_a_collector(monkeypatch):
     from opentelemetry.proto.collector.trace.v1.trace_service_pb2 import ExportTraceServiceRequest
 
