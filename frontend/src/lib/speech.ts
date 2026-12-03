@@ -1,7 +1,7 @@
 /**
  * Voice questions. The server transcribes with Whisper on Groq when it has a key (the firm's own deployment);
- * otherwise, and always in the static demo, Whisper runs in the browser (lib/speech.worker.ts), so voice works with
- * no server and no key. Either way the text goes into the chat as if typed.
+ * otherwise, if that fails, and always in the static demo, Whisper runs in the browser (lib/speech.worker.ts), so
+ * voice works with no server and no key. Either way the text goes into the chat as if typed.
  */
 import { api, mode } from "./api";
 
@@ -44,7 +44,11 @@ export function transcribeInBrowser(audio: Float32Array, progress: Progress = ()
 /** Text of a recorded question: the server's speech model when there is one, else the browser's. */
 export async function speechToText(blob: Blob, token?: string, progress: Progress = () => {}): Promise<string> {
   if (!mode.isStatic() && (await (serverVoice ??= api.health().then((h) => !!h.voice, () => false)))) {
-    return (await api.transcribe(blob, token)).text || "";
+    try {
+      return (await api.transcribe(blob, token)).text || "";
+    } catch {
+      serverVoice = Promise.resolve(false);  // its speech service refused (a revoked key, a limit): the browser takes over
+    }
   }
   progress("Transcribing in your browser…");
   return transcribeInBrowser(await toPcm16k(blob), progress);

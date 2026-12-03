@@ -9,7 +9,8 @@ prompts and case text are never recorded: provider links and session tokens trav
 
 Every finished span feeds an in-memory window (the last 500 per name) for p50/p95 on /status. Export is
 optional: OTEL_TRACES_EXPORTER=console prints spans to stdout; =otlp sends them to OTEL_EXPORTER_OTLP_ENDPOINT
-(any OTLP/HTTP collector, e.g. Jaeger), using the opentelemetry-exporter-otlp-proto-http package.
+(any OTLP/HTTP collector, e.g. Jaeger), using the opentelemetry-exporter-otlp-proto-http package. OTLP over gRPC is
+not supported (spans then stay in memory).
 """
 from __future__ import annotations
 
@@ -83,6 +84,14 @@ def _exporter_processor() -> SpanProcessor | None:
     if kind == "console":
         return SimpleSpanProcessor(ConsoleSpanExporter())
     if kind == "otlp":
+        # Docker BuildKit sets these in RUN steps (the image build runs the pipeline): OTLP over gRPC on a unix
+        # socket, which this HTTP exporter cannot reach
+        endpoint = env("OTEL_EXPORTER_OTLP_TRACES_ENDPOINT") or env("OTEL_EXPORTER_OTLP_ENDPOINT")
+        protocol = (env("OTEL_EXPORTER_OTLP_TRACES_PROTOCOL") or env("OTEL_EXPORTER_OTLP_PROTOCOL") or "http/protobuf").lower()
+        if endpoint.startswith("unix:") or protocol == "grpc":
+            log.warning("OTLP over gRPC or a unix socket (%s) is not supported, only OTLP/HTTP; spans stay in memory",
+                        endpoint or protocol)
+            return None
         try:
             from opentelemetry.exporter.otlp.proto.http.trace_exporter import OTLPSpanExporter
         except ImportError:
