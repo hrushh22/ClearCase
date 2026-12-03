@@ -1,8 +1,10 @@
 // Browser check of the published demo, in a fresh profile: the static demo (recorded case, no server) and, with
 // --live, the switch to a public-demo server. Uses an installed Chrome through playwright-core (CHROME_PATH).
 //
-//   node e2e/demo.mjs http://127.0.0.1:8080/ClearCase/ [--live] [--out shots/]
+//   node e2e/demo.mjs http://127.0.0.1:8080/ClearCase/ [--live] [--out shots/] [--voice question.wav]
 //
+// --voice plays a WAV file of "What is the insurance claim number?" into a fake microphone, to check speech to text in
+// the browser (the Whisper model is downloaded from the Hugging Face Hub on first use).
 // Exits 1 on any failed step or browser error. CI runs it on every push (.github/workflows/ci.yml).
 import { chromium } from "playwright-core";
 import { mkdirSync } from "node:fs";
@@ -10,11 +12,14 @@ import { mkdirSync } from "node:fs";
 const args = process.argv.slice(2);
 const BASE = args.find((a) => a.startsWith("http"));
 const LIVE = args.includes("--live");
-const OUT = args.includes("--out") ? args[args.indexOf("--out") + 1] : "e2e-shots";
+const opt = (name, dflt) => (args.includes(name) ? args[args.indexOf(name) + 1] : dflt);
+const OUT = opt("--out", "e2e-shots");
+const VOICE = opt("--voice", null);
 const CHROME = process.env.CHROME_PATH || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 mkdirSync(OUT, { recursive: true });
 
-const browser = await chromium.launch({ executablePath: CHROME, headless: true });
+const browser = await chromium.launch({ executablePath: CHROME, headless: true,
+  args: VOICE ? ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-audio-capture=${VOICE}%noloop`] : [] });
 const page = await (await browser.newContext({ viewport: { width: 1400, height: 950 } })).newPage();
 const problems = [];
 let failed = 0;
@@ -38,6 +43,24 @@ async function step(name, fn) {
 }
 const dialog = () => page.getByRole("dialog");
 
+/** Speaks the --voice file into the assistant and waits for the transcript and the answer. */
+async function voiceQuestion(answer) {
+  await page.getByLabel("Open the case assistant").click();
+  const asked = dialog().locator(".justify-end");  // the visitor's messages
+  const replies = dialog().getByText(answer);
+  const [n, r] = [await asked.count(), await replies.count()];
+  const t = Date.now();
+  await page.getByLabel("Speak your question").click();
+  await page.waitForTimeout(4000);
+  await page.getByLabel("Stop recording").click();
+  await asked.nth(n).waitFor({ timeout: 180000 });
+  const text = await asked.nth(n).innerText();
+  console.log(`      heard "${text}" (${Date.now() - t} ms from the start of recording)`);
+  if (!/insurance|claim|number/i.test(text)) throw new Error(`unexpected transcript: ${text}`);
+  await replies.nth(r).waitFor({ timeout: 20000 });
+  await page.getByLabel("Close").click();
+}
+
 const t0 = Date.now();
 await page.goto(BASE);
 await step("the static demo opens on the recorded case", async () => {
@@ -59,6 +82,7 @@ await step("chat answers a suggested question and any other one, with sources", 
   await page.keyboard.press("Escape");
   await page.getByLabel("Close").click();
 });
+if (VOICE) await step("a spoken question is transcribed in the browser and answered", () => voiceQuestion(/static demo, so no AI model/));
 await step("the waterfall recomputes in the browser; saving needs the live server", async () => {
   await page.getByRole("tab", { name: /money/i }).click();
   const net = () => page.getByText("Client net").first().locator("xpath=..").innerText();
@@ -110,6 +134,7 @@ if (LIVE) {
     await page.getByRole("button", { name: /Sign and create link/ }).click();
     await page.getByText(/Link ready/).waitFor({ timeout: 10000 });
   });
+  if (VOICE) await step("live: with no speech model on the server, voice falls back to the browser", () => voiceQuestion(/verified facts|\[1\]/));
   await step("signed out, the sign-in screen offers the demo in one click", async () => {
     await page.goto(BASE + "#/");
     await page.getByRole("button", { name: /Sign out/ }).click();

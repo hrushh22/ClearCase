@@ -28,8 +28,12 @@ def test_public_demo_only_on_the_fictional_case(source, flag, expected, monkeypa
 
 
 def test_demo_sign_in_is_one_click_and_only_on_the_public_demo(public_demo, monkeypatch):
+    monkeypatch.delenv("GROQ_API_KEY", raising=False)
     h = public_demo.get("/api/health").json()
     assert h["gate"] is True and h["demo"] is True
+    assert h["voice"] is False  # visitors' browsers transcribe speech themselves
+    monkeypatch.setenv("GROQ_API_KEY", "gsk_test")
+    assert public_demo.get("/api/health").json()["voice"] is True
     r = public_demo.post("/api/demo/login")
     assert r.status_code == 200 and r.json()["email"] == auth.DEMO_EMAIL
     assert public_demo.get("/api/status", headers=_auth(r.json()["token"])).status_code == 200
@@ -94,7 +98,8 @@ def test_prebuilt_demo_case_installs_on_a_fresh_server(tmp_path, monkeypatch):
     monkeypatch.setattr(db, "_initialized", False)
     assert prebuilt.install().startswith("database installed")
     assert digest.load_digest()["content_hash"] == built_digest["content_hash"]
-    assert prebuilt.install() == "database already present"  # a restart keeps what the server has
+    again = prebuilt.install()  # a restart keeps what the server has (and reloads embeddings when there is a model)
+    assert "database installed" not in again and again in ("database already present", f"{info['embeddings']} embeddings loaded")
 
     monkeypatch.setenv("FIXTURE_CASE", "dev-01")
     assert prebuilt.install() == "skipped: built from another case"

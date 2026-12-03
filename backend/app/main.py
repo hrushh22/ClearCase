@@ -107,7 +107,8 @@ def _startup():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "gate": auth.enabled(), "demo": public_demo()}
+    # voice: the server can transcribe speech; without it the browser runs its own model (frontend/src/lib/speech.ts)
+    return {"ok": True, "gate": auth.enabled(), "demo": public_demo(), "voice": bool(env("GROQ_API_KEY"))}
 
 
 @app.get("/api/health/details")

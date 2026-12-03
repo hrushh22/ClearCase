@@ -91,10 +91,14 @@ jobs:
             nohup python -m uvicorn app.main:app --port 8000 > /tmp/live.log 2>&1 &)
           (cd /tmp/site && nohup python3 -m http.server 8080 --bind 127.0.0.1 > /tmp/site.log 2>&1 &)
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8000/api/health && break; sleep 1; done
-      - name: Browser check (Chrome, fresh profile)
+      - name: A spoken question for the voice check
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq --no-install-recommends espeak-ng > /dev/null
+          espeak-ng -v en-us -s 145 -w /tmp/question.wav "What is the insurance claim number?"
+      - name: Browser check (Chrome, fresh profile; voice runs Whisper in the browser)
         env:
           CHROME_PATH: /usr/bin/google-chrome
-        run: node frontend/e2e/demo.mjs http://127.0.0.1:8080/ClearCase/ --live --out /tmp/shots
+        run: node frontend/e2e/demo.mjs http://127.0.0.1:8080/ClearCase/ --live --voice /tmp/question.wav --out /tmp/shots
       - name: Screenshots
         if: always()
         uses: actions/upload-artifact@v7
