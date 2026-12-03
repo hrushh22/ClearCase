@@ -1,0 +1,51 @@
+# Checks the published demo from outside every six hours (scripts/check_deploy.py): the Pages site with its recorded
+# case, and the live server (repository variable CLEARCASE_API_BASE), including how long it takes to wake from
+# sleep. The report goes in the run summary. When something is wrong it opens an issue labelled "health" (or adds to
+# the open one), and closes it once everything passes again.
+name: Health
+
+on:
+  schedule:
+    - cron: "41 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: health
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check the site and the live server
+        id: check
+        continue-on-error: true
+        run: |
+          python3 scripts/check_deploy.py --out report.md \
+            --site "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/" \
+            ${{ vars.CLEARCASE_API_BASE && format('--api {0}', vars.CLEARCASE_API_BASE) || '' }}
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTCOME: ${{ steps.check.outcome }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          printf '\n[Run](%s)\n' "$RUN" >> report.md
+          open=$(gh issue list --state open --label health --json number --jq '.[0].number // empty')
+          if [ "$OUTCOME" != success ]; then
+            if [ -n "$open" ]; then
+              gh issue comment "$open" --body-file report.md
+            else
+              gh label create health --color B60205 --description "The published demo failed a health check" --force
+              gh issue create --title "The published demo failed a health check" --label health --body-file report.md
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Passing again. $RUN"
+          fi

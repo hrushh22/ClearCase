@@ -1,6 +1,14 @@
 # ClearCase
 
+[![CI](https://github.com/hrushh22/ClearCase/actions/workflows/ci.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/ci.yml)
+[![Pages](https://github.com/hrushh22/ClearCase/actions/workflows/pages.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/pages.yml)
+[![Health](https://github.com/hrushh22/ClearCase/actions/workflows/health.yml/badge.svg)](https://github.com/hrushh22/ClearCase/actions/workflows/health.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 **A visual case digest for personal-injury firms, and a status page for the medical providers treating their clients on a lien.**
+
+**Try it:** [hrushh22.github.io/ClearCase](https://hrushh22.github.io/ClearCase/) opens a fictional case at once, at any hour,
+with no sign-up ([how](#the-always-on-demo)). Nothing in the demo is real.
 
 ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns about 200 records and 660 pages of documents (most of them scans) into one dashboard an attorney can absorb in about 90 seconds. Every number, date and sentence on screen opens the note, email, task or exact PDF page it came from, with the supporting text highlighted, including inside scans.
 
@@ -44,8 +52,11 @@ ClearCase reads one matter (Sapini) live from Clio Manage, read-only. It turns a
 - **Provider assistant** (on each provider link): answers only from the claims the attorney approved and signed for
   that link. Nothing else is put in the prompt, so it cannot leak strategy, valuation or other providers' data. Anything
   else gets "I can't share that here. Please contact the firm."
-- **Voice**: tap the mic, speak, tap again. The recording is transcribed by Groq Whisper (`whisper-large-v3-turbo`, same
-  `GROQ_API_KEY`) and answered. The speaker toggle reads answers aloud using the browser's own voice. Audio is not stored.
+- **Voice**: tap the mic, speak, tap again. With a `GROQ_API_KEY` the server transcribes it with Groq Whisper
+  (`whisper-large-v3-turbo`). Without one, and always in the static demo, Whisper runs in the browser instead
+  (`whisper-tiny.en` through Transformers.js, about 41 MB downloaded from the Hugging Face Hub on first use, then
+  cached), so the audio never leaves the device. The speaker toggle reads answers aloud with the browser's own voice.
+  Audio is not stored either way.
 
 ## How it works
 
@@ -254,6 +265,26 @@ private dataset right away. `ACCOUNTS=0` turns the login screen off (local hacki
 link is refreshed: changed items are re-signed, items that no longer apply are withdrawn, and new items flow in
 for categories the attorney already shared (status, what the firm needs, visits, the office's own bill). The provider
 page checks for updates every 30 seconds and shows each change in its "Case movement" feed.
+
+### The always-on demo
+
+The public demo runs on free hosting, where the server sleeps after 15 idle minutes and takes about 30 seconds to wake.
+So it has two halves:
+
+- **Static demo (GitHub Pages).** `.github/workflows/pages.yml` builds the app with `VITE_STATIC_DEMO=1` and records
+  every API answer it needs from the fictional case (`backend/app/static_demo.py`) into the site. It opens in a fraction
+  of a second at any hour. Time travel, PDF highlights, the settlement waterfall, chat (word-overlap ranking over the
+  verified facts, the same as the server's) and voice all work in the browser; saving and sharing say they need the live
+  server. The site is re-recorded weekly so "days ago" stays true.
+- **Live demo (the Docker image, e.g. a free Render web service).** The image builds the fictional case at build time
+  (`python -m app.prebuilt`, including the OCR) and installs it on first start, so a cold server serves it at once
+  and never runs OCR. `PUBLIC_DEMO=1` (honoured only with `CLIO_SOURCE=fixture`) adds one-click sign-in as a shared
+  demo attorney, opens the MCP endpoint, and turns off rebuilds and provider emails. The static demo pings it in the
+  background and offers **Go live** once it answers.
+
+Every push runs the static demo in a fresh Chrome against a public-demo server (`frontend/e2e/demo.mjs`, including a
+spoken question through a fake microphone). `.github/workflows/health.yml` checks both halves every six hours from
+outside (`scripts/check_deploy.py`), records how long the server took to wake, and opens an issue if either is down.
 
 ## Honest limits
 
