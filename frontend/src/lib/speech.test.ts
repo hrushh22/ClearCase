@@ -53,6 +53,16 @@ describe("speech to text", () => {
     expect(state.workers).toBe(0);
   });
 
+  it("falls back to the browser when the server's speech service fails, and stops asking it", async () => {
+    state.isStatic = false; state.voice = true;
+    const { speechToText } = await import("./speech");
+    const { api } = await import("./api");
+    vi.mocked(api.transcribe).mockClear().mockRejectedValueOnce(new Error("Transcription failed (401)"));
+    expect(await speechToText(blob)).toBe("what is the claim number");
+    expect(await speechToText(blob)).toBe("what is the claim number");
+    expect(api.transcribe).toHaveBeenCalledTimes(1);
+  });
+
   it("falls back to the browser when the live server has none, asking the server only once", async () => {
     state.isStatic = false; state.voice = false;
     const { speechToText } = await import("./speech");
