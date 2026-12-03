@@ -166,18 +166,62 @@ model connected, chat still answers with the 3 best-matching verified facts, cit
 adversarial prompts against 88 provider links, with a model that repeats everything it was shown, found no
 privileged text on any link the attorney didn't explicitly confirm.
 
+## Use it from an AI assistant (MCP)
+
+ClearCase is also a [Model Context Protocol](https://modelcontextprotocol.io) server, so an AI assistant (Cursor, the MCP Inspector or
+any other MCP client) can work on the case with the same verified, cited data as the dashboard. All seven
+tools are read-only (annotated `readOnlyHint`); none syncs, saves, shares or signs anything.
+
+| Tool | Returns |
+|---|---|
+| `case_overview` | matter, stage with its evidence, incident date, SOL, case value, coverage, specials, each provider's balance |
+| `search_case` | the verified facts and X-Ray issues that best match a question (hybrid retrieval), each with its source |
+| `ask_case` | a direct answer with numbered citations (the cited best-matching facts when no model is connected) |
+| `list_issues` | contradictions, amount mismatches, missing evidence and timeline gaps, with the evidence for each |
+| `case_timeline` | dated events in order, optionally between two dates |
+| `read_source` | the text of a cited note, email or task, or one page of a document, to check a quote in context |
+| `settlement_waterfall` | fee, costs, each lien in the saved payment order and the client's net for a gross amount |
+
+Every result carries `source_type`, `source_id`, `page` and the exact `quote`. The tests read every citation the tools
+return on the demo case back through `read_source` and check that the quoted words are there.
+
+**Desktop clients** (stdio): add this to the client's MCP config (the `mcpServers` format most clients use, e.g.
+Cursor's `.cursor/mcp.json`), then restart it:
+
+```json
+{
+  "mcpServers": {
+    "clearcase": {
+      "command": "/absolute/path/to/your/venv/bin/python",
+      "args": ["-m", "app.mcp_server"],
+      "env": { "PYTHONPATH": "/absolute/path/to/ClearCase/backend" }
+    }
+  }
+}
+```
+
+It reads the same `.env` and database as the app, so run a sync first (or set `CLIO_SOURCE=fixture` for the demo case).
+
+**Over HTTP**: the running app serves `POST /mcp` (Streamable HTTP, stateless JSON). It needs the same sign-in as the
+API (`Authorization: Bearer <session token>`); `MCP_PUBLIC=1` opens it without sign-in, and only takes effect while
+the app serves the fictional demo case. Requests must name this server in `Host`, and in `Origin` when a browser
+sends one (DNS-rebinding protection; add hostnames in `MCP_ALLOWED_HOSTS`). Each client gets 60 calls per minute. Try it with
+`npx @modelcontextprotocol/inspector` and the URL `http://localhost:8000/mcp`. Tool calls appear on `/status` with
+their latency.
+
 ## Status page, tracing and rate limits
 
 - **`/#/status`** (public, no sign-in) shows whether the server is up, the build commit, the data source, the digest's
   age, which models are connected, the retrieval method, p50/p95 latency per API route, pipeline stage and model
   provider, rate-limit refusals and memory. Its JSON is `GET /api/health/details`. Nothing about the case is on it.
 - **OpenTelemetry traces**: one span per API request (named by route template, never the URL, since links and
-  tokens travel in paths), per pipeline stage, per OCR'd page, per model call (with token counts) and per retrieval.
+  tokens travel in paths), per pipeline stage, per OCR'd page, per model call (with token counts), per retrieval
+  and per MCP tool call.
   Spans stay in memory for `/status`; `OTEL_TRACES_EXPORTER=otlp` and `OTEL_EXPORTER_OTLP_ENDPOINT=...` send them to
   any OTLP collector (Jaeger, Grafana Tempo...), `=console` prints them.
 - **Rate limits** per client address, for the routes that spend model calls, CPU or password attempts: chat 10 per
   minute and 200 per day, voice 5 per minute and 60 per day, sync 3 per 10 minutes, sign-in and sign-up 10 per 5
-  minutes. A refusal is HTTP 429 with `Retry-After`. Behind a proxy that appends the client address to
+  minutes, MCP 60 per minute and 2,000 per day. A refusal is HTTP 429 with `Retry-After`. Behind a proxy that appends the client address to
   `X-Forwarded-For`, set `TRUST_PROXY=1`. `RATE_LIMITS=0` turns them off.
 
 Measured on the demo case (16 GB Apple M4, no model): a whole sync takes 1.1 s once OCR is cached; a chat question
@@ -228,11 +272,12 @@ Clio is input only. Everything ClearCase stores lives in its own SQLite file (`c
 backend/app/        main.py (API), clio_client.py (GET-only), clio_auth.py, source.py (live + mirror),
                     ingest.py, documents.py (OCR + highlight locator), llm.py (routing, failover, cache),
                     digest.py (pipeline + cache), chat.py + embed.py (retrieval), waterfall.py, signing.py,
-                    sharing.py, ratelimit.py, telemetry.py (OpenTelemetry), health.py (/status)
+                    sharing.py, ratelimit.py, telemetry.py (OpenTelemetry), health.py (/status),
+                    mcp_server.py (MCP tools, stdio + HTTP)
 backend/evals/      evaluation runner, verifier benchmark, retrieval benchmark, leakage suite (docs/EVAL.md)
 backend/app/agents/ extraction, verifier, kpi, stage, priority, timeline (+ injuries), share_policy, code_agents
 backend/app/xray/   Case X-Ray: common, contradictions, gaps, evidence_quality (+ injury map), graph, stress_test, service, routes
-backend/tests/      read-only guard, waterfall, verifier, signing
+backend/tests/      read-only guard, waterfall, verifier, signing, chat, X-Ray, accounts, tracing, MCP
 frontend/src/       pages (Dashboard, ShareBuilder, ProviderPortal) and components (Snapshot, KpiCards,
                     Waterfall, Tracker, Timeline with time travel, Top10, Attention, ChangesFeed, Injuries,
                     Heatmap, DigDeep, SourceViewer with pdf.js highlight overlay, ProviderView)
