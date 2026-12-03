@@ -1,11 +1,14 @@
 # Publishes ClearCase to GitHub Pages: the app plus a recording of the fictional demo case (backend/app/static_demo.py),
 # so the demo opens instantly at any hour with no server. When the live backend (repository variable
 # CLEARCASE_API_BASE, the Render service URL) is awake, visitors can switch to it for AI chat and sharing.
-# Settings > Pages > Source must be "GitHub Actions". CI checks the same build in a browser on every push.
+# Settings > Pages > Source must be "GitHub Actions". CI checks the same build in a browser on every push; pull
+# requests to main also run this build (without deploying), so a merge cannot break the site.
 name: Pages
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   schedule:
     - cron: "17 6 * * 1"  # weekly: "days ago" and "overdue" are worked out when the case is recorded
@@ -17,8 +20,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}  # never cut a deployment short
 
 jobs:
   build:
