@@ -238,7 +238,8 @@ def attorney_chat(question: str, history: list[dict] | None = None) -> dict:
         r = complete_json("chat", ATTORNEY_PROMPT.format(items=listing, history=_history_block(history or []),
                                                          question=question), ChatAnswer)
     except LLMUnavailable:
-        return extractive_answer(question, history or [], "The AI model is busy (free-tier limit), so here are the verified facts "
+        # busy (a free-tier limit) or refusing (a revoked key): either way the facts still answer
+        return extractive_answer(question, history or [], "The AI model isn't answering right now, so here are the verified facts "
                                                           "that best match your question:")
     cites = []
     for c in r.citations + re.findall(r"\[(\d+)\]", r.answer):
@@ -285,7 +286,7 @@ def provider_chat(token: str, question: str, history: list[dict] | None = None) 
         r = complete_json("chat", PROVIDER_PROMPT.format(firm=firm_name(), provider=link["provider_name"], items=listing,
                                                          history=_history_block(history or []), question=question), ChatAnswer)
     except LLMUnavailable:
-        return {"answer": "The assistant is busy right now. Please try again in a minute.", "citations": [], "offline": True}
+        return {"answer": "The assistant isn't answering right now. Please try again in a minute.", "citations": [], "offline": True}
     cites = []
     for c in r.citations + re.findall(r"\[(\d+)\]", r.answer):
         idx = int(re.sub(r"\D", "", str(c)) or 0)
