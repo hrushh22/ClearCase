@@ -16,7 +16,7 @@ import time
 import traceback
 from pathlib import Path
 
-from .config import OCR_CACHE_DIR, database_path, env
+from .config import OCR_CACHE_DIR, clio_source, database_path, env
 
 FILENAME = "clearcase.db"
 _last_hash: str | None = None
@@ -24,7 +24,9 @@ _lock = threading.Lock()
 
 
 def enabled() -> bool:
-    return bool(env("HF_TOKEN") and env("PERSIST_DATASET"))
+    """Never for the fictional demo case: it is rebuilt from the repo, and a demo server left with a firm's
+    HF_TOKEN/PERSIST_DATASET must neither load that firm's saved database nor overwrite it with fictional data."""
+    return bool(env("HF_TOKEN") and env("PERSIST_DATASET")) and clio_source() != "fixture"
 
 
 def restore() -> str:

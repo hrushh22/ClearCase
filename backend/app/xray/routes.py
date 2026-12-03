@@ -6,6 +6,7 @@ from typing import Optional
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
+from ..config import DEMO_LOCKED, public_demo
 from . import service
 
 router = APIRouter(prefix="/api/attorney/xray", tags=["xray"])
@@ -60,6 +61,8 @@ def action(issue_id: str, inp: ActionIn):
 
 @router.post("/stress-test")
 def stress(force: bool = False):
+    if force and public_demo():
+        raise HTTPException(403, DEMO_LOCKED)
     try:
         return service.stress(force)
     except ValueError as e:
@@ -71,6 +74,8 @@ def rebuild():
     """Recompute X-Ray for the current digest (e.g. after detector changes). May call the LLM once (cached)."""
     from ..digest import load_digest
 
+    if public_demo():
+        raise HTTPException(403, DEMO_LOCKED)
     d = load_digest()
     if not d:
         raise HTTPException(404, "No digest yet")

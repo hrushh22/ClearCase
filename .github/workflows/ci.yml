@@ -71,12 +71,8 @@ jobs:
         run: curl --fail --silent --show-error http://127.0.0.1:8000/api/health
       - name: The app shell is served
         run: curl --fail --silent http://127.0.0.1:8000/ | grep -q '<div id="root">'
-      - name: The fictional demo case is ingested on first boot
+      - name: The fictional demo case is ready at first boot (built into the image)
         run: |
-          for i in $(seq 1 60); do
-            curl -fsS http://127.0.0.1:8000/api/status | python3 -c "import json, sys; sys.exit(0 if json.load(sys.stdin)['digest']['content_hash'] else 1)" && break
-            sleep 3
-          done
           curl -fsS http://127.0.0.1:8000/api/digest | python3 -c "
           import json, sys
           d = json.load(sys.stdin)
@@ -85,9 +81,16 @@ jobs:
           assert d['snapshot']['incident']['date'] == gold['incident_date']
           print('digest for', d['snapshot']['client']['name'], 'with', len(d['facts']), 'facts and', len(d['documents']), 'documents')
           "
-      - name: The public status page reports this build, the sync stages and hybrid retrieval
+      - name: Chat, a manual sync and the public status page (build, retrieval, stages, memory)
         run: |
-          # the digest is readable before the last stages (X-Ray, chat index) finish: wait for the whole sync
+          curl -fsS http://127.0.0.1:8000/api/chat -H 'Content-Type: application/json' \
+            -d '{"question": "What is the latest settlement offer?", "history": []}' | python3 -c "
+          import json, sys
+          r = json.load(sys.stdin)
+          assert r['citations'] and all(c['source_id'] for c in r['citations']), r
+          print(r['answer'][:300])
+          "
+          curl -fsS -X POST http://127.0.0.1:8000/api/sync
           for i in $(seq 1 60); do
             curl -fsS http://127.0.0.1:8000/api/health/details -o status.json \
               && python3 -c "import json, sys; sys.exit(0 if 'pipeline sync' in json.load(open('status.json'))['latency']['pipeline'] else 1)" \
@@ -98,10 +101,14 @@ jobs:
           import json
           s = json.load(open('status.json'))
           print(json.dumps({k: s[k] for k in ('commit', 'data', 'retrieval', 'memory')}, indent=1))
-          print(sorted(s['latency']['pipeline']))
+          print(sorted(s['latency']['pipeline']), sorted(s['latency']['other']))
           assert s['commit'] == '${{ github.sha }}'[:7], s['commit']
+          assert s['data']['prebuilt']['facts'] > 50, s['data']
           assert s['retrieval'] == {'method': 'hybrid', 'embedding_model': 'BAAI/bge-small-en-v1.5'}, s['retrieval']
-          assert {'pipeline sync', 'pipeline ingest', 'pipeline index'} <= set(s['latency']['pipeline'])
+          assert {'pipeline sync', 'pipeline fetch', 'pipeline ingest'} <= set(s['latency']['pipeline'])
+          assert 'chat retrieve' in s['latency']['other']
+          # Render's free plan has 512 MB: keep room for the model loaded by the first question
+          assert s['memory']['peak_rss_mb'] < 450, s['memory']
           "
       - name: MCP over HTTP lists the read-only tools, returns cited results and refuses foreign hosts
         run: |

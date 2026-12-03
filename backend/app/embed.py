@@ -61,6 +61,24 @@ def _load():
     return _model
 
 
+def save_cache(path: Path) -> int:
+    """Write the cached passage embeddings (built with the demo case, so a server that starts cold skips that work)."""
+    keys = sorted(_cache)
+    vecs = np.stack([_cache[k] for k in keys]) if keys else np.zeros((0, 384), dtype=np.float32)
+    np.savez_compressed(path, keys=np.array(keys, dtype="U40"), vecs=vecs.astype(np.float32))
+    return len(keys)
+
+
+def load_cache(path: Path) -> int:
+    """Add embeddings written by save_cache (the caller checks they came from the same model revision)."""
+    if not path.exists():
+        return 0
+    with np.load(path, allow_pickle=False) as f:
+        for k, v in zip(f["keys"].tolist(), f["vecs"], strict=True):
+            _cache[k] = v
+        return len(f["keys"])
+
+
 def encode(texts: list[str], query: bool = False) -> np.ndarray:
     """Unit-length embeddings, one row per text. Passages are cached by content."""
     out: list[np.ndarray | None] = []

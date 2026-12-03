@@ -189,5 +189,6 @@ def test_stdio_server_end_to_end(demo_case):
 @pytest.mark.parametrize("value", ["", "0", "yes"])
 def test_public_mode_needs_exactly_one(value, monkeypatch):
     monkeypatch.setenv("CLIO_SOURCE", "fixture")
+    monkeypatch.delenv("PUBLIC_DEMO", raising=False)
     monkeypatch.setenv("MCP_PUBLIC", value)
     assert not mcp_server.public()

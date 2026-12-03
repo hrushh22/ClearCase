@@ -22,7 +22,7 @@ from starlette.responses import PlainTextResponse
 from starlette.routing import Match, Route
 
 from . import db
-from .config import clio_source, env
+from .config import clio_source, env, public_demo
 from .version import VERSION
 
 INSTRUCTIONS = """Read-only access to one personal-injury case file in ClearCase (synced from Clio, or a fictional demo
@@ -291,8 +291,9 @@ def settlement_waterfall(gross: float, fee_pct: float | None = None) -> Waterfal
 
 
 def public() -> bool:
-    """MCP_PUBLIC=1 serves /mcp without sign-in, but only while the data is the fictional demo case."""
-    return env("MCP_PUBLIC") == "1" and clio_source() == "fixture"
+    """MCP_PUBLIC=1 (or the public demo, PUBLIC_DEMO=1) serves /mcp without sign-in, but only while the data is the
+    fictional demo case."""
+    return clio_source() == "fixture" and (env("MCP_PUBLIC") == "1" or public_demo())
 
 
 def transport_security() -> TransportSecuritySettings:

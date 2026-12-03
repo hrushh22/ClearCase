@@ -49,12 +49,30 @@ def database_path() -> Path:
     return resolve_path(url[len("sqlite:///"):])
 
 
+DEMO_FIRM = "ClearCase Demo Firm"
+
+
 def firm_name() -> str:
+    """FIRM_NAME on a firm's own data. The fictional demo case always shows a fictional firm, so a real firm's name
+    left in a host's settings never appears next to made-up clients."""
+    if clio_source() == "fixture":
+        return DEMO_FIRM
     return env("FIRM_NAME") or "Your Firm"
 
 
 def clio_source() -> str:
     return env("CLIO_SOURCE", "live").lower()
+
+
+def public_demo() -> bool:
+    """PUBLIC_DEMO=1 marks this server as the open demo anyone can use. It counts only on the fictional demo case
+    (CLIO_SOURCE=fixture), never on a firm's data. It turns on one-click demo sign-in and a public MCP endpoint, and
+    turns off what one visitor should not do to a demo everyone shares: rebuilding the case (which spends model quota)
+    and email sign-ups (which would store a visitor's address)."""
+    return env("PUBLIC_DEMO") == "1" and clio_source() == "fixture"
+
+
+DEMO_LOCKED = "Rebuild is off on the public demo: the demo case is built once, with the server, so every visitor sees the same file."
 
 
 def clio_base_url() -> str:

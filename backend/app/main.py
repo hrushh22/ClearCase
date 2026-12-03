@@ -15,7 +15,7 @@ from pydantic import BaseModel
 from . import clio_auth, db, digest, health as health_report, mcp_server, sharing, telemetry
 from .agents import code_agents
 from .agents.share_policy import propose, provider_contacts
-from .config import ROOT, ConfigError, clio_source, env, firm_name
+from .config import DEMO_LOCKED, ROOT, ConfigError, clio_source, env, firm_name, public_demo
 from .documents import find_page_for_quote
 from .llm import available_providers, usage_report
 from .signing import public_key_b64
@@ -74,6 +74,16 @@ def login(inp: CredentialsIn):
     return _account(auth.login, inp)
 
 
+@app.post("/api/demo/login")
+def demo_login():
+    """One click into the public demo, as the shared demo attorney (PUBLIC_DEMO=1 on the fictional case only)."""
+    if not public_demo():
+        raise HTTPException(404, "Not found")
+    if not auth.enabled():
+        return {"token": None, "email": None, "gate": False}
+    return {**auth.demo_login(), "gate": True}
+
+
 @app.post("/api/logout")
 def logout(request: Request):
     auth.logout(auth.token_from(request))
@@ -87,7 +97,8 @@ def me(request: Request):
 
 
 def _startup():
-    from . import persist
+    from . import persist, prebuilt
+    print("prebuilt:", prebuilt.install())
     print("persist:", persist.restore())
     persist.start_background()
     if env("AUTO_SYNC_ON_START") == "1" and not digest.load_digest():
@@ -96,7 +107,7 @@ def _startup():
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "gate": auth.enabled()}
+    return {"ok": True, "gate": auth.enabled(), "demo": public_demo()}
 
 
 @app.get("/api/health/details")
@@ -129,6 +140,8 @@ def status():
 
 @app.post("/api/sync")
 def sync(force: bool = False):
+    if force and public_demo():
+        raise HTTPException(403, DEMO_LOCKED)
     digest.run_in_background(force)
     return {"started": True}
 
@@ -370,6 +383,8 @@ class SubIn(BaseModel):
 
 @app.post("/api/provider/{token}/subscribe")
 def subscribe(token: str, inp: SubIn):
+    if public_demo():  # a visitor's address would be stored on a server every visitor shares
+        raise HTTPException(403, "Email updates are off on the public demo, so no visitor's address is stored.")
     return sharing.subscribe(token, inp.email)
 
 

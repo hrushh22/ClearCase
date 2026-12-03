@@ -22,6 +22,7 @@ services:
       AUTO_SYNC_ON_START: ${AUTO_SYNC_ON_START:-1}
       CLIO_SOURCE: ${CLIO_SOURCE:-fixture}
       FIXTURE_CASE: ${FIXTURE_CASE:-demo}
+      PUBLIC_DEMO: ${PUBLIC_DEMO:-0}  # your own copy: Rebuild stays available (the image's default is the public demo)
     volumes:
       - clearcase-data:/app/backend/data
     restart: unless-stopped

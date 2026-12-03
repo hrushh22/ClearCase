@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from . import db, ratelimit, telemetry
-from .config import clio_source, env
+from .config import clio_source, env, public_demo
 
 STARTED = time.time()
 
@@ -53,6 +53,14 @@ def _group(spans: dict[str, dict]) -> dict[str, dict[str, dict]]:
     return out
 
 
+def _prebuilt() -> dict | None:
+    """When the demo case came with the image: when it was built and how big it is."""
+    from . import prebuilt
+
+    m = prebuilt.manifest() if clio_source() == "fixture" else None
+    return {k: m.get(k) for k in ("built_at", "seconds", "facts", "embeddings")} if m else None
+
+
 def report() -> dict[str, Any]:
     from . import chat, digest, embed
     from .llm import available_providers, replay_only
@@ -64,7 +72,8 @@ def report() -> dict[str, Any]:
     return {
         "ok": True,
         "version": VERSION, "commit": commit(), "started_at": _iso(STARTED), "uptime_s": int(time.time() - STARTED),
-        "data": {"source": clio_source(), "digest_built_at": row["created_at"] if row else None,
+        "data": {"source": clio_source(), "public_demo": public_demo(), "prebuilt": _prebuilt(),
+                 "digest_built_at": row["created_at"] if row else None,
                  "digest_age_s": _age_s(row["created_at"]) if row else None,
                  "pipeline": {"running": pipe["running"], "last_started_at": pipe["started_at"],
                               "last_finished_at": pipe["finished_at"], "last_run_failed": bool(pipe["error"])}},

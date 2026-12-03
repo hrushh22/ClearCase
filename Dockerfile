@@ -23,11 +23,19 @@ COPY --chown=user scripts scripts
 COPY --chown=user --from=web /web/dist frontend/dist
 RUN mkdir -p /app/backend/data && chown -R user /app
 USER user
+# The fictional demo case, built now: OCR, extraction, X-Ray and the chat index. With a cold OCR cache this takes
+# about 1 GB of memory, which a 512 MB host does not have; the server only copies the result into place on first
+# start (app/prebuilt.py). No model keys exist at build time, so it matches the static demo on GitHub Pages.
+RUN cd backend && python -m app.prebuilt
 # the commit shown on /status and attached to traces (Render sets RENDER_GIT_COMMIT itself)
 ARG GIT_COMMIT=
 ENV GIT_COMMIT=${GIT_COMMIT}
-# Secrets (Clio, Groq, FIRM_SIGNING_KEY_PEM, HF_TOKEN, PERSIST_DATASET...) come from the host's settings.
-ENV CLIO_SOURCE=live \
+# Out of the box the image is the public demo on the fictional case. For a firm's own Clio account set
+# CLIO_SOURCE=live (PUBLIC_DEMO then does nothing). Secrets (Clio, Groq, FIRM_SIGNING_KEY_PEM, HF_TOKEN,
+# PERSIST_DATASET...) come from the host's settings.
+ENV CLIO_SOURCE=fixture \
+    FIXTURE_CASE=demo \
+    PUBLIC_DEMO=1 \
     DATABASE_URL=sqlite:///./backend/data/clearcase.db \
     SIGNING_KEY_PATH=./backend/data/firm_ed25519.pem \
     AUTO_SYNC_ON_START=1 \
