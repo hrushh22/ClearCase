@@ -50,6 +50,20 @@ def test_attorney_chat_without_a_model_returns_matching_verified_facts(monkeypat
     assert "1,000,000" not in r["answer"]  # unsupported facts are never shown
 
 
+def test_attorney_chat_still_answers_when_every_model_refuses(monkeypatch):
+    _seed_facts()
+
+    def refuse(*args, **kwargs):  # a revoked key or a spent free tier
+        raise chat.LLMUnavailable("All providers failed for 'chat': groq: 401")
+
+    monkeypatch.setattr(chat, "complete_json", refuse)
+    monkeypatch.setattr(chat, "available_providers", lambda: ["groq"])
+    monkeypatch.setattr(chat, "_key_items", lambda: [])
+    r = chat.attorney_chat("What is the Medicaid lien?")
+    assert r["answer"].startswith("The AI model isn't answering right now")
+    assert "f_lien" in [c["fact_id"] for c in r["citations"]] and r["extractive"]
+
+
 def test_provider_chat_prompt_holds_only_this_links_approved_claims(monkeypatch):
     _setup()
     d = _digest()
