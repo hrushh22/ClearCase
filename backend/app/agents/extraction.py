@@ -16,10 +16,12 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date as Date
 from typing import Any, Literal, Optional
 
+import httpx
 from pydantic import BaseModel, Field
 
 from .. import db, telemetry
 from ..llm import LLMUnavailable, available_providers, bulk_capacity, complete_json, probe
+from . import casetune
 
 WORKERS = 5
 SAMPLE_EDGE = 3  # pages from each end of a long document when only the Groq free tier is available
@@ -348,11 +350,25 @@ def heuristic_doc_facts(doc: dict, pages: list[dict]) -> list[Fact]:
     return facts
 
 
+def casetune_facts(sources: list[tuple[str, str, int | None, str]]) -> tuple[list[Fact], str]:
+    """CaseTune over (source_type, source_id, page, text); falls back to rules if its server cannot be reached."""
+    facts: list[Fact] = []
+    try:
+        for source_type, source_id, page, text in sources:
+            for raw in casetune.extract(source_type, source_id, page, text):
+                fact = Fact(**raw)
+                fact.fact_id = fact_id(source_type, source_id, page, fact.type, fact.text)
+                facts.append(fact)
+    except httpx.HTTPError as e:
+        raise LLMUnavailable(f"CaseTune server: {type(e).__name__}") from e
+    return facts, "casetune"
+
+
 # ------------------------------------------------------------------------ driver
 
 def _done(stype: str, sid: str, part: str, sha: str) -> bool:
     row = db.one("SELECT source_sha, extractor FROM extraction_runs WHERE source_type=? AND source_id=? AND part=?", (stype, sid, part))
-    mode = "llm" if available_providers() else "heuristic"
+    mode = "casetune" if casetune.enabled() else "llm" if available_providers() else "heuristic"
     return bool(row and row["source_sha"] == sha and row["extractor"] == mode)
 
 
@@ -376,8 +392,9 @@ def run_extraction(progress=None) -> dict[str, int]:
     probe()
     bundle = db.get_setting("bundle", {})
     client = (bundle.get("matter") or {}).get("client_name") or "the client"
-    use_llm = bool(available_providers())
-    mode = "llm" if use_llm else "heuristic"
+    small = casetune.enabled()  # our own extractor takes the place of the general models when configured
+    use_llm = small or bool(available_providers())
+    mode = "casetune" if small else "llm" if use_llm else "heuristic"
     stats = {"structured": 0, "records": 0, "doc_chunks": 0, "skipped": 0}
 
     # structured: always code, always fully refreshed (cheap)
@@ -399,7 +416,10 @@ def run_extraction(progress=None) -> dict[str, int]:
 
         def one(batch):
             try:
-                facts, mode_used = llm_extract_records(batch, client), "llm"
+                if small:
+                    facts, mode_used = casetune_facts([(s["source_type"], s["source_id"], None, s["text"]) for s in batch])
+                else:
+                    facts, mode_used = llm_extract_records(batch, client), "llm"
             except LLMUnavailable:
                 facts, mode_used = heuristic_facts(batch), "heuristic"
             _save(facts, mode_used, [(s["source_type"], s["source_id"], "all", s["sha256"]) for s in batch])
@@ -415,7 +435,7 @@ def run_extraction(progress=None) -> dict[str, int]:
         stats["records"] += len(todo)
 
     # documents, page chunks
-    limited = use_llm and bulk_capacity() == "limited"
+    limited = use_llm and not small and bulk_capacity() == "limited"
     stats["sampled_docs"] = 0
     plan = []  # (doc, pages, extractor) for every document whose content changed
     for doc in db.query("SELECT * FROM documents ORDER BY received_at"):
@@ -441,7 +461,10 @@ def run_extraction(progress=None) -> dict[str, int]:
         def one(job):
             doc, chunk = job
             try:
-                out = (llm_extract_pages(doc, chunk, client), "llm")
+                if small:
+                    out = casetune_facts([("document", doc["id"], p["page"], p["text"]) for p in chunk if p["text"].strip()])
+                else:
+                    out = (llm_extract_pages(doc, chunk, client), "llm")
             except LLMUnavailable:
                 out = (heuristic_doc_facts(doc, chunk), "heuristic")
             done[0] += 1
