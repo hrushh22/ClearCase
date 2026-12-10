@@ -83,6 +83,11 @@ def imaging_gap(facts, docs) -> list[dict]:
     return []
 
 
+def _when(f: dict) -> str:
+    """The fact's own date (a record bundle received late holds old visits), else the date the file learned it."""
+    return f.get("date") or f.get("known_at") or ""
+
+
 def pending_procedures(facts) -> list[dict]:
     """A recommended procedure with no later record that it was performed or scheduled (same body part and side)."""
     out, seen = [], set()
@@ -96,7 +101,7 @@ def pending_procedures(facts) -> list[dict]:
         if key in seen:
             continue
         done = [f for f in facts if f is not r and re.search(DONE_RX, f["text"], re.I) and re.search(PROCEDURE_RX, f["text"], re.I)
-                and (reg, side) in regions_in(f["text"]) and (f.get("known_at") or "") >= (r.get("known_at") or "")]
+                and (reg, side) in regions_in(f["text"]) and _when(f) >= _when(r)]
         if done:
             continue
         seen.add(key)

@@ -100,7 +100,38 @@ def parse(completion: str, text: str) -> list[dict[str, Any]]:
             and i.get("value") not in (None, "") and _flat(i["quote"]) and _flat(i["quote"]) in haystack]
 
 
-def to_fact(item: dict[str, Any], source_type: str, source_id: str, page: int | None) -> dict[str, Any]:
+# An amount field and the name it belongs to. ClearCase reads one fact holding both (entity and amount), as the
+# rule extractor writes it, so the two CaseTune fields of a source are joined into one fact.
+PAIRS = {"lien_amount": "lienholder_name", "billed_amount": "provider_name"}
+
+
+def pair_fields(items: list[dict[str, Any]], text: str) -> dict[int, int]:
+    """Index of each amount item -> index of the name item it belongs to, within one source.
+
+    Pairing is by position: every item quotes the source, so each has a place in the text. Every (amount, name)
+    pair is ranked by the gap between their quotes and the closest pairs are taken first, each name once.
+    Two liens in one source therefore pair up in reading order, and a name with no amount of its own (or an
+    amount with no name) stays unpaired."""
+    haystack = _flat(text)
+    span = [(haystack.find(_flat(i["quote"])), haystack.find(_flat(i["quote"])) + len(_flat(i["quote"]))) for i in items]
+
+    def gap(a: int, n: int) -> int:  # characters between the two quotes, 0 if they overlap
+        return max(span[a][0] - span[n][1], span[n][0] - span[a][1], 0)
+
+    ranked = sorted((gap(a, n), a, n) for a, i in enumerate(items) if i["field"] in PAIRS
+                    for n, j in enumerate(items) if j["field"] == PAIRS[i["field"]])
+    paired: dict[int, int] = {}
+    taken: set[int] = set()
+    for _, a, n in ranked:
+        if a not in paired and n not in taken:
+            paired[a] = n
+            taken.add(n)
+    return paired
+
+
+def to_fact(item: dict[str, Any], source_type: str, source_id: str, page: int | None,
+            entity: str | None = None) -> dict[str, Any]:
+    """`entity` is the payee of an amount field (see pair_fields)."""
     name, value = item["field"], str(item["value"])
     ftype, label = FIELDS[name]
     amount = date = None
@@ -112,12 +143,22 @@ def to_fact(item: dict[str, Any], source_type: str, source_id: str, page: int | 
     if name in DATES and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
         date = value
     shown = f"${amount:,.2f}" if amount is not None else value
-    return {"type": ftype, "text": f"{label}: {shown}", "date": date, "amount": amount,
-            "entity": value if name in ("provider_name", "lienholder_name", "insurer_name") else None,
-            "source_type": source_type, "source_id": source_id, "page": page,
+    if name in ("provider_name", "lienholder_name", "insurer_name"):
+        entity = value
+    return {"type": ftype, "text": f"{label}: {entity + ', ' if entity and name in PAIRS else ''}{shown}", "date": date,
+            "amount": amount, "entity": entity, "source_type": source_type, "source_id": source_id, "page": page,
             "quote": " ".join(item["quote"].split()[:25]), "confidence": 0.8}
+
+
+def to_facts(items: list[dict[str, Any]], source_type: str, source_id: str, page: int | None, text: str) -> list[dict[str, Any]]:
+    """Facts for one source's items, each lien / billed amount joined to its lienholder / provider."""
+    paired = pair_fields(items, text)
+    # a lienholder quoted in the very words of its amount is already inside the lien fact
+    same = {n for a, n in paired.items() if items[a]["field"] == "lien_amount" and items[a]["quote"] == items[n]["quote"]}
+    return [to_fact(item, source_type, source_id, page, entity=str(items[paired[k]]["value"]) if k in paired else None)
+            for k, item in enumerate(items) if k not in same]
 
 
 def extract(source_type: str, source_id: str, page: int | None, text: str) -> list[dict[str, Any]]:
     items = parse(complete(source_type, source_id, page, text), text)
-    return [to_fact(i, source_type, source_id, page) for i in items]
+    return to_facts(items, source_type, source_id, page, text)

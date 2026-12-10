@@ -350,12 +350,22 @@ def heuristic_doc_facts(doc: dict, pages: list[dict]) -> list[Fact]:
     return facts
 
 
-def casetune_facts(sources: list[tuple[str, str, int | None, str]]) -> tuple[list[Fact], str]:
-    """CaseTune over (source_type, source_id, page, text); falls back to rules if its server cannot be reached."""
+def casetune_facts(sources: list[tuple[str, str, int | None, str, str | None]]) -> tuple[list[Fact], str]:
+    """CaseTune over (source_type, source_id, page, text, date); falls back to rules if its server cannot be reached.
+
+    Dates follow the rule extractor: every fact from a note or email carries that note's date, and a diagnosis
+    from a document page carries the page's date of service (a treatment too, so that an old plan read from a
+    record bundle received later is not taken for a recent one). A date the model read from the text itself
+    (service_date, incident_date, filing_deadline) is kept."""
     facts: list[Fact] = []
     try:
-        for source_type, source_id, page, text in sources:
+        for source_type, source_id, page, text, source_date in sources:
             for raw in casetune.extract(source_type, source_id, page, text):
+                if raw["date"] is None:
+                    if source_type in ("note", "communication"):
+                        raw["date"] = source_date
+                    elif raw["type"] in ("injury", "treatment"):
+                        raw["date"] = _date_of_service(text)
                 fact = Fact(**raw)
                 fact.fact_id = fact_id(source_type, source_id, page, fact.type, fact.text)
                 facts.append(fact)
@@ -417,7 +427,7 @@ def run_extraction(progress=None) -> dict[str, int]:
         def one(batch):
             try:
                 if small:
-                    facts, mode_used = casetune_facts([(s["source_type"], s["source_id"], None, s["text"]) for s in batch])
+                    facts, mode_used = casetune_facts([(s["source_type"], s["source_id"], None, s["text"], s["date"]) for s in batch])
                 else:
                     facts, mode_used = llm_extract_records(batch, client), "llm"
             except LLMUnavailable:
@@ -462,7 +472,7 @@ def run_extraction(progress=None) -> dict[str, int]:
             doc, chunk = job
             try:
                 if small:
-                    out = casetune_facts([("document", doc["id"], p["page"], p["text"]) for p in chunk if p["text"].strip()])
+                    out = casetune_facts([("document", doc["id"], p["page"], p["text"], None) for p in chunk if p["text"].strip()])
                 else:
                     out = (llm_extract_pages(doc, chunk, client), "llm")
             except LLMUnavailable:
