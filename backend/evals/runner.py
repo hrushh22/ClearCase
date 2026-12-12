@@ -122,7 +122,7 @@ def _qa(gold: dict) -> list[dict]:
 
 
 def run_case(case_id: str, config: str, work: Path, ocr: str = "real", cache_in: Path | None = None,
-             cache_out: Path | None = None, ask: bool = True) -> dict[str, Any]:
+             cache_out: Path | None = None, ask: bool = True, dump_facts: Path | None = None) -> dict[str, Any]:
     import app.db as db
     import app.documents as documents
     import app.llm as llm
@@ -160,6 +160,11 @@ def run_case(case_id: str, config: str, work: Path, ocr: str = "real", cache_in:
             documents._ocr_page, documents.OCR_CACHE_DIR = real_ocr_page, real_cache
         d = digest_mod.load_digest()
         x = xray.latest()
+        if dump_facts:  # what was extracted, to see why a KPI or an issue is wrong
+            dump_facts.mkdir(parents=True, exist_ok=True)
+            rows = db.query("SELECT fact_id, type, text, date, amount, entity, source_type, source_id, page, quote, extractor "
+                            "FROM facts ORDER BY source_type, source_id, page, fact_id")
+            (dump_facts / f"{case_id}.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         qa = _qa(gold) if ask and llm.available_providers() else None
         result = score_case(case, gold, d, x, qa=qa, leaks=_leaks(d, gold),
                             ocr_pages=_ocr_errors(case, gold) if ocr == "real" else None)

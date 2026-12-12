@@ -8,6 +8,15 @@ const STATUS_CLS: Record<string, string> = {
   supported: "bg-emerald-100 text-emerald-800", partial: "bg-amber-100 text-amber-800", quote_ok: "bg-sky-100 text-sky-800",
 };
 
+// who read each fact out of its source
+const READER: Record<string, [string, string]> = {
+  structured: ["code", "bg-slate-100 text-slate-700"],
+  heuristic: ["rules", "bg-slate-100 text-slate-700"],
+  llm: ["hosted model", "bg-violet-100 text-violet-800"],
+  llm_sampled: ["hosted model", "bg-violet-100 text-violet-800"],
+  casetune: ["CaseTune", "bg-rose-100 text-rose-800"],
+};
+
 export default function DigDeep({ d }: { d: any }) {
   const facts: any[] = d.facts;
   const [q, setQ] = useState("");
@@ -45,7 +54,7 @@ export default function DigDeep({ d }: { d: any }) {
         <div className="mt-3 max-h-[70vh] overflow-auto">
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-white text-left text-xs uppercase text-slate-500">
-              <tr><th className="py-1">Date</th><th>Type</th><th>Fact</th><th>Amount</th><th>Check</th><th>Source</th></tr>
+              <tr><th className="py-1">Date</th><th>Type</th><th>Fact</th><th>Amount</th><th>Check</th><th>Read by</th><th>Source</th></tr>
             </thead>
             <tbody className="divide-y">
               {shown.slice(0, 600).map((f) => (
@@ -55,6 +64,7 @@ export default function DigDeep({ d }: { d: any }) {
                   <td className="pr-2">{f.text}{f.entity && <span className="text-xs text-slate-500"> · {f.entity}</span>}</td>
                   <td className="whitespace-nowrap pr-2 tabular-nums">{f.amount ? money(f.amount, 2) : ""}</td>
                   <td className="pr-2"><span title={f.verify_reason} className={`chip ${STATUS_CLS[f.verify_status] || "bg-slate-100"}`}>{f.verify_status.replace("_", " ")}</span></td>
+                  <td className="whitespace-nowrap pr-2"><span className={`chip ${READER[f.extractor]?.[1] || "bg-slate-100"}`}>{READER[f.extractor]?.[0] || f.extractor}</span></td>
                   <td><Cite src={f} /></td>
                 </tr>
               ))}

@@ -3,6 +3,7 @@
   run     run the pipeline on generated cases and score it against the gold files
             --split dev|test|holdout|demo|all  --config heuristic|local|groq|mistral|gemini|all|replay  --ocr real|perfect
             --cache-in FILE / --cache-out FILE   LLM answers (JSONL) to load before / save after the run
+            --dump-facts DIR   write each case's extracted facts to DIR/<case>.json
             --gate FILE   exit 1 if the summary misses a threshold (evals/gates.json)
   report  print a markdown table from result files
   verifier  score the verifier on true and altered claims (--split, --config as for run)
@@ -111,6 +112,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cache-in", type=Path)
     ap.add_argument("--cache-out", type=Path)
     ap.add_argument("--no-qa", action="store_true")
+    ap.add_argument("--dump-facts", type=Path, help="write each case's extracted facts to DIR/<case>.json")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--gate", type=Path)
     args = ap.parse_args(argv)
@@ -154,7 +156,8 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     cases = {}
     for cid in ids:
-        r = run_case(cid, args.config, work, ocr=args.ocr, cache_in=args.cache_in, cache_out=args.cache_out, ask=not args.no_qa)
+        r = run_case(cid, args.config, work, ocr=args.ocr, cache_in=args.cache_in, cache_out=args.cache_out, ask=not args.no_qa,
+                     dump_facts=args.dump_facts)
         cases[cid] = r
         found = sum(g["found"] for g in r["issues"]["gold"].values())
         print(f"{cid}: issues {found}/{len(r['issues']['gold'])}, unplanned {len(r['issues']['unplanned'])}, "

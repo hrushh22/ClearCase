@@ -268,6 +268,31 @@ def read_source(source_type: str, source_id: str, page: int | None = None) -> So
                       text=row["text"][:limit], truncated=len(row["text"]) > limit)
 
 
+class Extraction(BaseModel):
+    model: str
+    source_type: str
+    source_id: str
+    page: int | None = None
+    facts: list[dict]
+
+
+def extract_facts(source_type: str, source_id: str, page: int | None = None) -> Extraction:
+    """Facts stated by one record or document page, each with its quote, read by the CaseTune model."""
+    from .agents import casetune
+
+    source = read_source(source_type, source_id, page)
+    try:
+        facts = casetune.extract(source.source_type, source.source_id, source.page, source.text)
+    except Exception as e:  # the model server is optional and local; report, do not crash
+        raise ToolError(f"CaseTune server unavailable ({type(e).__name__})") from e
+    return Extraction(model=env("CASETUNE_MODEL") or "casetune", source_type=source.source_type,
+                      source_id=source.source_id, page=source.page, facts=facts)
+
+
+if env("CASETUNE_URL"):  # listed only when there is a model to call
+    server.tool(annotations=READ_ONLY)(extract_facts)
+
+
 @server.tool(annotations=READ_ONLY)
 def settlement_waterfall(gross: float, fee_pct: float | None = None) -> Waterfall:
     """What the client would net from a gross settlement: attorney fee, case costs, then each medical lien or bill in
